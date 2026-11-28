@@ -10,8 +10,17 @@ Release tags for this repository use the `tem-vX.Y.Z` prefix (to remain distinct
   repository at the `model.lock` commit, creates the conda environment from the matching lock file,
   checks the Copernicus key and disk space, writes `.tem-env.sh` (`$PY`, `$M`, `$C`), and dry-runs
   Test 1; `--run-test` also runs it.
+- **Traditional Chinese guides:** `README.zh-TW.md`, `GETTING_STARTED.zh-TW.md` and
+  `CONTRIBUTING.zh-TW.md`, linked from the English versions (English stays the main version).
+- **GETTING_STARTED:** a section on looking at results in Jupyter (`viewer/*.ipynb`).
+
+### Fixed
+- **`viewer/simulation_viewer.ipynb`:** finds `viewer_helper.py` in this repository and the results
+  in the model folder through `paths.py`; it had stopped working after the September split.
 
 ### Changed
+- **README (second pass):** prerequisites with links, what a run produces and how to look at it,
+  and a note that the notebooks view results but do not run the model.
 - **README:** opens with "What do you want to do?" (see results, use the Taiwan data, run the model,
   sandbox, contribute) and a short "run the model" section. GETTING_STARTED, CONTRIBUTING and
   AGENTS point to `setup.sh`.

@@ -1,11 +1,10 @@
 # Taiwan energy system model (TEM)
 
+**English** | [繁體中文](README.zh-TW.md)
+
 An open model of Taiwan's energy system: Taiwan data and sources, scenarios and a website, built on
 [PyPSA-Earth](https://github.com/pypsa-meets-earth/pypsa-earth) through the fork
 [BartonChenTW/pypsa-earth](https://github.com/BartonChenTW/pypsa-earth) (branch `taiwan`).
-
-台灣能源系統模型（TEM）：以 PyPSA-Earth 建置的開放模型，包含台灣能源資料與來源、情境模擬及網站。
-只想看結果：請看網站；想自己執行模型：`bash setup.sh`，再看 [GETTING_STARTED.md](GETTING_STARTED.md)；只需要台灣資料：看 `data/`，不必安裝模型。
 
 ## What do you want to do?
 
@@ -13,26 +12,47 @@ An open model of Taiwan's energy system: Taiwan data and sources, scenarios and 
 | --- | --- | --- |
 | **See the results** (scenarios, grid, weather, 2050 pathway) | The website: https://bartonchentw.github.io/taiwan-energy-model/ | No |
 | **Use the Taiwan data** in my own work | [`data/sources.csv`](data/sources.csv) (every source, with link and checksum), the tables in [`data/`](data/) and the originals in [`data/official/`](data/official/); browsable on the website's [Taiwan data](https://bartonchentw.github.io/taiwan-energy-model/taiwan-data.html) and [Model data](https://bartonchentw.github.io/taiwan-energy-model/model-data.html) pages | No, plain CSV/JSON/PDF |
-| **Run the model** myself | `bash setup.sh`, then [GETTING_STARTED.md](GETTING_STARTED.md) | Yes: conda, about 30 GB, a free Copernicus key |
+| **Run the model** myself | [Run the model](#run-the-model) below, then [GETTING_STARTED.md](GETTING_STARTED.md) | Yes |
+| **Explore results in Jupyter** | [`viewer/simulation_viewer.ipynb`](viewer/simulation_viewer.ipynb) (solved runs), [`viewer/raw_input_viewer.ipynb`](viewer/raw_input_viewer.ipynb) (inputs); section 5 of GETTING_STARTED | Yes, and a finished run |
 | **Try what-if scenarios** quickly | [`sandbox/`](sandbox/), section 6 of GETTING_STARTED (needs the full-year run first) | Yes |
 | **Contribute** data or code | [CONTRIBUTING.md](CONTRIBUTING.md). Taiwan data and verified sources are the most useful contributions. | Depends |
 
-## Run the model in short
+## Run the model
+
+### Before you start
+
+| You need | Where to get it |
+| --- | --- |
+| Git (on Windows: Git for Windows, which includes the Git Bash terminal) | https://git-scm.com/downloads |
+| conda; Miniforge is recommended | https://github.com/conda-forge/miniforge |
+| A free Copernicus CDS account and API key, for the 2013 weather download (once) | https://cds.climate.copernicus.eu; save the key as shown in GETTING_STARTED section 4 |
+| About 30 GB of free disk space; a laptop is enough for Test 1 | |
+
+### Set up and run Test 1
 
 The model is two folders side by side: **this repository** (Taiwan configs, data, website) and the
 **model fork** (PyPSA-Earth code, environment, downloads, outputs). `setup.sh` puts them together.
+On Windows, type these commands in Git Bash.
 
 ```bash
 git clone https://github.com/BartonChenTW/taiwan-energy-model.git
 cd taiwan-energy-model
-bash setup.sh              # clones ../pypsa-earth at the commit in model.lock, creates the
-                           # conda environment, checks the Copernicus key, dry-runs Test 1
-bash setup.sh --run-test   # also runs Test 1 (one week of 2013; the first run downloads several GB)
+bash setup.sh              # clones ../pypsa-earth at the commit in model.lock, creates the conda
+                           # environment (10-30 min), checks the Copernicus key, dry-runs Test 1
+bash setup.sh --run-test   # runs Test 1: one week of 2013, 6 regions; the first run downloads
+                           # several GB and takes one to several hours, later runs take minutes
 ```
 
-On Windows, run it in Git Bash. Afterwards, `source .tem-env.sh` sets `$PY`, `$M` (model folder) and
-`$C` (configs) for the commands in [GETTING_STARTED.md](GETTING_STARTED.md), which also explains each
-step by hand.
+### What you get, and what next
+
+- **Results** are in `../pypsa-earth/results/<run name>/`, as PyPSA network files (`.nc`).
+- **To look at them**, open `viewer/simulation_viewer.ipynb` in Jupyter (GETTING_STARTED section 5).
+- **Other runs:** `source .tem-env.sh` sets `$PY`, `$M` (model folder) and `$C` (configs). Then the
+  full year 2013, the 2030/2034 plans, other weather years and the 2050 pathway are one command each;
+  see GETTING_STARTED section 5.
+
+The notebooks look at results; they do not run the model. Runs go through Snakemake as above,
+because one run is a chain of about 20 steps (download, build the grid, weather profiles, solve).
 
 ## What is in this repository
 
@@ -41,7 +61,7 @@ step by hand.
 | `config/` | Taiwan configs and scenario overlays for PyPSA-Earth | Model runs |
 | `data/` | Taiwan data: source registry (`sources.csv`), official files (`official/`), curated tables, power plant fleet (`fleet/`), builder scripts, checks (`check_data.py`) | Model runs, data users, website |
 | `sandbox/` | What-if scenarios on today's system, solved in seconds | Model users |
-| `viewer/` | Exporter from model results to the website data | Website maintainers |
+| `viewer/` | Jupyter notebooks for inputs and results, and the exporter from model results to the website data | Model users, website maintainers |
 | `docs/` | The website (GitHub Pages); `docs/data/` is generated by `viewer/` | Everyone |
 | `notes/` | [Project log](notes/log.md), [todo list](notes/todo.md), [grid & gas network data](notes/TAIWAN_GRID_DATA.md), [weather & RE potential](notes/TAIWAN_WEATHER_RE_DATA.md), 2050 pathway, [provenance](notes/DATA_PROVENANCE.md), plans | Readers who want the details |
 | `setup.sh`, `paths.py`, `model.lock` | Setup; where the model folder is (`PYPSA_EARTH_DIR`, default `../pypsa-earth`); the model commit the results were made with | Model runs |

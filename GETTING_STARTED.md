@@ -1,11 +1,9 @@
 # Getting started: using the Taiwan energy system model
 
+**English** | [繁體中文](GETTING_STARTED.zh-TW.md)
+
 This guide shows how to run the model yourself. It uses **PyPSA-Earth**, an open energy system
 model, together with the Taiwan data and settings in this repository (TEM, taiwan-energy-model).
-
-> **繁體中文摘要：** 本模型由兩個資料夾組成：本儲存庫（台灣資料、設定、網站）與 PyPSA-Earth 模型分支（程式）。
-> 將兩者放在同一層資料夾，建立 conda 環境，第一次執行時下載資料包並建立 2013 年氣象資料，之後即可執行測試與情境模擬。
-> 以下步驟以英文說明；若有問題歡迎開 issue（中英文皆可）。
 
 To look at results without running anything, see the website:
 https://bartonchentw.github.io/taiwan-energy-model/.
@@ -120,6 +118,21 @@ Scenario overlays go after the base config: `--configfile $C/config_tw_test2_hig
 - **Settings:** to see or change a setting, read the config files in `config/`. Every change that
   the Taiwan configs make to PyPSA-Earth's defaults is written there.
 
+### Look at the results in Jupyter
+
+Two notebooks in `viewer/` read the model folder's outputs. They look at runs; they do not start
+them. Start JupyterLab from the environment, in `taiwan-energy-model/`:
+
+```bash
+source .tem-env.sh                 # or: conda activate pypsa-earth (then use python instead of $PY)
+$PY -m jupyter lab viewer/simulation_viewer.ipynb
+```
+
+| Notebook | Shows |
+| --- | --- |
+| `simulation_viewer.ipynb` | Solved runs in `results/`: objective, capacities, generation, dispatch, curtailment, transmission, side by side for the runs you pick |
+| `raw_input_viewer.ipynb` | The inputs of one run (`RUN = ...` in the first code cell): OpenStreetMap grid tables, the networks through the workflow (buses, lines, generators, loads, storage), renewable profiles, clustering maps |
+
 ## 6. What-if scenarios without Snakemake (the sandbox)
 
 The sandbox changes today's system in memory and re-solves it with HiGHS in about 20 seconds. It
@@ -157,7 +170,7 @@ cd docs && python -m http.server 8000       # then open http://localhost:8000
 
 | Problem | Fix |
 | --- | --- |
-| `build_renewable_profiles` fails to read GEBCO (HDF5 plugin) | Activate the environment with `conda activate`, which sets `GDAL_DATA`, `GDAL_DRIVER_PATH` and `PROJ_DATA`. Setting them by hand is shown in `AGENTS.md`. |
+| `build_renewable_profiles` fails to read GEBCO (HDF5 plugin) | Activate the environment with `conda activate` or `source .tem-env.sh`; both set `GDAL_DATA`, `GDAL_DRIVER_PATH` and `PROJ_DATA`. |
 | `add_electricity` fails while reading IRENA statistics | Delete the cached `IRENASTAT_capacities_2000-2023.csv` in powerplantmatching's data folder and run again. The fork downloads it from Zenodo. |
 | `prepare_ports` fails with a certificate error | Save the World Port Index CSV to `pypsa-earth/data/ports/UpdatedPub150.csv`; the fork then uses the local copy. |
 | A profile does not cover the snapshots | The cutout is missing or covers another period. Build it with `scenarios/build_cutout.yaml`. |

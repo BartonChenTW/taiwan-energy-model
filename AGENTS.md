@@ -112,3 +112,4 @@ $PY -m pytest sandbox/test_levers.py -q
 - **Credentials:** keep them out of the repository.
 - **Sources:** register new sources in `data/sources.csv`, with evidence and origin, then run `$PY data/check_data.py` (it also runs on every pull request).
 - **Guides:** `GETTING_STARTED.md` is for people who run the model, and `CONTRIBUTING.md` for people who add data or code. Keep both in step when the layout or the workflow changes.
+- **Two languages:** `README.md`, `GETTING_STARTED.md` and `CONTRIBUTING.md` have Traditional Chinese twins (`*.zh-TW.md`, Taiwan usage). English is the main version; update the twin in the same commit.
