@@ -17,8 +17,24 @@ Release tags for this repository use the `tem-vX.Y.Z` prefix (to remain distinct
   - Home cards are grouped by section, with a legend of the tags.
   - Anchor jumps clear the sticky header at any width and language; on phones the header scrolls
     away.
+- **README (second pass):** prerequisites with links, what a run produces and how to look at it,
+  and a note that the notebooks view results but do not run the model.
+- **README:** opens with "What do you want to do?" (see results, use the Taiwan data, run the model,
+  sandbox, contribute) and a short "run the model" section. GETTING_STARTED, CONTRIBUTING and
+  AGENTS point to `setup.sh`.
 
 ### Added
+- **Website structure, phase 2 (`notes/WEBSITE_RESTRUCTURE_PLAN.md`):**
+  - New Home on one screen: three doors (Taiwan data, The model, Results) with two headline figures
+    each. The Results door shows today's system and the 2030/2034 plans, then the 2050 pathway with
+    its Draft badge and a one-line caveat. Below the doors: a sandbox button and a link to the
+    challenges. The page cards moved to the landing pages.
+  - Section landing pages `data.html`, `model.html` and `results.html`: 3-5 key messages taken from
+    the existing pages, each linking to its details, then cards to the section's pages. In the menu,
+    each section opens its landing page, listed first as "Overview".
+  - `viewer/site_figures.py` writes every figure on these four pages from `docs/data/` (none is
+    typed by hand) and checks the sentences that state results in words (e.g. "net zero without new
+    nuclear") against the same data. `stamp_assets.py`, and so the exporter, runs it.
 - **`setup.sh`:** one-command setup for a new machine. It clones the model fork next to this
   repository at the `model.lock` commit, creates the conda environment from the matching lock file,
   checks the Copernicus key and disk space, writes `.tem-env.sh` (`$PY`, `$M`, `$C`), and dry-runs
@@ -30,13 +46,6 @@ Release tags for this repository use the `tem-vX.Y.Z` prefix (to remain distinct
 ### Fixed
 - **`viewer/simulation_viewer.ipynb`:** finds `viewer_helper.py` in this repository and the results
   in the model folder through `paths.py`; it had stopped working after the September split.
-
-### Changed
-- **README (second pass):** prerequisites with links, what a run produces and how to look at it,
-  and a note that the notebooks view results but do not run the model.
-- **README:** opens with "What do you want to do?" (see results, use the Taiwan data, run the model,
-  sandbox, contribute) and a short "run the model" section. GETTING_STARTED, CONTRIBUTING and
-  AGENTS point to `setup.sh`.
 
 ## [tem-v0.3.0] - 2026-11-24
 

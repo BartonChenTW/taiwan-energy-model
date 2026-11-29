@@ -1,6 +1,7 @@
 # Plan: restructure the website into Taiwan data → The model → Results
 
-Status: phase 1 merged into `main` (2026-11-29); phases 2-4 to do.
+Status: phase 1 merged into `main` (2026-11-29); phase 2 built on branch `web/phase2-home`
+(2026-11-29), waiting for review; phases 3-4 to do.
 
 ## Why
 
@@ -59,8 +60,8 @@ The plan combines three options from the discussion:
 - **Navigation:** written by `viewer/site_nav.py` from one definition (`NAV`) into every page,
   between `<!-- site-nav -->` markers.
   - `viewer/stamp_assets.py` runs it, so every export keeps it.
-  - Row 1: Home | Taiwan data | The model | Results | About.
-  - Row 2: the pages of the current section, starting with the section's tag. Parts of pages that
+  - Row 1: Home | Taiwan data | The model | Results | About. Each section opens its landing page.
+  - Row 2: the section's tag, its landing page ("Overview"), then its pages. Parts of pages that
     belong to another section until they are split (e.g. `grid.html#sec-model`) are listed there
     as dotted links.
 - **Layer tags:** a `data-layer` attribute on a section or panel; CSS writes the label in the page
@@ -74,6 +75,12 @@ The plan combines three options from the discussion:
 | `result` | Model result / 模擬結果 | orange (`--k-2`) |
 | `draft` | Draft result, not reviewed / 草稿結果，尚未審查 | amber (`--k-4`), dashed |
 
+- **Figures on Home and the landing pages:** written by `viewer/site_figures.py` from
+  `docs/data/` into `<span data-fig="key">` elements; `stamp_assets.py` runs it. The page needs no
+  fetch. Sentences that state a result in words ("net zero without new nuclear", "with lines at
+  full rating, no demand goes unserved") are checked against the same data (`CLAIMS`), and the
+  script warns when the data no longer supports them. `python viewer/site_figures.py --list` shows
+  every figure with its value and source.
 - **Header height:** a small script in the navigation block measures the sticky header (`--topbar-h`),
   so anchor jumps clear it at any width and language. On phones (≤ 760 px) the header is not sticky.
 
@@ -85,7 +92,7 @@ merged only after review, and stays bilingual.
 | Phase | Work | Effort | Status |
 | --- | --- | --- | --- |
 | 1 | Navigation generator; two-row menu; layer tags; clearer names (Model dashboard → Results: today's system and plans, Model data → Model inputs, Taiwan energy data → Energy statistics, Sector model → 2050 pathway); Home cards grouped by section. No URL changes. | ~½ day | done |
-| 2 | New Home (three doors, headline numbers read from `docs/data/`), section landing pages `data.html`, `model.html`, `results.html` | ½-1 day | |
+| 2 | New Home (three doors, headline numbers read from `docs/data/`), section landing pages `data.html`, `model.html`, `results.html` | ½-1 day | built, in review |
 | 3 | Split the Model dashboard (results / plans / validation / inputs / all runs) and Taiwan energy data (overview / electricity / sectors / sources) | ~1 day | |
 | 4 | Split Energy networks and Weather & RE at the data/model line; collapse explorers; redirect pages for old URLs and anchors | ~1 day | |
 
@@ -112,5 +119,8 @@ merged only after review, and stays bilingual.
 - **Narrow screens:** the toolbar and some tables are wider than the screen. This was already the
   case before phase 1. Desktop Chrome cannot render narrower than about 500 px, so check it on a
   phone or in device emulation.
+- **Toolbar on phones:** at about 390 px the language button wraps ("繁/中") and the toolbar
+  crowds the title. The new pages themselves have no horizontal scroll at 390 px (checked in
+  an iframe, since desktop Chrome cannot render narrower than about 500 px).
 - **Unused language strings:** `nav_*` keys in `assets/app.js`, `sandbox.js` and `taiwan-data.js`
   still hold old page names. They are left over from older menus; nothing uses them now.

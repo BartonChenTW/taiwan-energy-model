@@ -105,6 +105,7 @@ $PY -m pytest sandbox/test_levers.py -q
 - **Unchanged regenerated files:** the exporter rewrites files whose only change is the timestamp. Commit only files whose content changed; `notes/GITHUB_PAGES.md` has the details.
 - **Public:** everything in `docs/data/` is public.
 - **Navigation:** the menu comes from `viewer/site_nav.py` (`NAV`); do not edit it in the pages. The site has three sections (Taiwan data, The model, Results), and every page section carries a `data-layer` tag. The plan is in `notes/WEBSITE_RESTRUCTURE_PLAN.md`.
+- **Headline figures:** the numbers on Home and the landing pages (`data.html`, `model.html`, `results.html`) are written from `docs/data/` by `viewer/site_figures.py` (`<span data-fig="key">`); do not type them. `$PY viewer/site_figures.py --list` shows each value and its source.
 
 ## Working rules
 

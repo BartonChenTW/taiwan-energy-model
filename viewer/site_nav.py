@@ -5,9 +5,10 @@ The site has three sections, one per layer of the work, and two plain pages:
 
     Home | Taiwan data | The model | Results | About
 
-The first row lists the sections; the second row lists the pages of the current section,
-starting with a coloured tag that names the section. The colours match the layer tags on the
-page sections (`data-layer="data|model|check|result|draft"`, styled in assets/site.css):
+The first row lists the sections; each opens its landing page (data.html, model.html,
+results.html). The second row lists the pages of the current section, starting with a coloured
+tag that names the section, then the landing page ("Overview"). The colours match the layer tags
+on the page sections (`data-layer="data|model|check|result|draft"`, styled in assets/site.css):
 green = Taiwan data, blue = model, orange = model result.
 
 The generated block sits between <!-- site-nav --> and <!-- /site-nav --> markers and replaces
@@ -52,6 +53,7 @@ class Section:
 NAV = [
     Section("home", "Home", "首頁", None, [Link("index.html", "Home", "首頁")]),
     Section("data", "Taiwan data", "台灣資料", "data", [
+        Link("data.html", "Overview", "總覽"),
         Link("taiwan-data.html", "Energy statistics", "能源統計"),
         Link("grid.html", "Grid & fuel supply", "電網與燃料供應"),
         Link("challenges.html", "Taiwan's challenges", "台灣的能源挑戰"),
@@ -59,12 +61,14 @@ NAV = [
              xref_of="weather-re.html"),
     ]),
     Section("model", "The model", "模型", "model", [
+        Link("model.html", "Overview", "總覽"),
         Link("model-data.html", "Model inputs", "模型輸入"),
         Link("weather-re.html", "Weather & RE potential", "氣象與再生能源潛力"),
         Link("grid.html#sec-model", "Grid in the model", "模型中的電網", xref_of="grid.html"),
         Link("dashboard.html#compare", "Validation", "模型驗證", xref_of="dashboard.html"),
     ]),
     Section("results", "Results", "模擬結果", "result", [
+        Link("results.html", "Overview", "總覽"),
         Link("dashboard.html", "Today's system & plans", "現況與規劃"),
         Link("sector-draft.html", "2050 pathway", "2050 淨零路徑", draft=True),
         Link("energy-security.html", "Energy security", "能源安全"),

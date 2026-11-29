@@ -11,12 +11,15 @@ The site entry point is `docs/index.html`, the landing page. The pages, by menu 
 
 | Section | Page | File | Script |
 | --- | --- | --- | --- |
-| | Home (landing) | `docs/index.html` | `assets/pages.js` |
+| | Home: three doors with headline figures | `docs/index.html` | `assets/pages.js` |
+| Taiwan data | Overview: key messages, cards | `docs/data.html` | `assets/pages.js` |
 | Taiwan data | Energy statistics | `docs/taiwan-data.html` | `assets/taiwan-data.js` |
 | Taiwan data | Grid & fuel supply (Taiwan electrical grid, substations, LNG & fuel supply) | `docs/grid.html` | `assets/grid.js` |
 | Taiwan data | Taiwan's energy challenges | `docs/challenges.html` | `assets/pages.js` |
+| The model | Overview: key messages, cards | `docs/model.html` | `assets/pages.js` |
 | The model | Model inputs (grid, plants, renewable potential, costs) | `docs/model-data.html` | `assets/model-data.js` |
 | The model | Weather & RE potential (ERA5 2013/2018, wind roses, Dunkelflaute, 5-carrier potential) | `docs/weather-re.html` | `assets/weather-re.js` |
+| Results | Overview: key messages, cards | `docs/results.html` | `assets/pages.js` |
 | Results | Today's system & plans (was "Model dashboard"; was `index.html`, old `index.html?case=...` links redirect) | `docs/dashboard.html` | `assets/app.js` |
 | Results | 2050 pathway (draft) | `docs/sector-draft.html` | `assets/sector-draft.js`, `assets/sector-pathway.js` |
 | Results | Energy security | `docs/energy-security.html` | `assets/security.js` |
@@ -143,6 +146,13 @@ The site has three sections: Taiwan data, The model, Results. Page sections carr
 `data-layer` attribute (`data`, `model`, `check`, `result`, `draft`); the labels and colours are
 in `assets/site.css`. Give every new section one. The plan behind this is in
 `notes/WEBSITE_RESTRUCTURE_PLAN.md`.
+
+The figures on Home and the three landing pages (`data.html`, `model.html`, `results.html`) are
+not typed either. Each sits in a `<span data-fig="key">`, and `viewer/site_figures.py` writes its
+value from `docs/data/`; `stamp_assets.py` runs it, so an export refreshes them. To add a figure,
+add a key to `FIGURES` there. If you change the wording of a sentence that states a result
+("net zero without new nuclear"), update its check in `CLAIMS`. `python viewer/site_figures.py
+--list` prints every figure with its source.
 
 ## Cache busting
 
