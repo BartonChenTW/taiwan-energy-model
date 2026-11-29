@@ -6,20 +6,23 @@ This repo now has a simple static GitHub Pages site in:
 docs/
 ```
 
-The site entry point is `docs/index.html`, the landing page. The pages are:
+The site entry point is `docs/index.html`, the landing page. The pages, by menu section
+(see "Navigation and layer tags" below):
 
-| Page | File | Script |
-| --- | --- | --- |
-| Home (landing) | `docs/index.html` | `assets/pages.js` |
-| Taiwan's energy challenges | `docs/challenges.html` | `assets/pages.js` |
-| Sandbox | `docs/sandbox.html` | `assets/sandbox.js` |
-| Model dashboard | `docs/dashboard.html` (was `index.html`; old `index.html?case=...` links redirect) | `assets/app.js` |
-| Model data (grid, plants, renewable potential, costs) | `docs/model-data.html` | `assets/model-data.js` |
-| Energy networks (Taiwan electrical grid, substations, LNG & fuel supply) | `docs/grid.html` | `assets/grid.js` |
-| Weather & RE potential (ERA5 2013/2018, wind roses, Dunkelflaute, 5-carrier potential) | `docs/weather-re.html` | `assets/weather-re.js` |
-| Taiwan energy data | `docs/taiwan-data.html` | `assets/taiwan-data.js` |
-| Request a simulation | `docs/request.html` | `assets/request.js` |
-| About | `docs/about.html` | `assets/pages.js` |
+| Section | Page | File | Script |
+| --- | --- | --- | --- |
+| | Home (landing) | `docs/index.html` | `assets/pages.js` |
+| Taiwan data | Energy statistics | `docs/taiwan-data.html` | `assets/taiwan-data.js` |
+| Taiwan data | Grid & fuel supply (Taiwan electrical grid, substations, LNG & fuel supply) | `docs/grid.html` | `assets/grid.js` |
+| Taiwan data | Taiwan's energy challenges | `docs/challenges.html` | `assets/pages.js` |
+| The model | Model inputs (grid, plants, renewable potential, costs) | `docs/model-data.html` | `assets/model-data.js` |
+| The model | Weather & RE potential (ERA5 2013/2018, wind roses, Dunkelflaute, 5-carrier potential) | `docs/weather-re.html` | `assets/weather-re.js` |
+| Results | Today's system & plans (was "Model dashboard"; was `index.html`, old `index.html?case=...` links redirect) | `docs/dashboard.html` | `assets/app.js` |
+| Results | 2050 pathway (draft) | `docs/sector-draft.html` | `assets/sector-draft.js`, `assets/sector-pathway.js` |
+| Results | Energy security | `docs/energy-security.html` | `assets/security.js` |
+| Results | Sandbox | `docs/sandbox.html` | `assets/sandbox.js` |
+| Results | Request a run | `docs/request.html` | `assets/request.js` |
+| | About | `docs/about.html` | `assets/pages.js` |
 
 The text pages hold both languages in the HTML (`.t-en` / `.t-zh`), and `pages.js` switches them. The language and theme choices are shared across all pages.
 
@@ -55,11 +58,11 @@ The console prints each case with its warnings, so it doubles as a quick check o
 
 Results are exported as aggregated numbers. The model data page also publishes model inputs in full detail (substations, lines, each power plant, renewable potential per weather cell, cost rows); all of them come from public data (OpenStreetMap, Taipower open data, powerplantmatching, ERA5, technology-data). The repository is public, so everything in `docs/data/` is public too.
 
-## Energy networks page
+## Grid & fuel supply page
 
 `docs/grid.html` reads `docs/data/grid_data.json`, written by `viewer/export_grid_data.py` (run on its own or through `export_dashboard_data.py`). It documents Taiwan's electrical grid (Taipower stats, 2005–2025 line losses & load factors, OpenStreetMap 734 substations and 2,129 lines/cables, PyPSA-Earth `elec.nc`/`elec_s_6_ec.nc` topology, 10-Year Grid Resilience Plan) and LNG/fuel supply networks.
 
-## Model data page
+## Model inputs page
 
 `docs/model-data.html` reads `docs/data/model_data.json`, written by `viewer/export_model_data.py` (run on its own or through `export_dashboard_data.py`). It covers:
 
@@ -70,7 +73,7 @@ Results are exported as aggregated numbers. The model data page also publishes m
 - **PyPSA vs Taiwan costs:** `data/taiwan_cost_benchmarks.csv` (feed-in tariff parameters of 2026 and, for offshore wind, 2023; Taipower's actual cost by source), compared with the PyPSA rows of cost year 2030.
 - **Sources:** every section lists its sources from `data/sources.csv` (ids in `SECTION_SOURCES`), and each plant carries its own sources for capacity, location and year (Taipower unit list, OpenStreetMap object, powerplantmatching, news reports, the MOEA plan).
 
-## Taiwan energy data page
+## Energy statistics page
 
 `docs/taiwan-data.html` lists key figures and data sources for Taiwan's electricity system. The exporter builds it into `docs/data/taiwan_catalog.json` from:
 
@@ -129,6 +132,17 @@ Both identifiers are designed to be public. Until `FORM` is set, the page says o
 **How a request flows:**
 - The sandbox links to the request page with the current levers, so a request carries the exact spec (`scenario`, JSON) and a sandbox link.
 - To answer one, solve it with `sandbox/run_scenario.py --levers '...'`, export, push, and reply with the sandbox link.
+
+## Navigation and layer tags
+
+The menu is not edited by hand. `viewer/site_nav.py` holds one definition (`NAV`) and writes it
+into every page between `<!-- site-nav -->` markers; `stamp_assets.py` (and so the exporter) runs
+it. To add or move a page, change `NAV` and run `python viewer/site_nav.py`.
+
+The site has three sections: Taiwan data, The model, Results. Page sections carry a tag through a
+`data-layer` attribute (`data`, `model`, `check`, `result`, `draft`); the labels and colours are
+in `assets/site.css`. Give every new section one. The plan behind this is in
+`notes/WEBSITE_RESTRUCTURE_PLAN.md`.
 
 ## Cache busting
 

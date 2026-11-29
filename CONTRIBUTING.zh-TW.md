@@ -49,7 +49,7 @@
 | --- | --- | --- |
 | `sources.csv` | **來源登記表。**每份文件、資料集或網頁一列。其他檔案都以 `source_id` 引用它。 | 手動 |
 | `official/` | 下載的官方檔案，逐位元組保留原樣（SHA-256 記錄在 `sources.csv`） | 手動（下載） |
-| `taiwan_key_facts.csv` | 網站「台灣能源資料」頁上的關鍵數字 | 手動 |
+| `taiwan_key_facts.csv` | 網站「能源統計」頁上的關鍵數字 | 手動 |
 | `taiwan_energy_catalog.csv` | 台灣資料來源目錄（提供者、內容、格式、授權） | 手動 |
 | `taiwan_timeseries.csv` | 逐年的歷史、預測與目標 | 由 `build_timeseries.py` **產生**；請勿手動編輯 |
 | `taipower_plant_mapping.csv` | 台電機組名稱 → 電廠、燃料、技術、座標及其來源 | 手動 |

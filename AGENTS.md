@@ -104,6 +104,7 @@ $PY -m pytest sandbox/test_levers.py -q
 - **Refresh the data:** `$PY viewer/export_dashboard_data.py` reads the model folder's results and writes `docs/data/`. It also stamps asset versions.
 - **Unchanged regenerated files:** the exporter rewrites files whose only change is the timestamp. Commit only files whose content changed; `notes/GITHUB_PAGES.md` has the details.
 - **Public:** everything in `docs/data/` is public.
+- **Navigation:** the menu comes from `viewer/site_nav.py` (`NAV`); do not edit it in the pages. The site has three sections (Taiwan data, The model, Results), and every page section carries a `data-layer` tag. The plan is in `notes/WEBSITE_RESTRUCTURE_PLAN.md`.
 
 ## Working rules
 

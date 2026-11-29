@@ -103,7 +103,8 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 120px; }
+/* --topbar-h is measured by the script in the generated navigation (viewer/site_nav.py). */
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h, 150px) + 12px); }
 
 body {
   margin: 0;
@@ -458,3 +459,60 @@ th[data-sort]:focus-visible { outline: 2px solid var(--accent); outline-offset: 
 .origin-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin: 6px 0 10px; font-size: 13px; color: var(--ink-2); }
 .origin-head { font-size: 0; vertical-align: middle; margin-left: 6px; }
 .origin-head .origin { font-weight: 400; }
+
+/* ---------- Site navigation and layer tags ----------
+   The site has three sections, one per layer of the work: Taiwan data (green), the model
+   (blue) and results (orange). The navigation (written by viewer/site_nav.py) and the tags
+   on page sections use the same colours. A section is tagged with data-layer="data",
+   "model", "check" (model compared with data), "result" or "draft". */
+[data-layer] { --layer: var(--muted); }
+[data-layer="data"] { --layer: var(--k-3); }
+[data-layer="model"], [data-layer="check"] { --layer: var(--k-1); }
+[data-layer="result"] { --layer: var(--k-2); }
+[data-layer="draft"] { --layer: var(--k-4); }
+
+.nav-main { gap: 22px; }
+.nav-main a[data-layer]::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--layer); margin-right: 7px; vertical-align: 1px; }
+.nav-main a[aria-current] { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--layer, var(--accent)); }
+.topbar .nav-sub { align-items: center; gap: 16px; padding-top: 6px; border-top: 1px solid var(--grid); }
+.nav-sub a { font-size: 13.5px; padding: 2px 0 7px; }
+.nav-sub a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--layer); }
+.nav-sub .nav-xref { color: var(--muted); text-decoration: underline dotted; text-underline-offset: 4px; }
+.nav-sub .nav-xref:hover { color: var(--ink); }
+.nav-draft { font-size: 10.5px; font-weight: 600; padding: 0 5px; margin-left: 4px; border-radius: 4px;
+  border: 1px dashed var(--k-4); color: var(--ink-2); vertical-align: 1px; }
+
+/* The tag: a short label with a coloured bar, ink text for contrast. */
+:is(.section, article, .sb-main)[data-layer]::before, .layer-mark {
+  display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+  line-height: 1.7; padding: 0 8px 0 6px; border-radius: 4px; color: var(--ink); white-space: nowrap;
+  background: color-mix(in srgb, var(--layer) 15%, transparent); border-left: 3px solid var(--layer);
+}
+:is(.section, article, .sb-main)[data-layer]::before { margin-bottom: 8px; }
+:is(.section, article, .sb-main)[data-layer="draft"]::before { border-left-style: dashed; }
+.nav-sub .layer-mark { flex: none; margin-bottom: 5px; }
+:is(.section, article, .sb-main)[data-layer="data"]::before { content: "Taiwan data"; }
+:is(.section, article, .sb-main)[data-layer="model"]::before { content: "Model input"; }
+:is(.section, article, .sb-main)[data-layer="check"]::before { content: "Model check: model vs data"; }
+:is(.section, article, .sb-main)[data-layer="result"]::before { content: "Model result"; }
+:is(.section, article, .sb-main)[data-layer="draft"]::before { content: "Draft result, not reviewed"; }
+html[lang="zh-Hant"] :is(.section, article, .sb-main)[data-layer="data"]::before { content: "台灣資料"; }
+html[lang="zh-Hant"] :is(.section, article, .sb-main)[data-layer="model"]::before { content: "模型輸入"; }
+html[lang="zh-Hant"] :is(.section, article, .sb-main)[data-layer="check"]::before { content: "模型檢驗：模型與實際資料比較"; }
+html[lang="zh-Hant"] :is(.section, article, .sb-main)[data-layer="result"]::before { content: "模擬結果"; }
+html[lang="zh-Hant"] :is(.section, article, .sb-main)[data-layer="draft"]::before { content: "草稿結果，尚未審查"; }
+
+/* Home: cards grouped by section, with a legend of the tags. */
+.layer-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: 0 0 18px; font-size: 13px; color: var(--ink-2); }
+.layer-legend .layer-mark { margin-right: 6px; }
+.card-group { margin: 0 0 22px; }
+.card-group > h3 { margin: 0 0 10px; font-size: 15px; display: flex; align-items: center; gap: 10px; }
+.card-group > h3 .muted { font-weight: 400; font-size: 13px; }
+
+/* Phones: with three navigation rows a pinned header would take a third of the screen,
+   so it scrolls away with the page there. */
+@media (max-width: 760px) {
+  .topbar { position: static; }
+  html { scroll-padding-top: 12px; }
+}

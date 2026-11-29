@@ -163,7 +163,7 @@ cd docs && python -m http.server 8000       # then open http://localhost:8000
 | Project log, open tasks (roadmap) and release changelog | `notes/log.md`, `notes/todo.md` and `CHANGELOG.md` (`tem-vX.Y.Z` tags) |
 | What the model fork changes in PyPSA-Earth | [FORK_CHANGES.md](https://github.com/BartonChenTW/pypsa-earth/blob/taiwan/FORK_CHANGES.md) |
 | The 2050 net-zero pathway | `notes/TAIWAN_2050_PATHWAY.md` |
-| Every data source, with links and checksums | `data/sources.csv`, and the Model data page of the website |
+| Every data source, with links and checksums | `data/sources.csv`, and the Model inputs page of the website |
 | Contributing data or code | `CONTRIBUTING.md` |
 
 ## Troubleshooting

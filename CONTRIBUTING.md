@@ -51,7 +51,7 @@ code, and corrections to the website or its Chinese text.
 | --- | --- | --- |
 | `sources.csv` | **The source registry.** One row per document, dataset or web page. Everything else refers to it by `source_id`. | hand |
 | `official/` | Downloaded official files, kept byte for byte (SHA-256 in `sources.csv`) | hand (download) |
-| `taiwan_key_facts.csv` | Key figures shown on the website's Taiwan energy data page | hand |
+| `taiwan_key_facts.csv` | Key figures shown on the website's Energy statistics page | hand |
 | `taiwan_energy_catalog.csv` | Catalogue of Taiwan data sources (provider, content, format, licence) | hand |
 | `taiwan_timeseries.csv` | History, projections and targets by year | **generated** by `build_timeseries.py`; do not edit by hand |
 | `taipower_plant_mapping.csv` | Taipower unit names → plant, fuel, technology, coordinates and their source | hand |

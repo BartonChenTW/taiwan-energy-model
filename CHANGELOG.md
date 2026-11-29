@@ -5,6 +5,19 @@ Release tags for this repository use the `tem-vX.Y.Z` prefix (to remain distinct
 
 ## [Unreleased]
 
+### Changed
+- **Website structure, phase 1 (`notes/WEBSITE_RESTRUCTURE_PLAN.md`):**
+  - The menu has three sections: Taiwan data, The model, Results, plus Home and About. It replaces
+    the 12 tabs in one row. A second row lists the pages of the current section.
+  - `viewer/site_nav.py` writes the menu into every page from one definition; `stamp_assets.py` runs it.
+  - Every page section is tagged: Taiwan data, Model input, Model check, Model result or Draft, in
+    both languages.
+  - Clearer page names: Model dashboard → Results: today's system and plans, Model data → Model
+    inputs, Taiwan energy data → Energy statistics, Sector model (draft) → 2050 pathway (draft).
+  - Home cards are grouped by section, with a legend of the tags.
+  - Anchor jumps clear the sticky header at any width and language; on phones the header scrolls
+    away.
+
 ### Added
 - **`setup.sh`:** one-command setup for a new machine. It clones the model fork next to this
   repository at the `model.lock` commit, creates the conda environment from the matching lock file,

@@ -1,7 +1,8 @@
 """
 Stamp the website's CSS/JS links with a hash of their content (cache busting),
 and inject/update the website version number (vX.Y.Z / tem-vX.Y.Z) and project
-log/todo links in every page's eyebrow, top toolbar, and footer.
+log/todo links in every page's eyebrow, top toolbar, and footer. It first writes the
+navigation from viewer/site_nav.py into every page.
 
 Run before publishing (the exporter runs it too):
 
@@ -48,7 +49,10 @@ def repo_version(root=ROOT) -> str:
 
 
 def stamp(docs=DOCS):
-    changed = []
+    # Navigation first (one definition in site_nav.py), then version stamps.
+    from site_nav import apply as apply_nav
+
+    changed = apply_nav(docs)
     versions = {}
     ver = repo_version()
     ver_num = ver[4:] if ver.startswith("tem-v") else ver
@@ -110,7 +114,8 @@ def stamp(docs=DOCS):
 
         if new != text:
             page.write_text(new, encoding="utf-8")
-            changed.append(page.name)
+            if page.name not in changed:
+                changed.append(page.name)
     return changed, versions
 
 

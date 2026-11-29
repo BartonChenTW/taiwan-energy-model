@@ -13,7 +13,7 @@
 | 我想… | 從這裡開始 | 需要安裝嗎？ |
 | --- | --- | --- |
 | **看結果**（情境、電網、氣象、2050 路徑） | 網站：https://bartonchentw.github.io/taiwan-energy-model/ | 不需要 |
-| **使用台灣資料**於自己的研究或工作 | [`data/sources.csv`](data/sources.csv)（所有來源，含連結與檢查碼）、[`data/`](data/) 中的資料表，以及 [`data/official/`](data/official/) 中的原始檔；也可在網站的[台灣能源資料](https://bartonchentw.github.io/taiwan-energy-model/taiwan-data.html)與[模型資料](https://bartonchentw.github.io/taiwan-energy-model/model-data.html)頁面瀏覽 | 不需要，皆為 CSV／JSON／PDF |
+| **使用台灣資料**於自己的研究或工作 | [`data/sources.csv`](data/sources.csv)（所有來源，含連結與檢查碼）、[`data/`](data/) 中的資料表，以及 [`data/official/`](data/official/) 中的原始檔；也可在網站的[能源統計](https://bartonchentw.github.io/taiwan-energy-model/taiwan-data.html)與[模型輸入](https://bartonchentw.github.io/taiwan-energy-model/model-data.html)頁面瀏覽 | 不需要，皆為 CSV／JSON／PDF |
 | **自己執行模型** | 下方的[執行模型](#執行模型)，再看 [GETTING_STARTED.zh-TW.md](GETTING_STARTED.zh-TW.md) | 需要 |
 | **用 Jupyter 檢視結果** | [`viewer/simulation_viewer.ipynb`](viewer/simulation_viewer.ipynb)（已求解的結果）、[`viewer/raw_input_viewer.ipynb`](viewer/raw_input_viewer.ipynb)（輸入資料）；見入門指南第 5 節 | 需要，且須先完成一次執行 |
 | **快速試算「如果…會怎樣」情境** | 情境沙盒 [`sandbox/`](sandbox/)，見入門指南第 6 節（須先完成全年執行） | 需要 |

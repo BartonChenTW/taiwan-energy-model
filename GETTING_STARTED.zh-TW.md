@@ -163,7 +163,7 @@ cd docs && python -m http.server 8000       # 然後開啟 http://localhost:8000
 | 專案紀錄、待辦事項（路線圖）與版本紀錄 | `notes/log.md`、`notes/todo.md` 與 `CHANGELOG.md`（`tem-vX.Y.Z` 標籤） |
 | 模型分支對 PyPSA-Earth 的修改 | [FORK_CHANGES.md](https://github.com/BartonChenTW/pypsa-earth/blob/taiwan/FORK_CHANGES.md) |
 | 2050 淨零路徑 | `notes/TAIWAN_2050_PATHWAY.md` |
-| 所有資料來源，含連結與檢查碼 | `data/sources.csv`，以及網站的「模型資料」頁 |
+| 所有資料來源，含連結與檢查碼 | `data/sources.csv`，以及網站的「模型輸入」頁 |
 | 貢獻資料或程式 | `CONTRIBUTING.zh-TW.md`（中文） |
 
 ## 疑難排解
