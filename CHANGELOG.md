@@ -24,6 +24,22 @@ Release tags for this repository use the `tem-vX.Y.Z` prefix (to remain distinct
   AGENTS point to `setup.sh`.
 
 ### Added
+- **Website structure, phase 4 (`notes/WEBSITE_RESTRUCTURE_PLAN.md`):** the last two mixed pages are
+  split along the line between Taiwan data and the model.
+  - `grid.html` keeps Taiwan's grid statistics, resilience plan and fuel supply (Taiwan data). The
+    OSM-to-model network, the corridors vs official transfer margins, the 345 kV cutsets and the
+    OSM explorers (now collapsed) move to `model-grid.html` (The model › Grid & regions). The
+    regional LNG blockade table moves to `energy-security.html`.
+  - `weather-re.html` keeps ERA5 weather and renewable potential (The model), with a new "Checks
+    against Taiwan data" section. Measured capacity factors, resource surveys and county solar
+    approvals move to `weather-data.html` (Taiwan data › Weather & resources). The weather and
+    drought stress tests move to `results-plans.html`.
+  - Old anchors (`grid.html#sec-model`, `weather-re.html#sec-taiwan-local`, ...) open the new
+    page, keeping the language. The menu no longer needs links to parts of pages.
+  - `grid.js` and `weather-re.js` draw only the parts present on each page, so one script serves
+    several pages. Long dropdowns no longer widen the page on phones.
+  - The menu tabs no longer shift when you change page (the current tab keeps its width), and
+    Home and the Overview pages carry the same bilingual site name as the other pages.
 - **Website structure, phase 3 (`notes/WEBSITE_RESTRUCTURE_PLAN.md`):**
   - Split `docs/dashboard.html` into focused pages by layer: `results-today.html` (Results › Today's system 2013), `results-plans.html` (Results › 2030 / 2034 plans), `runs.html` (Results › All runs), `validation.html` (The model › Validation), and `run-inputs.html` (The model › Run inputs).
   - Split `docs/taiwan-data.html` into `electricity.html` (Electricity: history & plans, with "All series" collapsed), `sectors.html` (Energy use by sector), `sources.html` (shared Sources & SHA-256 reference registry), and the collapsed Key figures explorer on `data.html#facts`.

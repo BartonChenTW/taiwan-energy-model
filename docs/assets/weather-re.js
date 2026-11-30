@@ -2,7 +2,11 @@
    Reads docs/data/weather_re_data.json exported by viewer/export_weather_re_data.py. */
 
 (() => {
-  const $ = (id) => document.getElementById(id);
+  // One script serves several pages (phase 4 split): each page holds only some of the elements,
+  // so missing ones get a detached placeholder and charts are drawn only where their element exists.
+  const $ = (id) => document.getElementById(id) || document.createElement("div");
+  const plot = (id, ...args) => (document.getElementById(id) ? Plotly.newPlot(id, ...args) : null);
+  const alertBox = (id) => document.getElementById(id) || document.querySelector(".status-list") || $(id);
   const esc = (s) => String(s ?? "")
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const isZh = () => (document.documentElement.lang || "").toLowerCase().startsWith("zh");
@@ -182,7 +186,7 @@
       hoverinfo: "text", showlegend: false,
     };
 
-    Plotly.newPlot("chart-weather-map", [trace, regionOutlines(d)], plotLayout({
+    plot("chart-weather-map", [trace, regionOutlines(d)], plotLayout({
       margin: { t: 6, r: 6, b: 6, l: 6 },
       geo: {
         scope: "asia", projection: { type: "mercator" },
@@ -196,7 +200,7 @@
 
     // Wind rose (barpolar)
     const rose = cut.wind_roses.find((r) => r.id === state.roseSite) || cut.wind_roses[0];
-    Plotly.newPlot("chart-wind-rose", [{
+    plot("chart-wind-rose", [{
       type: "barpolar",
       theta: rose.sectors,
       r: rose.freq_pct,
@@ -223,7 +227,7 @@
     // Monthly climate dual axis
     const months = isZh() ? MONTHS_ZH : MONTHS_EN;
     const mc = cut.monthly;
-    Plotly.newPlot("chart-monthly-climate", [
+    plot("chart-monthly-climate", [
       {
         type: "scatter", mode: "lines+markers",
         name: pick("Wind 100 m (m/s)", "100m 風速 (m/s)"),
@@ -271,7 +275,7 @@
         });
       }
     }
-    Plotly.newPlot("chart-monthly-cf", traces, plotLayout({
+    plot("chart-monthly-cf", traces, plotLayout({
       yaxis: { title: pick("Capacity factor (%)", "容量因數 (%)"), rangemode: "tozero", gridcolor: css("--grid") },
     }), { responsive: true });
 
@@ -302,7 +306,7 @@
     // Diurnal profile (UTC+8)
     const vcur = d.variability[state.year];
     const hrs = Array.from({ length: 24 }, (_, i) => `${String(i).padStart(2, "0")}:00`);
-    Plotly.newPlot("chart-diurnal", [
+    plot("chart-diurnal", [
       { type: "scatter", mode: "lines", name: pick("Solar (Summer)", "光電（夏月）"), x: hrs, y: (vcur.diurnal_tw_local.summer.solar || []).map((x) => +(x * 100).toFixed(1)), line: { color: "#ea580c", width: 2.5 } },
       { type: "scatter", mode: "lines", name: pick("Solar (Winter)", "光電（冬月）"), x: hrs, y: (vcur.diurnal_tw_local.winter.solar || []).map((x) => +(x * 100).toFixed(1)), line: { color: "#fb923c", width: 2, dash: "dash" } },
       { type: "scatter", mode: "lines", name: pick("Offshore DC (Winter)", "離岸 DC（冬月）"), x: hrs, y: (vcur.diurnal_tw_local["winter"]["offwind-dc"] || []).map((x) => +(x * 100).toFixed(1)), line: { color: "#1d4ed8", width: 2.5 } },
@@ -313,7 +317,7 @@
     }), { responsive: true });
 
     // Hydro inflow (2013 vs 2018)
-    Plotly.newPlot("chart-hydro-inflow", [
+    plot("chart-hydro-inflow", [
       { type: "bar", name: "2013", x: months, y: v13.hydro_monthly_gwh, marker: { color: "#0891b2" } },
       { type: "bar", name: "2018", x: months, y: v18.hydro_monthly_gwh, marker: { color: "#67e8f9" } },
     ], plotLayout({
@@ -379,7 +383,7 @@
       text: c.cells.map((x) => `<b>${x[1]}°N, ${x[0]}°E</b><br>${pick("Eligible potential", "可用技術潛力")}: <b>${fmt(x[2], 0)} MW</b>`),
       hoverinfo: "text", showlegend: false,
     };
-    Plotly.newPlot("chart-potential-map", [trace, regionOutlines(d)], plotLayout({
+    plot("chart-potential-map", [trace, regionOutlines(d)], plotLayout({
       margin: { t: 6, r: 6, b: 6, l: 6 },
       geo: {
         scope: "asia", projection: { type: "mercator" },
@@ -414,7 +418,7 @@
       </table>
     `;
 
-    Plotly.newPlot("chart-potential-bars", [{
+    plot("chart-potential-bars", [{
       type: "bar",
       x: d.potential.map((p) => p.carrier),
       y: d.potential.map((p) => p.potential_TWh_2013),
@@ -465,7 +469,7 @@
     if (!tl) return;
     const emp = tl.empirical_cf_2016_2025 || [];
     const yrs = emp.map((r) => r.year);
-    Plotly.newPlot("chart-tw-empirical-cf", [
+    plot("chart-tw-empirical-cf", [
       { type: "scatter", mode: "lines+markers", name: pick("Solar PV (actual)", "太陽光電（實績）"), x: yrs, y: emp.map((r) => +(r.solar_cf * 100).toFixed(1)), line: { color: "#ea580c", width: 2.3 } },
       { type: "scatter", mode: "lines+markers", name: pick("Wind fleet (on+offshore actual)", "風力整體（陸＋離岸實績）"), x: yrs, y: emp.map((r) => +(r.wind_cf * 100).toFixed(1)), line: { color: "#2563eb", width: 2.5 } },
       { type: "scatter", mode: "lines+markers", name: pick("Conventional hydro (actual)", "慣常水力（實績）"), x: yrs, y: emp.map((r) => +(r.hydro_cf * 100).toFixed(1)), line: { color: "#0891b2", width: 2.2 } },
@@ -549,7 +553,7 @@
   function renderCountyAndPolicy(d) {
     const cs = d.county_solar;
     const top = cs.counties.slice(0, 15).reverse();
-    Plotly.newPlot("chart-county-solar", [{
+    plot("chart-county-solar", [{
       type: "bar", orientation: "h",
       y: top.map((c) => pick(c.county_en, c.county_zh)),
       x: top.map((c) => c.total_MW),
@@ -557,7 +561,7 @@
       textposition: "outside",
       marker: { color: css("--k-4") || "#d97706" },
     }], plotLayout({
-      margin: { t: 16, r: 90, b: 36, l: 120 },
+      margin: { t: 16, r: 130, b: 36, l: 120 },
       xaxis: { title: pick("Cumulative approved MW (2015–2025)", "累計同意備案 MW (2015–2025)"), gridcolor: css("--grid") },
     }), { responsive: true });
 
@@ -627,7 +631,7 @@
       wireEvents();
       renderAll();
     } catch (err) {
-      $("wr-alerts").innerHTML = `<div class="status critical"><span class="icon" aria-hidden="true">!</span><span>${pick("Failed to load docs/data/weather_re_data.json", "無法載入 docs/data/weather_re_data.json")}: ${esc(err.message)}</span></div>`;
+      alertBox("wr-alerts").innerHTML = `<div class="status critical"><span class="icon" aria-hidden="true">!</span><span>${pick("Failed to load docs/data/weather_re_data.json", "無法載入 docs/data/weather_re_data.json")}: ${esc(err.message)}</span></div>`;
     }
   }
 

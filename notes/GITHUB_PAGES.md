@@ -15,19 +15,21 @@ The site entry point is `docs/index.html`, the landing page. The pages, by menu 
 | Taiwan data | Overview: key messages, cards, searchable key figures | `docs/data.html` | `assets/taiwan-data.js` |
 | Taiwan data | Electricity: history & plans | `docs/electricity.html` | `assets/taiwan-data.js` |
 | Taiwan data | Energy use by sector | `docs/sectors.html` | `assets/taiwan-data.js` |
-| Taiwan data | Grid & fuel supply (Taiwan electrical grid, substations, LNG & fuel supply) | `docs/grid.html` | `assets/grid.js` |
+| Taiwan data | Grid & fuel supply (Taiwan electrical grid, substations, resilience plan, LNG & fuel supply) | `docs/grid.html` | `assets/grid.js` |
 | Taiwan data | Taiwan's energy challenges | `docs/challenges.html` | `assets/pages.js` |
+| Taiwan data | Weather & resources (measured capacity factors, resource surveys, county solar approvals) | `docs/weather-data.html` | `assets/weather-re.js` |
 | Taiwan data | Sources & SHA-256 reference registry | `docs/sources.html` | `assets/taiwan-data.js` |
 | The model | Overview: key messages, cards | `docs/model.html` | `assets/pages.js` |
 | The model | Model inputs (grid, plants, renewable potential, costs) | `docs/model-data.html` | `assets/model-data.js` |
 | The model | Run inputs (per-run hourly demand, weather availability, technology data) | `docs/run-inputs.html` | `assets/app.js` |
-| The model | Weather & RE potential (ERA5 2013/2018, wind roses, Dunkelflaute, 5-carrier potential) | `docs/weather-re.html` | `assets/weather-re.js` |
+| The model | Grid & regions (OSM → 6 regions, corridors vs transfer margins, 345 kV cutsets, OSM explorers) | `docs/model-grid.html` | `assets/grid.js` |
+| The model | Weather & RE potential (ERA5 2013/2018, wind roses, Dunkelflaute, 5-carrier potential, checks against Taiwan data) | `docs/weather-re.html` | `assets/weather-re.js` |
 | The model | Validation (PyPSA-Earth default vs Taiwan data & actual mix) | `docs/validation.html` | `assets/app.js` |
 | Results | Overview: key messages, cards | `docs/results.html` | `assets/pages.js` |
 | Results | Today's system (2013) (old `index.html?case=...` and `dashboard.html?case=...` redirect here) | `docs/results-today.html` | `assets/app.js` |
-| Results | 2030 / 2034 plans (weather years & official MOEA scenarios) | `docs/results-plans.html` | `assets/app.js` |
+| Results | 2030 / 2034 plans (weather years, official MOEA scenarios, weather stress tests) | `docs/results-plans.html` | `assets/app.js`, `assets/weather-re.js` |
 | Results | 2050 pathway (draft) | `docs/sector-draft.html` | `assets/sector-draft.js`, `assets/sector-pathway.js` |
-| Results | Energy security | `docs/energy-security.html` | `assets/security.js` |
+| Results | Energy security (incl. regional LNG blockade) | `docs/energy-security.html` | `assets/security.js`, `assets/grid.js` |
 | Results | Sandbox | `docs/sandbox.html` | `assets/sandbox.js` |
 | Results | All runs (run inventory & mix across runs) | `docs/runs.html` | `assets/app.js` |
 | Results | Request a run | `docs/request.html` | `assets/request.js` |
@@ -68,9 +70,9 @@ The console prints each case with its warnings, so it doubles as a quick check o
 
 Results are exported as aggregated numbers. The model data page also publishes model inputs in full detail (substations, lines, each power plant, renewable potential per weather cell, cost rows); all of them come from public data (OpenStreetMap, Taipower open data, powerplantmatching, ERA5, technology-data). The repository is public, so everything in `docs/data/` is public too.
 
-## Grid & fuel supply page
+## Grid pages
 
-`docs/grid.html` reads `docs/data/grid_data.json`, written by `viewer/export_grid_data.py` (run on its own or through `export_dashboard_data.py`). It documents Taiwan's electrical grid (Taipower stats, 2005–2025 line losses & load factors, OpenStreetMap 734 substations and 2,129 lines/cables, PyPSA-Earth `elec.nc`/`elec_s_6_ec.nc` topology, 10-Year Grid Resilience Plan) and LNG/fuel supply networks.
+`docs/grid.html` and `docs/model-grid.html` (and the regional LNG blockade table on `docs/energy-security.html`) read `docs/data/grid_data.json`, written by `viewer/export_grid_data.py` (run on its own or through `export_dashboard_data.py`). It documents Taiwan's electrical grid (Taipower stats, 2005–2025 line losses & load factors, OpenStreetMap 734 substations and 2,129 lines/cables, PyPSA-Earth `elec.nc`/`elec_s_6_ec.nc` topology, 10-Year Grid Resilience Plan) and LNG/fuel supply networks.
 
 ## Model inputs page
 

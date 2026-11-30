@@ -1,7 +1,7 @@
 # Plan: restructure the website into Taiwan data → The model → Results
 
-Status: phases 1 and 2 merged into `main` (2026-11-29); phase 3 built on branch `web/phase3-split`
-(2026-11-29), waiting for review; phase 4 to do.
+Status: phases 1-3 merged into `main` (2026-11-29/30); phase 4 built on branch `web/phase4-split`
+(2026-11-30), waiting for review. That completes the plan.
 
 ## Why
 
@@ -61,9 +61,11 @@ The plan combines three options from the discussion:
   between `<!-- site-nav -->` markers.
   - `viewer/stamp_assets.py` runs it, so every export keeps it.
   - Row 1: Home | Taiwan data | The model | Results | About. Each section opens its landing page.
-  - Row 2: the section's tag, its landing page ("Overview"), then its pages. Parts of pages that
-    belong to another section until they are split (e.g. `grid.html#sec-model`) are listed there
-    as dotted links.
+  - Row 2: the section's tag, its landing page ("Overview"), then its pages. (`Link.xref_of` can
+    still list a part of another page as a dotted link; since phase 4 no page needs it.)
+  - Old combined pages (`dashboard.html`, `taiwan-data.html`) are short index pages; they and the
+    split pages (`grid.html`, `weather-re.html`) send old `#anchors` to the new page with a small
+    script in `<head>`.
 - **Layer tags:** a `data-layer` attribute on a section or panel; CSS writes the label in the page
   language.
 
@@ -93,8 +95,8 @@ merged only after review, and stays bilingual.
 | --- | --- | --- | --- |
 | 1 | Navigation generator; two-row menu; layer tags; clearer names (Model dashboard → Results: today's system and plans, Model data → Model inputs, Taiwan energy data → Energy statistics, Sector model → 2050 pathway); Home cards grouped by section. No URL changes. | ~½ day | done |
 | 2 | New Home (three doors, headline numbers read from `docs/data/`), section landing pages `data.html`, `model.html`, `results.html` | ½-1 day | done |
-| 3 | Split the Model dashboard (results / plans / validation / inputs / all runs) and Taiwan energy data (overview / electricity / sectors / sources) | ~1 day | built, in review |
-| 4 | Split Energy networks and Weather & RE at the data/model line; collapse explorers; redirect pages for old URLs and anchors | ~1 day | |
+| 3 | Split the Model dashboard (results / plans / validation / inputs / all runs) and Taiwan energy data (overview / electricity / sectors / sources) | ~1 day | done |
+| 4 | Split Energy networks and Weather & RE at the data/model line; collapse explorers; redirect pages for old URLs and anchors | ~1 day | built, in review |
 
 ### Phase 3 detail: where the heavy pages go
 
@@ -114,13 +116,27 @@ merged only after review, and stays bilingual.
 | Energy use in all sectors | Energy use by sector |
 | Data sources | Sources (shared by the data pages) |
 
+### Phase 4 detail: where the parts went
+
+| Part | Was on | Now on |
+| --- | --- | --- |
+| Grid statistics, losses, resilience plan, LNG terminals, pipelines, fuel stocks, network map | `grid.html` | Taiwan data › Grid & fuel supply (`grid.html`) |
+| OSM vs Taipower notices, corridors vs transfer margins, voltage and topology checks, 345 kV cutsets | `grid.html#sec-model` | The model › Grid & regions (`model-grid.html`); its map opens on the 6-region layer |
+| OSM substation and line explorers | `grid.html#sec-model` | `model-grid.html#sec-explorers`, collapsed |
+| Regional LNG blockade | `grid.html#regional-lng-blockade` | Results › Energy security (`energy-security.html#regional-lng-blockade`) |
+| ERA5 maps, variability, extremes, potential, exclusions | `weather-re.html` | The model › Weather & RE potential (`weather-re.html`) |
+| ERA5 vs Taiwan capacity factors; potential vs 2030/2050 targets | `weather-re.html#sec-taiwan-local`, `#sec-county-policy` | `weather-re.html#sec-checks` (Model check), linked from Validation |
+| Measured capacity factors 2016-2025, resource surveys, county solar approvals | `weather-re.html#sec-taiwan-local`, `#sec-county-policy` | Taiwan data › Weather & resources (`weather-data.html`) |
+| Weather-year, drought and onshore-wind stress tests | `weather-re.html#interannual-stress` | Results › 2030 / 2034 plans (`results-plans.html#interannual-stress`) |
+
 ## Known issues to handle later
 
-- **Narrow screens:** the toolbar and some tables are wider than the screen. This was already the
-  case before phase 1. Desktop Chrome cannot render narrower than about 500 px, so check it on a
-  phone or in device emulation.
+- **Narrow screens:** wide tables scroll inside their own box. Since phase 4 no checked page
+  scrolls sideways at 390 px (checked in an iframe, since desktop Chrome cannot render narrower
+  than about 500 px); a check on a real phone is still to do.
 - **Toolbar on phones:** at about 390 px the language button wraps ("繁/中") and the toolbar
-  crowds the title. The new pages themselves have no horizontal scroll at 390 px (checked in
-  an iframe, since desktop Chrome cannot render narrower than about 500 px).
+  crowds the title.
+- **Network map:** the outline of a small island shows in the top-left corner of the map on
+  `grid.html` and `model-grid.html`. It was already there before the split.
 - **Unused language strings:** `nav_*` keys in `assets/app.js`, `sandbox.js` and `taiwan-data.js`
   still hold old page names. They are left over from older menus; nothing uses them now.

@@ -3,17 +3,33 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Taiwan Energy Networks: Electrical Grid &amp; Fuel Supply</title>
-    <meta name="title-en" content="Taiwan Energy Networks: Electrical Grid & Fuel Supply" />
-    <meta name="title-zh" content="台灣能源網路：輸配電網與燃料管網" />
+    <title>Grid &amp; Fuel Supply | Taiwan Energy System Platform</title>
+    <meta name="title-en" content="Grid &amp; Fuel Supply | Taiwan Energy System Platform" />
+    <meta name="title-zh" content="電網與燃料供應 | 台灣能源系統平台" />
     <meta
       name="description"
-      content="Detailed Taiwan electrical transmission grid (345/161/69 kV), substations, line losses, PyPSA-Earth 6-region corridors, 10-year resilience plan, and 7 LNG terminals &amp; subsea gas pipelines."
+      content="Detailed Taiwan electrical transmission grid (345/161/69 kV), substations, line losses, 10-year resilience plan, and 7 LNG terminals &amp; subsea gas pipelines."
     />
-    <link rel="stylesheet" href="assets/site.css?v=82f51d98" />
+    <script>
+      // Parts of this page moved in the phase 4 split; old anchors open their new page.
+      (function () {
+        var map = {
+          "#sec-model": "model-grid.html#sec-model",
+          "#high-res-cutsets": "model-grid.html#high-res-cutsets",
+          "#regional-lng-blockade": "energy-security.html#regional-lng-blockade"
+        };
+        var dest = map[location.hash];
+        if (dest) {
+          var lang = new URLSearchParams(location.search).get("lang");
+          var parts = dest.split("#");
+          location.replace(parts[0] + (lang ? "?lang=" + encodeURIComponent(lang) : "") + "#" + parts[1]);
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="assets/site.css?v=45cec524" />
     <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
     <script src="assets/pages.js?v=3dee9410" defer></script>
-    <script src="assets/grid.js?v=3586c6a4" defer></script>
+    <script src="assets/grid.js?v=819f180a" defer></script>
     <script data-goatcounter="https://taiwan-energy-system-platform.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </head>
   <body>
@@ -22,8 +38,8 @@
         <div>
           <div class="eyebrow"><span class="t-en">Taiwan Energy System Platform</span><span class="t-zh">台灣能源系統平台</span> <a class="ver-badge" href="https://github.com/BartonChenTW/taiwan-energy-model/releases/tag/tem-v0.3.0" rel="noopener" title="Website release version (tem-v0.3.0)"><span class="t-en">Version</span><span class="t-zh">版本</span> v0.3.0</a></div>
           <h1>
-            <span class="t-en">Taiwan energy networks: grid, gas and supply</span>
-            <span class="t-zh">台灣能源網路：輸配電網與燃料管網</span>
+            <span class="t-en">Grid &amp; fuel supply</span>
+            <span class="t-zh">電網與燃料供應</span>
           </h1>
         </div>
         <div class="toolbar">
@@ -51,15 +67,14 @@
         <a href="sectors.html"><span class="t-en">Energy use by sector</span><span class="t-zh">各部門能源使用</span></a>
         <a href="grid.html" aria-current="page"><span class="t-en">Grid &amp; fuel supply</span><span class="t-zh">電網與燃料供應</span></a>
         <a href="challenges.html"><span class="t-en">Taiwan's challenges</span><span class="t-zh">台灣的能源挑戰</span></a>
+        <a href="weather-data.html"><span class="t-en">Weather &amp; resources</span><span class="t-zh">氣象與再生資源</span></a>
         <a href="sources.html"><span class="t-en">Sources</span><span class="t-zh">資料來源</span></a>
-        <a href="weather-re.html#sec-taiwan-local" class="nav-xref" title="A part of the page: Weather &amp; RE potential"><span class="t-en">Measured weather &amp; RE data</span><span class="t-zh">實測氣象與再生能源資料</span></a>
       </nav>
       <script>(function(){var t=document.currentScript.closest('.topbar');if(!t||!window.ResizeObserver)return;new ResizeObserver(function(){document.documentElement.style.setProperty('--topbar-h',t.offsetHeight+'px')}).observe(t);})();</script>
       <!-- /site-nav -->
       <nav class="shell tabs inline" aria-label="Sections">
         <a href="#sec-map"><span class="t-en">Interactive map</span><span class="t-zh">互動地圖</span></a>
         <a href="#sec-stats"><span class="t-en">Official grid &amp; losses</span><span class="t-zh">官方電網與線損</span></a>
-        <a href="#sec-model"><span class="t-en">OSM &amp; PyPSA model</span><span class="t-zh">OSM 與模型路網</span></a>
         <a href="#sec-upgrades"><span class="t-en">Resilience &amp; storage</span><span class="t-zh">電網韌性與儲能</span></a>
         <a href="#sec-gas"><span class="t-en">Gas &amp; fuel networks</span><span class="t-zh">天然氣與燃料管網</span></a>
         <a href="#sec-sources"><span class="t-en">Sources</span><span class="t-zh">資料來源</span></a>
@@ -67,19 +82,15 @@
     </header>
 
     <main class="shell">
-      <p class="intro sub">
-        <span class="t-en">
-          Taiwan's power grid runs as a long north–south 345 kV spine backed by 161 kV and 69 kV loops, while almost all fossil fuel enters through LNG receiving terminals, coal ports, and coastal refineries connected by subsea and onshore trunk pipelines. This page brings together official Taipower and MOEA network data, OpenStreetMap spatial objects, PyPSA-Earth network aggregation, and gas/fuel infrastructure.
-        </span>
-        <span class="t-zh">
-          台灣電力網以南北向 345 kV 超高壓主幹線為骨幹，搭配 161 kV 與 69 kV 區域迴路；幾乎所有化石燃料則經由液化天然氣（LNG）接收站、燃煤卸煤港及沿海煉油廠輸入，並透過海陸輸氣幹線串聯。本頁彙整經濟部與台電官方電網統計、OpenStreetMap（OSM）空間圖資、PyPSA-Earth 路網簡化過程與天然氣／燃料供應網路。
-        </span>
-      </p>
+      <article class="summary-box" data-layer="data">
+        <p><span class="t-en">Taiwan's power grid runs as a long north–south 345 kV spine backed by 161 kV and 69 kV loops. Almost all fossil fuel arrives by sea, through LNG terminals, coal ports and coastal refineries linked by subsea and onshore pipelines. This page collects Taipower and MOEA grid statistics, the grid resilience plan, and the gas, coal and oil supply infrastructure.</span><span class="t-zh">台灣電網以南北向 345 kV 超高壓主幹線為骨幹，搭配 161 kV 與 69 kV 區域迴路；幾乎所有化石燃料都經海運輸入，經由液化天然氣接收站、卸煤港與沿海煉油廠，並以海陸輸氣管線串聯。本頁彙整台電與經濟部電網統計、強化電網韌性計畫，以及天然氣、燃煤與石油供應設施。</span></p>
+        <p class="summary-links"><span class="t-en">How the model simplifies this grid into regions: <a href="model-grid.html">Grid &amp; regions in the model</a>. What happens if LNG ships stop: <a href="energy-security.html">Energy security</a>.</span><span class="t-zh">模型如何把電網簡化為分區：<a href="model-grid.html">模型中的電網與分區</a>。若 LNG 船運中斷會如何：<a href="energy-security.html">能源安全</a>。</span></p>
+      </article>
 
-      <section class="status-list" id="grid-alerts" aria-label="Data notices"></section>
+      <section class="status-list" id="grid-notices" aria-label="Data notices"></section>
       <section class="tiles" id="grid-tiles" aria-label="Network summary"></section>
 
-      <section id="sec-map" class="section" data-layer="model">
+      <section id="sec-map" class="section" data-layer="data">
         <h2>
           <span class="t-en">Interactive Taiwan energy network map</span>
           <span class="t-zh">台灣能源網路互動地圖</span>
@@ -122,102 +133,6 @@
             <div id="table-grid-losses" class="table-wrap"></div>
           </article>
         </div>
-      </section>
-
-      <section id="sec-model" class="section" data-layer="model">
-        <h2>
-          <span class="t-en">OpenStreetMap coverage &amp; PyPSA-Earth network aggregation</span>
-          <span class="t-zh">OpenStreetMap 圖資涵蓋率與 PyPSA-Earth 路網簡化分析</span>
-        </h2>
-
-        <article class="panel">
-          <h3>
-            <span class="t-en">Six-region corridors vs. official transfer margins</span>
-            <span class="t-zh">六區模型跨區輸電廊道與官方輸電裕度比較</span>
-          </h3>
-          <p class="sub" id="corridor-sub"></p>
-          <div id="table-corridors" class="table-wrap"></div>
-        </article>
-
-        <div class="grid two">
-          <article class="panel">
-            <h3>
-              <span class="t-en">Voltage comparison: Official vs. OSM Raw vs. PyPSA <code>elec.nc</code></span>
-              <span class="t-zh">電壓層級比對：官方統計 vs. OSM 原始圖資 vs. PyPSA <code>elec.nc</code></span>
-            </h3>
-            <div id="chart-osm-voltage" class="chart"></div>
-          </article>
-          <article class="panel">
-            <h3>
-              <span class="t-en">Model topology checks &amp; OSM data notes</span>
-              <span class="t-zh">模型拓樸檢查與 OSM 圖資異常說明</span>
-            </h3>
-            <div id="table-topology-checks" class="table-wrap"></div>
-          </article>
-        </div>
-
-        <article class="panel">
-          <h3>
-            <span class="t-en">OSM substation explorer</span>
-            <span class="t-zh">OSM 變電所明細檢索</span>
-          </h3>
-          <div class="filters">
-            <label class="grow">
-              <span><span class="t-en">Search name, operator or ID</span><span class="t-zh">搜尋名稱、營運機構或 ID</span></span>
-              <input id="sub-search" type="search" />
-            </label>
-            <label>
-              <span><span class="t-en">Voltage tier</span><span class="t-zh">電壓等級</span></span>
-              <select id="sub-volt"></select>
-            </label>
-            <label>
-              <span><span class="t-en">Placement / type</span><span class="t-zh">型式（屋內/屋外等）</span></span>
-              <select id="sub-loc"></select>
-            </label>
-            <label>
-              <span><span class="t-en">Model region</span><span class="t-zh">模型區域</span></span>
-              <select id="sub-reg"></select>
-            </label>
-          </div>
-          <p class="note muted" id="sub-count"></p>
-          <div id="table-substations" class="table-wrap" style="max-height: 460px; overflow: auto"></div>
-        </article>
-
-        <article class="panel">
-          <h3>
-            <span class="t-en">OSM transmission line &amp; cable explorer</span>
-            <span class="t-zh">OSM 輸電線路與海纜／電纜檢索</span>
-          </h3>
-          <div class="filters">
-            <label class="grow">
-              <span><span class="t-en">Search circuit name or ID</span><span class="t-zh">搜尋迴路名稱或 ID</span></span>
-              <input id="line-search" type="search" />
-            </label>
-            <label>
-              <span><span class="t-en">Voltage</span><span class="t-zh">電壓等級</span></span>
-              <select id="line-volt"></select>
-            </label>
-            <label>
-              <span><span class="t-en">Kind (overhead / cable)</span><span class="t-zh">類型（架空／地下與海纜）</span></span>
-              <select id="line-kind"></select>
-            </label>
-          </div>
-          <p class="note muted" id="line-count"></p>
-          <div id="table-lines" class="table-wrap" style="max-height: 460px; overflow: auto"></div>
-        </article>
-
-        <article class="panel" id="high-res-cutsets">
-          <h3>
-            <span class="t-en">345 kV latitudinal bottlenecks &amp; 12-subregion clustering preview (vs. 6 nodes)</span>
-            <span class="t-zh">345 kV 南北跨區斷面與 12 分區高解析度電網對照（vs. 6 區模型）</span>
-          </h3>
-          <p class="sub" id="cutsets-sub"></p>
-          <div id="table-cutsets" class="table-wrap"></div>
-          <details style="margin-top: 12px">
-            <summary><span class="t-en">Show 12-subregion clustering breakdown (79 substations in elec_s.nc)</span><span class="t-zh">顯示 12 分區整併明細（由 79 節點 elec_s.nc 分群）</span></summary>
-            <div id="table-clusters-12" class="table-wrap" style="margin-top: 8px"></div>
-          </details>
-        </article>
       </section>
 
       <section id="sec-upgrades" class="section" data-layer="data">
@@ -272,17 +187,6 @@
             <div id="table-fuel-stocks" class="table-wrap"></div>
           </article>
         </div>
-        <article class="panel" id="regional-lng-blockade" data-layer="result">
-          <h3>
-            <span class="t-en">Sub-national LNG terminal &amp; northbound pipeline disruption stress tests (30-day summer blockade, 50% imports)</span>
-            <span class="t-zh">分區 LNG 接收站與北送海管中斷壓力測試（夏季 30 天封鎖、進口減半情境）</span>
-          </h3>
-          <p class="sub">
-            <span class="t-en">Replacing the single national LNG pool with South (Yongan 58%), Central (Taichung 28%), and North (Guantang 14%) gas pools connected by the northbound figure-8 trunk reveals how cutting the northbound subsea pipeline isolates North Taiwan's 9.6 GW of gas plants even when Taichung/Yongan still hold reserves.</span>
-            <span class="t-zh">將單一全國天然氣池拆分為南（永安 58%）、中（台中 28%）、北（觀塘 14%）三區並連結海陸北送幹線後，若切斷北送海管，即便中南部仍有餘裕氣源，北部 9.6 GW 燃氣機組仍將面臨斷氣孤島化與大量缺電。</span>
-          </p>
-          <div id="table-lng-blockade" class="table-wrap"></div>
-        </article>
       </section>
 
       <section id="sec-sources" class="section">

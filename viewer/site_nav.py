@@ -58,17 +58,16 @@ NAV = [
         Link("sectors.html", "Energy use by sector", "各部門能源使用"),
         Link("grid.html", "Grid & fuel supply", "電網與燃料供應"),
         Link("challenges.html", "Taiwan's challenges", "台灣的能源挑戰"),
+        Link("weather-data.html", "Weather & resources", "氣象與再生資源"),
         Link("sources.html", "Sources", "資料來源"),
-        Link("weather-re.html#sec-taiwan-local", "Measured weather & RE data", "實測氣象與再生能源資料",
-             xref_of="weather-re.html"),
     ]),
     Section("model", "The model", "模型", "model", [
         Link("model.html", "Overview", "總覽"),
         Link("model-data.html", "Model inputs", "模型輸入"),
         Link("run-inputs.html", "Run inputs", "單次模擬輸入"),
+        Link("model-grid.html", "Grid & regions", "電網與分區"),
         Link("weather-re.html", "Weather & RE potential", "氣象與再生能源潛力"),
         Link("validation.html", "Validation", "模型驗證"),
-        Link("grid.html#sec-model", "Grid in the model", "模型中的電網", xref_of="grid.html"),
     ]),
     Section("results", "Results", "模擬結果", "result", [
         Link("results.html", "Overview", "總覽"),
@@ -83,7 +82,7 @@ NAV = [
     Section("about", "About", "關於", None, [Link("about.html", "About", "關於")]),
 ]
 
-# Old combined pages kept as short index/redirect pages until Phase 4.
+# Old combined pages, kept as short index pages that send old links (and #anchors) to the split pages.
 LEGACY_OWNER = {
     "dashboard.html": "results",
     "taiwan-data.html": "data",

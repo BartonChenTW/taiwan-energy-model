@@ -7,7 +7,7 @@
     <meta name="title-en" content="The Model | Taiwan Energy System Platform" />
     <meta name="title-zh" content="模型 | 台灣能源系統平台" />
     <meta name="description" content="How Taiwan is represented in PyPSA-Earth: what the model is built from, what this project changed, and how it compares with Taiwan's data." />
-    <link rel="stylesheet" href="assets/site.css?v=82f51d98" />
+    <link rel="stylesheet" href="assets/site.css?v=45cec524" />
     <script src="assets/pages.js?v=3dee9410" defer></script>
     <script data-goatcounter="https://taiwan-energy-system-platform.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </head>
@@ -15,7 +15,7 @@
     <header class="topbar">
       <div class="shell topbar-inner">
         <div>
-          <div class="eyebrow">PyPSA-Earth · Taiwan <a class="ver-badge" href="https://github.com/BartonChenTW/taiwan-energy-model/releases/tag/tem-v0.3.0" rel="noopener" title="Website release version (tem-v0.3.0)"><span class="t-en">Version</span><span class="t-zh">版本</span> v0.3.0</a></div>
+          <div class="eyebrow"><span class="t-en">Taiwan Energy System Platform</span><span class="t-zh">台灣能源系統平台</span> <a class="ver-badge" href="https://github.com/BartonChenTW/taiwan-energy-model/releases/tag/tem-v0.3.0" rel="noopener" title="Website release version (tem-v0.3.0)"><span class="t-en">Version</span><span class="t-zh">版本</span> v0.3.0</a></div>
           <h1><span class="t-en">The model</span><span class="t-zh">模型</span></h1>
         </div>
         <div class="toolbar">
@@ -41,9 +41,9 @@
         <a href="model.html" aria-current="page"><span class="t-en">Overview</span><span class="t-zh">總覽</span></a>
         <a href="model-data.html"><span class="t-en">Model inputs</span><span class="t-zh">模型輸入</span></a>
         <a href="run-inputs.html"><span class="t-en">Run inputs</span><span class="t-zh">單次模擬輸入</span></a>
+        <a href="model-grid.html"><span class="t-en">Grid &amp; regions</span><span class="t-zh">電網與分區</span></a>
         <a href="weather-re.html"><span class="t-en">Weather &amp; RE potential</span><span class="t-zh">氣象與再生能源潛力</span></a>
         <a href="validation.html"><span class="t-en">Validation</span><span class="t-zh">模型驗證</span></a>
-        <a href="grid.html#sec-model" class="nav-xref" title="A part of the page: Grid &amp; fuel supply"><span class="t-en">Grid in the model</span><span class="t-zh">模型中的電網</span></a>
       </nav>
       <script>(function(){var t=document.currentScript.closest('.topbar');if(!t||!window.ResizeObserver)return;new ResizeObserver(function(){document.documentElement.style.setProperty('--topbar-h',t.offsetHeight+'px')}).observe(t);})();</script>
       <!-- /site-nav -->
@@ -88,10 +88,9 @@
             <h3><span class="t-en">Validation</span><span class="t-zh">模型驗證</span></h3>
             <p><span class="t-en">PyPSA-Earth's default data and this project's Taiwan data compared with official statistics: capacity, generation mix, demand and peak.</span><span class="t-zh">PyPSA-Earth 預設資料與本專案的台灣資料，與官方統計比較：裝置容量、發電結構、需求與尖峰。</span></p>
           </a>
-          <a class="card" href="grid.html#sec-model">
-            <h3><span class="t-en">Grid in the model</span><span class="t-zh">模型中的電網</span></h3>
+          <a class="card" href="model-grid.html">
+            <h3><span class="t-en">Grid &amp; regions</span><span class="t-zh">電網與分區</span></h3>
             <p><span class="t-en">From the OpenStreetMap grid to the model's network and regions, and the corridors between the regions compared with official transfer margins.</span><span class="t-zh">從 OpenStreetMap 電網到模型的網路與區域，以及區域間輸電走廊與官方輸送餘裕的比較。</span></p>
-            <span class="card-note"><span class="t-en">A part of the Grid &amp; fuel supply page.</span><span class="t-zh">「電網與燃料供應」頁的一部分。</span></span>
           </a>
         </div>
       </section>

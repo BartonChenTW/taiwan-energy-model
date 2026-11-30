@@ -1,4 +1,4 @@
-"""Export Taiwan electrical grid, OSM topology, and gas/fuel network data for docs/grid.html.
+"""Export Taiwan electrical grid, OSM topology, and gas/fuel network data for docs/grid.html and docs/model-grid.html.
 
 Reads PyPSA-Earth OSM raw/clean tables, elec.nc, elec_s.nc, elec_s_6_ec.nc,
 official MOEA/Taipower CSVs in data/, and verified official/open grid & LNG

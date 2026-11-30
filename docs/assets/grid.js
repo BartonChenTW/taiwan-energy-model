@@ -2,7 +2,11 @@
    Reads docs/data/grid_data.json exported by viewer/export_grid_data.py. */
 
 (() => {
-  const $ = (id) => document.getElementById(id);
+  // One script serves several pages (phase 4 split): each page holds only some of the elements,
+  // so missing ones get a detached placeholder and charts are drawn only where their element exists.
+  const $ = (id) => document.getElementById(id) || document.createElement("div");
+  const plot = (id, ...args) => (document.getElementById(id) ? Plotly.newPlot(id, ...args) : null);
+  const alertBox = (id) => document.getElementById(id) || document.querySelector(".status-list") || $(id);
   const esc = (s) => String(s ?? "")
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const isZh = () => (document.documentElement.lang || "").toLowerCase().startsWith("zh");
@@ -391,7 +395,7 @@
         bgcolor: "transparent",
       },
     });
-    Plotly.newPlot("map-network", traces, layout, { responsive: true, displayModeBar: true });
+    plot("map-network", traces, layout, { responsive: true, displayModeBar: true });
     $("map-caption").textContent = pick(
       "Note: Electrical transmission coordinates come from OpenStreetMap & PyPSA-Earth (elec.nc). LNG terminal markers reflect public WGS84 facility locations; gas trunk lines shown are schematic corridor arcs illustrating the figure-8 subsea/onshore topology rather than pipeline CAD alignments.",
       "說明：輸電線與變電所座標取自 OpenStreetMap 與 PyPSA-Earth（elec.nc）。LNG 接收站座標為公開廠址位置；天然氣海陸管線為依起訖樞紐繪製之「8 字型備援廊道示意線」，非實測埋管路徑 CAD 圖資。"
@@ -405,7 +409,7 @@
       osmTierCounts[s.tier] = (osmTierCounts[s.tier] || 0) + 1;
     }
     const tiers = off.substations_by_class;
-    Plotly.newPlot("chart-grid-tiers", [
+    plot("chart-grid-tiers", [
       {
         type: "bar",
         name: pick("Taipower Official Count", "台電官方變電所數"),
@@ -443,7 +447,7 @@
     `;
 
     const hist = d.history;
-    Plotly.newPlot("chart-grid-losses", [
+    plot("chart-grid-losses", [
       {
         type: "scatter", mode: "lines+markers",
         name: pick("Line loss rate (%)", "線路損失率 (%)"),
@@ -531,7 +535,7 @@
       pypsaLenByKv[k] = (pypsaLenByKv[k] || 0) + (l.length_km || 0);
     }
     const tiers = ["345", "161", "69"];
-    Plotly.newPlot("chart-osm-voltage", [
+    plot("chart-osm-voltage", [
       {
         type: "bar",
         name: pick("OSM raw route length (km)", "OSM 原始路線長度 (km)"),
@@ -782,7 +786,7 @@
 
   function renderUpgrades(d) {
     const rp = d.resilience_plan;
-    Plotly.newPlot("chart-resilience-budget", [{
+    plot("chart-resilience-budget", [{
       type: "bar",
       x: rp.pillars.map((p) => pick(p.name_en, p.name_zh)),
       y: rp.pillars.map((p) => p.budget_billion_ntd),
@@ -971,10 +975,13 @@
       const res = await fetch("data/grid_data.json");
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       state.data = await res.json();
+      // A page can pick the map's starting layers: <div id="map-network" data-preset="model">.
+      const preset = PRESETS.find((p) => p.id === document.getElementById("map-network")?.dataset.preset);
+      if (preset) state.layers = { ...preset.layers };
       wireEvents();
       renderAll();
     } catch (err) {
-      $("grid-alerts").innerHTML = `<div class="status critical"><span class="icon" aria-hidden="true">!</span><span>${pick("Failed to load docs/data/grid_data.json", "無法載入 docs/data/grid_data.json")}: ${esc(err.message)}</span></div>`;
+      alertBox("grid-alerts").innerHTML = `<div class="status critical"><span class="icon" aria-hidden="true">!</span><span>${pick("Failed to load docs/data/grid_data.json", "無法載入 docs/data/grid_data.json")}: ${esc(err.message)}</span></div>`;
     }
   }
 

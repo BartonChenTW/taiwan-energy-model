@@ -7,7 +7,7 @@
     <meta name="title-en" content="Validation | Taiwan Energy System Platform" />
     <meta name="title-zh" content="模型驗證 | 台灣能源系統平台" />
     <meta name="description" content="PyPSA-Earth default global inputs vs Taiwan data, and modelled generation mix vs reported official statistics." />
-    <link rel="stylesheet" href="assets/site.css?v=82f51d98" />
+    <link rel="stylesheet" href="assets/site.css?v=45cec524" />
     <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
     <script src="assets/app.js?v=46c63330" defer></script>
     <script data-goatcounter="https://taiwan-energy-system-platform.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -42,9 +42,9 @@
         <a href="model.html"><span class="t-en">Overview</span><span class="t-zh">總覽</span></a>
         <a href="model-data.html"><span class="t-en">Model inputs</span><span class="t-zh">模型輸入</span></a>
         <a href="run-inputs.html"><span class="t-en">Run inputs</span><span class="t-zh">單次模擬輸入</span></a>
+        <a href="model-grid.html"><span class="t-en">Grid &amp; regions</span><span class="t-zh">電網與分區</span></a>
         <a href="weather-re.html"><span class="t-en">Weather &amp; RE potential</span><span class="t-zh">氣象與再生能源潛力</span></a>
         <a href="validation.html" aria-current="page"><span class="t-en">Validation</span><span class="t-zh">模型驗證</span></a>
-        <a href="grid.html#sec-model" class="nav-xref" title="A part of the page: Grid &amp; fuel supply"><span class="t-en">Grid in the model</span><span class="t-zh">模型中的電網</span></a>
       </nav>
       <script>(function(){var t=document.currentScript.closest('.topbar');if(!t||!window.ResizeObserver)return;new ResizeObserver(function(){document.documentElement.style.setProperty('--topbar-h',t.offsetHeight+'px')}).observe(t);})();</script>
       <!-- /site-nav -->
@@ -54,7 +54,7 @@
       <article class="summary-box" data-layer="check">
         <p><span class="t-en">Replacing PyPSA-Earth's defaults (<span data-fig="check.default.demand">335.7 TWh</span> demand, <span data-fig="check.default.nuclear">5.3 GW</span> nuclear) with Taipower's unit list (<span data-fig="model.fleet_today_GW">64.0 GW</span>, no nuclear) and calibrated demand (<span data-fig="check.taiwan.demand">251.4 TWh</span>, <span data-fig="check.taiwan.peak">41.4 GW</span> peak vs <span data-fig="check.ref.peak">40.9 GW</span> actual) brings the model in line with Taiwan's grid.</span><span class="t-zh">以台電機組清單（<span data-fig="model.fleet_today_GW">64.0 GW</span>、無核能）與校準需求（<span data-fig="check.taiwan.demand">251.4 TWh</span>、尖峰 <span data-fig="check.taiwan.peak">41.4 GW</span> 對照實際 <span data-fig="check.ref.peak">40.9 GW</span>）取代 PyPSA-Earth 預設值（<span data-fig="check.default.demand">335.7 TWh</span> 需求、<span data-fig="check.default.nuclear">5.3 GW</span> 核能）後，模型更貼近台灣電網。</span></p>
         <p><span class="t-en">The resulting generation mix (<span data-fig="model.mix_gas">46%</span> gas, <span data-fig="model.mix_coal">40%</span> coal, <span data-fig="model.mix_re">14%</span> renewables) matches Taiwan's <span data-fig="check.actual_year">2025</span> statistics (<span data-fig="check.actual_gas">47.7%</span> gas, <span data-fig="check.actual_coal">35.3%</span> coal, <span data-fig="check.actual_re">13.3%</span> renewables) closely, except coal runs at full capacity because maintenance outages and emission limits are not modelled yet.</span><span class="t-zh">模型發電結構（燃氣 <span data-fig="model.mix_gas">46%</span>、燃煤 <span data-fig="model.mix_coal">40%</span>、再生能源 <span data-fig="model.mix_re">14%</span>）接近台灣 <span data-fig="check.actual_year">2025</span> 年統計（燃氣 <span data-fig="check.actual_gas">47.7%</span>、燃煤 <span data-fig="check.actual_coal">35.3%</span>、再生能源 <span data-fig="check.actual_re">13.3%</span>），僅燃煤因尚未模擬檢修與排放限制而全年滿載。</span></p>
-        <p class="summary-links"><span class="t-en">See the full <a href="model-data.html">Model inputs</a> or inspect <a href="results-today.html">Today's system results</a>.</span><span class="t-zh">查看完整<a href="model-data.html">模型輸入</a>，或檢視<a href="results-today.html">現況系統模擬結果</a>。</span></p>
+        <p class="summary-links"><span class="t-en">See the full <a href="model-data.html">Model inputs</a> or inspect <a href="results-today.html">Today's system results</a>. More checks: <a href="model-grid.html#sec-model">grid corridors vs official transfer margins</a> and <a href="weather-re.html#sec-checks">renewable capacity factors and potential vs Taiwan data</a>.</span><span class="t-zh">查看完整<a href="model-data.html">模型輸入</a>，或檢視<a href="results-today.html">現況系統模擬結果</a>。其他檢驗：<a href="model-grid.html#sec-model">電網廊道與官方輸電裕度比較</a>，以及<a href="weather-re.html#sec-checks">再生能源容量因數與潛力與台灣資料比較</a>。</span></p>
       </article>
 
       <section id="compare" class="section" data-layer="check">

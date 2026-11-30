@@ -1,5 +1,5 @@
 """Export detailed Taiwan weather (ERA5 2013 & 2018) and renewable energy (RE)
-potential data for docs/weather-re.html.
+potential data for docs/weather-re.html and docs/weather-data.html.
 
 Reads ERA5 cutouts (cutout-2013-era5-tw.nc, cutout-2018-era5-tw.nc),
 PyPSA-Earth renewable profiles (solar, onwind, offwind-ac, offwind-dc,

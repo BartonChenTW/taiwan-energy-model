@@ -3,17 +3,33 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Taiwan Weather &amp; Renewable Energy Potential</title>
-    <meta name="title-en" content="Taiwan Weather & Renewable Energy Potential" />
-    <meta name="title-zh" content="台灣氣象資料與再生能源技術潛力" />
+    <title>Weather &amp; RE Potential | Taiwan Energy System Platform</title>
+    <meta name="title-en" content="Weather &amp; RE Potential | Taiwan Energy System Platform" />
+    <meta name="title-zh" content="氣象與再生能源潛力 | 台灣能源系統平台" />
     <meta
       name="description"
-      content="Detailed ERA5 2013 vs 2018 weather maps, monsoon wind roses, Dunkelflaute lulls, typhoon cut-out hours, 5-carrier RE technical potential (fixed &amp; floating offshore wind, solar, onshore wind, hydro), exclusion rules, and 22-county solar approvals."
+      content="Detailed ERA5 2013 vs 2018 weather maps, monsoon wind roses, Dunkelflaute lulls, typhoon cut-out hours, 5-carrier RE technical potential (fixed &amp; floating offshore wind, solar, onshore wind, hydro), exclusion rules, and checks against Taiwan's measured capacity factors and policy targets."
     />
-    <link rel="stylesheet" href="assets/site.css?v=82f51d98" />
+    <script>
+      // Parts of this page moved in the phase 4 split; old anchors open their new page.
+      (function () {
+        var map = {
+          "#sec-taiwan-local": "weather-data.html#sec-taiwan-local",
+          "#sec-county-policy": "weather-data.html#sec-county-policy",
+          "#interannual-stress": "results-plans.html#interannual-stress"
+        };
+        var dest = map[location.hash];
+        if (dest) {
+          var lang = new URLSearchParams(location.search).get("lang");
+          var parts = dest.split("#");
+          location.replace(parts[0] + (lang ? "?lang=" + encodeURIComponent(lang) : "") + "#" + parts[1]);
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="assets/site.css?v=45cec524" />
     <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
     <script src="assets/pages.js?v=3dee9410" defer></script>
-    <script src="assets/weather-re.js?v=5c0c003b" defer></script>
+    <script src="assets/weather-re.js?v=2b12aef0" defer></script>
     <script data-goatcounter="https://taiwan-energy-system-platform.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </head>
   <body>
@@ -49,9 +65,9 @@
         <a href="model.html"><span class="t-en">Overview</span><span class="t-zh">總覽</span></a>
         <a href="model-data.html"><span class="t-en">Model inputs</span><span class="t-zh">模型輸入</span></a>
         <a href="run-inputs.html"><span class="t-en">Run inputs</span><span class="t-zh">單次模擬輸入</span></a>
+        <a href="model-grid.html"><span class="t-en">Grid &amp; regions</span><span class="t-zh">電網與分區</span></a>
         <a href="weather-re.html" aria-current="page"><span class="t-en">Weather &amp; RE potential</span><span class="t-zh">氣象與再生能源潛力</span></a>
         <a href="validation.html"><span class="t-en">Validation</span><span class="t-zh">模型驗證</span></a>
-        <a href="grid.html#sec-model" class="nav-xref" title="A part of the page: Grid &amp; fuel supply"><span class="t-en">Grid in the model</span><span class="t-zh">模型中的電網</span></a>
       </nav>
       <script>(function(){var t=document.currentScript.closest('.topbar');if(!t||!window.ResizeObserver)return;new ResizeObserver(function(){document.documentElement.style.setProperty('--topbar-h',t.offsetHeight+'px')}).observe(t);})();</script>
       <!-- /site-nav -->
@@ -61,21 +77,16 @@
         <a href="#sec-extremes"><span class="t-en">Lulls &amp; typhoons</span><span class="t-zh">低風光期與強風</span></a>
         <a href="#sec-potential"><span class="t-en">RE technical potential</span><span class="t-zh">再生能源技術潛力</span></a>
         <a href="#sec-exclusions"><span class="t-en">Exclusion rules</span><span class="t-zh">土地與海域排除條件</span></a>
-        <a href="#sec-taiwan-local"><span class="t-en">Taiwan data vs. ERA5</span><span class="t-zh">台灣實測 vs. ERA5</span></a>
-        <a href="#sec-county-policy"><span class="t-en">County solar &amp; 2050 targets</span><span class="t-zh">各縣市光電與 2050 目標</span></a>
+        <a href="#sec-checks"><span class="t-en">Checks vs Taiwan data</span><span class="t-zh">與台灣資料比對</span></a>
         <a href="#sec-sources"><span class="t-en">Sources</span><span class="t-zh">資料來源</span></a>
       </nav>
     </header>
 
     <main class="shell">
-      <p class="intro sub">
-        <span class="t-en">
-          Hourly ERA5 reanalysis weather (2013 and 2018, 0.3° resolution) drives every renewable profile in the model through Atlite, combined with Copernicus 100 m land cover, WDPA protected areas, GEBCO 2025 ocean bathymetry, and HydroBASINS level-6 catchments. Explore the spatial climate fields, monsoon wind roses, extreme lull periods (Dunkelflaute), and full technical potential across Taiwan and its Exclusive Economic Zone.
-        </span>
-        <span class="t-zh">
-          本模型以逐時 ERA5 再分析氣象資料（2013 與 2018 年、0.3° 解析度）透過 Atlite 轉換為各類再生能源出力曲線，並結合 Copernicus 100 公尺土地利用、WDPA 保護區、GEBCO 2025 海底水深及 HydroBASINS 第 6 級流域圖資。本頁完整呈現氣象空間分布、季風風花圖、極端低風光期與全台及專屬經濟區（EEZ）技術潛力。
-        </span>
-      </p>
+      <article class="summary-box" data-layer="model">
+        <p><span class="t-en">Hourly ERA5 reanalysis weather (2013 and 2018, 0.3° resolution) drives every renewable profile in the model through Atlite, combined with Copernicus 100 m land cover, WDPA protected areas, GEBCO 2025 bathymetry and HydroBASINS catchments. This page shows the weather fields, seasonal and daily patterns, lulls and typhoons, and the technical potential per technology and region.</span><span class="t-zh">模型以逐時 ERA5 再分析氣象資料（2013 與 2018 年、0.3° 解析度）透過 Atlite 轉換為各類再生能源出力曲線，並結合 Copernicus 100 公尺土地利用、WDPA 保護區、GEBCO 2025 海底水深與 HydroBASINS 流域圖資。本頁呈現氣象空間分布、季節與日夜變化、低風光期與颱風，以及各技術與區域的技術潛力。</span></p>
+        <p class="summary-links"><span class="t-en">Taiwan&#39;s own measured data and county solar approvals: <a href="weather-data.html">Weather &amp; resources</a>. How weather years and drought change the results: <a href="results-plans.html#interannual-stress">2030 / 2034 plans › Weather stress tests</a>.</span><span class="t-zh">台灣本土實測資料與各縣市光電備案：<a href="weather-data.html">氣象與再生資源</a>。氣象年與枯水對結果的影響：<a href="results-plans.html#interannual-stress">2030／2034 規劃 › 氣象壓力測試</a>。</span></p>
+      </article>
 
       <section class="status-list" id="wr-alerts" aria-label="Weather and resource notices"></section>
       <section class="tiles" id="wr-tiles" aria-label="Weather and RE summary"></section>
@@ -197,35 +208,9 @@
         </article>
       </section>
 
-      <section id="sec-taiwan-local" class="section" data-layer="check">
-        <h2>
-          <span class="t-en">Taiwan official &amp; measured resource data (vs. ERA5)</span>
-          <span class="t-zh">台灣本土實測與官方潛力調查（對照 ERA5 模型）</span>
-        </h2>
-        <p class="sub">
-          <span class="t-en">
-            Beyond global ERA5 reanalysis, Taiwan publishes empirical national generation/capacity statistics (2016–2025), MOEA Feed-in Tariff full-load-hour benchmarks, CWA ground-station radiation/wind data (CODiS), MOEA's 36 offshore wind potential zones &amp; Phase 3 block development, and GSMMA's GeoTEX 405-well geothermal survey. Comparing them directly highlights where ERA5 matches reality (solar ~13%, offshore wind 36–53%) and where ERA5 diverges (onshore wind smoothed by 0.3° terrain; hydro drought swings).
-          </span>
-          <span class="t-zh">
-            除了全球 ERA5 再分析資料外，台灣本土亦有多項權威實測與官方調查：能源署歷年實際發電與裝置容量（可反推 2016–2025 實際容量因數）、躉購費率年發電時數基準、中央氣象署測站日射與風速（CODiS）、能源署 36 處離岸風電潛力場址與區塊開發，以及地礦中心 405 口井地熱潛能調查（GeoTEX）。直接比對可清楚看出 ERA5 與實務吻合處（光電約 13%、離岸風電 36–53%）與偏差處（陸域風電受 0.3° 地形平滑低估、水力枯豐水年劇烈波動）。
-          </span>
-        </p>
-        <div class="grid two">
-          <article class="panel">
-            <h3>
-              <span class="t-en">Actual Taiwan empirical RE capacity factors (2016–2025, MOEA)</span>
-              <span class="t-zh">台灣歷年各再生能源實際容量因數（2016–2025，能源署統計）</span>
-            </h3>
-            <div id="chart-tw-empirical-cf" class="chart"></div>
-          </article>
-          <article class="panel">
-            <h3>
-              <span class="t-en">Taiwan-origin weather &amp; resource surveys (CWA, MOEA, GSMMA)</span>
-              <span class="t-zh">台灣本土氣象與能源資源調查摘要（氣象署、能源署、地礦中心）</span>
-            </h3>
-            <div id="table-tw-surveys" class="table-wrap"></div>
-          </article>
-        </div>
+      <section id="sec-checks" class="section" data-layer="check">
+        <h2><span class="t-en">Checks against Taiwan data</span><span class="t-zh">與台灣資料比對</span></h2>
+        <p class="sub"><span class="t-en">How the model&#39;s ERA5-based capacity factors and potentials compare with what Taiwan measures and plans. The measured data itself is on <a href="weather-data.html">Weather &amp; resources</a>.</span><span class="t-zh">模型以 ERA5 推估的容量因數與潛力，和台灣實測與政策目標的比較。實測資料本身請見<a href="weather-data.html">氣象與再生資源</a>。</span></p>
         <article class="panel">
           <h3>
             <span class="t-en">Cross-check: ERA5/Atlite Model vs. MOEA FiT Benchmark vs. Actual Taiwan Fleet</span>
@@ -233,40 +218,13 @@
           </h3>
           <div id="table-era5-vs-tw" class="table-wrap"></div>
         </article>
-        <article class="panel" id="interannual-stress" data-layer="result">
+        <article class="panel">
           <h3>
-            <span class="t-en">Solved full-year weather, drought &amp; calibrated onshore wind stress tests (Today's system)</span>
-            <span class="t-zh">極端枯水、2018 弱風年與陸域風電校正之全年模擬壓力測試（現行系統）</span>
+            <span class="t-en">Model technical potential vs. official 2030 / 2050 targets</span>
+            <span class="t-zh">模型技術潛力 vs. 官方 2030 / 2050 政策目標</span>
           </h3>
-          <p class="sub">
-            <span class="t-en">Full-year PyPSA dispatch comparisons isolating 2018 weather variability, -50% hydro drought inflow (CF ~8.1%), and bias-correcting onshore wind CF to Taiwan's 28.5% MOEA FiT benchmark. Config overlay for full Re-run: <code>config/scenarios/calibrated_onwind.yaml</code>.</span>
-            <span class="t-zh">全年 4 小時步長電力調度壓力測試：量化 2018 氣象年變異、極端枯水期水力入流減半，以及將陸域風電容量因數校正至經濟部 28.5% 基準對發電結構與碳排之影響（對應設定檔 <code>config/scenarios/calibrated_onwind.yaml</code>）。</span>
-          </p>
-          <div id="table-weather-stress" class="table-wrap"></div>
+          <div id="table-policy-potential" class="table-wrap"></div>
         </article>
-      </section>
-
-      <section id="sec-county-policy" class="section" data-layer="data">
-        <h2>
-          <span class="t-en">Official county solar approvals (2015–2025) &amp; 2050 policy targets vs. model potential</span>
-          <span class="t-zh">官方各縣市光電同意備案實績（2015–2025）與 2050 目標對照</span>
-        </h2>
-        <div class="grid two">
-          <article class="panel">
-            <h3>
-              <span class="t-en">Cumulative solar PV approvals by county (MW, 2015–2025)</span>
-              <span class="t-zh">各縣市累計太陽光電同意備案容量（MW，2015–2025）</span>
-            </h3>
-            <div id="chart-county-solar" class="chart tall"></div>
-          </article>
-          <article class="panel" data-layer="check">
-            <h3>
-              <span class="t-en">Model technical potential vs. official 2030 / 2050 targets</span>
-              <span class="t-zh">模型技術潛力 vs. 官方 2030 / 2050 政策目標</span>
-            </h3>
-            <div id="table-policy-potential" class="table-wrap"></div>
-          </article>
-        </div>
       </section>
 
       <section id="sec-sources" class="section">

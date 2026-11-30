@@ -7,9 +7,10 @@
     <meta name="title-en" content="2030 / 2034 Plans | Taiwan Energy System Platform" />
     <meta name="title-zh" content="2030／2034 規劃 | 台灣能源系統平台" />
     <meta name="description" content="Scenario comparisons across weather years (2013 vs 2018) and the official MOEA 2030 and 2034 power plans." />
-    <link rel="stylesheet" href="assets/site.css?v=82f51d98" />
+    <link rel="stylesheet" href="assets/site.css?v=45cec524" />
     <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
     <script src="assets/app.js?v=46c63330" defer></script>
+    <script src="assets/weather-re.js?v=2b12aef0" defer></script>
     <script data-goatcounter="https://taiwan-energy-system-platform.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </head>
   <body>
@@ -80,6 +81,19 @@
           <p class="sub" data-i18n="sc_capacity_sub">GW by technology in each future-year run</p>
           <div id="chart-sc-capacity" class="chart"></div>
         </article>
+      </section>
+
+      <section id="interannual-stress" class="section" data-layer="result">
+        <h2>
+          <span class="t-en">Solved full-year weather, drought &amp; calibrated onshore wind stress tests (Today's system)</span>
+          <span class="t-zh">極端枯水、2018 弱風年與陸域風電校正之全年模擬壓力測試（現行系統）</span>
+        </h2>
+        <p class="sub">
+          <span class="t-en">Full-year PyPSA dispatch comparisons isolating 2018 weather variability, -50% hydro drought inflow (CF ~8.1%), and bias-correcting onshore wind CF to Taiwan's 28.5% MOEA FiT benchmark. Config overlay for full Re-run: <code>config/scenarios/calibrated_onwind.yaml</code>.</span>
+          <span class="t-zh">全年 4 小時步長電力調度壓力測試：量化 2018 氣象年變異、極端枯水期水力入流減半，以及將陸域風電容量因數校正至經濟部 28.5% 基準對發電結構與碳排之影響（對應設定檔 <code>config/scenarios/calibrated_onwind.yaml</code>）。</span>
+        </p>
+        <div id="table-weather-stress" class="table-wrap"></div>
+        <p class="note muted"><span class="t-en">Weather inputs and potentials: <a href="weather-re.html">Weather &amp; RE potential</a>.</span><span class="t-zh">氣象輸入與潛力：<a href="weather-re.html">氣象與再生能源潛力</a>。</span></p>
       </section>
     </main>
 

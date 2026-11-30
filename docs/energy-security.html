@@ -7,10 +7,11 @@
     <meta name="title-en" content="Taiwan Energy Security" />
     <meta name="title-zh" content="台灣能源安全" />
     <meta name="description" content="What happens to Taiwan's electricity supply if fuel imports stop: blockade scenarios with LNG, coal and oil stocks." />
-    <link rel="stylesheet" href="assets/site.css?v=82f51d98" />
+    <link rel="stylesheet" href="assets/site.css?v=45cec524" />
     <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
     <script src="assets/pages.js?v=3dee9410" defer></script>
     <script src="assets/security.js?v=19cd8534" defer></script>
+    <script src="assets/grid.js?v=819f180a" defer></script>
     <script data-goatcounter="https://taiwan-energy-system-platform.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </head>
   <body>
@@ -101,6 +102,19 @@
           </article>
         </div>
       </div>
+
+      <section id="regional-lng-blockade" class="section" data-layer="result">
+          <h2>
+            <span class="t-en">Sub-national LNG terminal &amp; northbound pipeline disruption stress tests (30-day summer blockade, 50% imports)</span>
+            <span class="t-zh">分區 LNG 接收站與北送海管中斷壓力測試（夏季 30 天封鎖、進口減半情境）</span>
+          </h2>
+          <p class="sub">
+            <span class="t-en">Replacing the single national LNG pool with South (Yongan 58%), Central (Taichung 28%), and North (Guantang 14%) gas pools connected by the northbound figure-8 trunk reveals how cutting the northbound subsea pipeline isolates North Taiwan's 9.6 GW of gas plants even when Taichung/Yongan still hold reserves.</span>
+            <span class="t-zh">將單一全國天然氣池拆分為南（永安 58%）、中（台中 28%）、北（觀塘 14%）三區並連結海陸北送幹線後，若切斷北送海管，即便中南部仍有餘裕氣源，北部 9.6 GW 燃氣機組仍將面臨斷氣孤島化與大量缺電。</span>
+          </p>
+          <div id="table-lng-blockade" class="table-wrap"></div>
+        <p class="note muted"><span class="t-en">The scenarios above use one national gas stock; here gas is split into three regional pools. Terminal and pipeline data: <a href="grid.html#sec-gas">Grid &amp; fuel supply</a>.</span><span class="t-zh">上方情境採單一全國天然氣存量；此處將天然氣拆分為三個區域池。接收站與管線資料：<a href="grid.html#sec-gas">電網與燃料供應</a>。</span></p>
+      </section>
 
       <section class="section prose-wide">
         <h2><span class="t-en">Reading the results</span><span class="t-zh">如何解讀結果</span></h2>
