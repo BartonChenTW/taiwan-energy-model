@@ -28,7 +28,7 @@ const I18N = {
     su_fleet_future: (f) => `Planned fleet (${f}): today's fleet with the MOEA schedule of new gas units and retirements, and renewables at the government targets.`,
     su_planned: "planned",
     su_summary_future: (sy, wy) => `In short: the planned ${sy} system (fleet and demand) under the weather of ${wy}, with today's grid.`,
-    sc_sources: "<b>Sources.</b> Planned fleet and demand growth: MOEA (經濟部), <i>全國電力資源供需報告 113年度</i> (National Power Supply-Demand Report FY2024), prepared by the Energy Administration: Figure 3-3 (thermal plan, p. 18), Table 3-1 (renewable targets, p. 19), Section 3.1 (demand +1.7%/yr, p. 7); <a href=\"https://data.gov.tw/dataset/16437\" rel=\"noopener\">data.gov.tw/dataset/16437</a>. Weather: ERA5 reanalysis (Copernicus Climate Change Service). Demand shape: GEGIS (Mattsson et al., 2021) from the PyPSA-Earth data bundle. Costs: PyPSA technology-data v0.13.2. Full references: <a href=\"taiwan-data.html#refs\">Taiwan energy data → References</a>.",
+    sc_sources: "<b>Sources.</b> Planned fleet and demand growth: MOEA (經濟部), <i>全國電力資源供需報告 113年度</i> (National Power Supply-Demand Report FY2024), prepared by the Energy Administration: Figure 3-3 (thermal plan, p. 18), Table 3-1 (renewable targets, p. 19), Section 3.1 (demand +1.7%/yr, p. 7); <a href=\"https://data.gov.tw/dataset/16437\" rel=\"noopener\">data.gov.tw/dataset/16437</a>. Weather: ERA5 reanalysis (Copernicus Climate Change Service). Demand shape: GEGIS (Mattsson et al., 2021) from the PyPSA-Earth data bundle. Costs: PyPSA technology-data v0.13.2. Full references: <a href=\"sources.html#refs\">Taiwan data → Sources</a>.",
     nav_scenarios: "Scenarios", sc_title: "Scenarios: other weather years and future years",
     sc_intro: "Each scenario changes one thing against the 2013 run with today's system. Load shedding is allowed in all of them, so a shortfall shows up as unserved demand instead of an infeasible run. Select a row to open that run.",
     sc_weather: "Weather years: today's system", sc_weather_sub: "Same fleet, grid and annual demand (251 TWh); only the weather changes",
@@ -112,7 +112,7 @@ const I18N = {
     su_fleet_future: (f) => `規劃機組（${f}）：現有機組，加上經濟部規劃的新燃氣機組與除役時程，再生能源依政府目標。`,
     su_planned: "規劃",
     su_summary_future: (sy, wy) => `簡言之：${sy} 年規劃的系統（機組與需求），套用 ${wy} 年的氣象，電網維持現狀。`,
-    sc_sources: "<b>資料來源。</b>規劃機組與需求成長：經濟部（能源署編製）《全國電力資源供需報告 113年度》：圖 3-3（火力機組規劃，第 18 頁）、表 3-1（再生能源目標，第 19 頁）、參、一 需求面規劃（需求年均成長 1.7%，第 7 頁）；<a href=\"https://data.gov.tw/dataset/16437\" rel=\"noopener\">data.gov.tw/dataset/16437</a>。氣象：ERA5 再分析資料（哥白尼氣候變遷服務）。需求曲線：GEGIS（Mattsson 等，2021），取自 PyPSA-Earth 資料包。成本：PyPSA technology-data v0.13.2。完整參考資料：<a href=\"taiwan-data.html#refs\">台灣能源資料 → 參考來源</a>。",
+    sc_sources: "<b>資料來源。</b>規劃機組與需求成長：經濟部（能源署編製）《全國電力資源供需報告 113年度》：圖 3-3（火力機組規劃，第 18 頁）、表 3-1（再生能源目標，第 19 頁）、參、一 需求面規劃（需求年均成長 1.7%，第 7 頁）；<a href=\"https://data.gov.tw/dataset/16437\" rel=\"noopener\">data.gov.tw/dataset/16437</a>。氣象：ERA5 再分析資料（哥白尼氣候變遷服務）。需求曲線：GEGIS（Mattsson 等，2021），取自 PyPSA-Earth 資料包。成本：PyPSA technology-data v0.13.2。完整參考資料：<a href=\"sources.html#refs\">台灣資料 → 資料來源</a>。",
     nav_scenarios: "情境", sc_title: "情境：其他氣象年與未來年份",
     sc_intro: "每個情境只相對於「2013 年氣象、現有系統」改變一件事。所有情境都允許切負載，供電不足時會顯示為未供電量，而不是無可行解。點選一列可開啟該模擬。",
     sc_weather: "氣象年：現有系統", sc_weather_sub: "機組、電網與年需求（251 TWh）相同，只改變氣象",
@@ -321,9 +321,18 @@ function baseLayout(extra = {}) {
 }
 const plotConfig = { displaylogo: false, responsive: true, modeBarButtonsToRemove: ["select2d", "lasso2d"] };
 
+function openCaseUrl(id) {
+  const q = new URLSearchParams();
+  const curLang = new URL(location.href).searchParams.get("lang");
+  if (curLang) q.set("lang", curLang);
+  q.set("case", id);
+  return `results-today.html?${q.toString()}`;
+}
+
 // ---------- rendering ----------
 function renderStatus(s) {
   const el = $("case-status");
+  if (!el) return;
   if (!s.warnings.length) {
     el.innerHTML = `<div class="status good"><span class="icon" aria-hidden="true">✓</span><span><b>${t("ok_label")}</b> · ${t("no_issues")}</span></div>`;
     return;
@@ -335,6 +344,7 @@ function renderStatus(s) {
 }
 
 function renderTiles(s) {
+  if (!$("tiles")) return;
   const tile = (label, value, unit, note = "") =>
     `<div class="tile"><div class="label">${label}</div><div class="value">${value}<span class="unit">${unit}</span></div>${note ? `<div class="note">${note}</div>` : ""}</div>`;
   const solve = s.solver_s !== null ? nf(s.solver_s, 2) : nf(s.solve_rule_s, 1);
@@ -363,6 +373,7 @@ function carrierBars(targetId, byGroup, unit, digits) {
 }
 
 function renderMix(d) {
+  if (!$("chart-energy")) return;
   const energy = groupSum(d.results.energy_TWh);
   const cap = groupSum(d.results.capacity_GW);
   carrierBars("chart-energy", energy, "TWh", 1);
@@ -383,6 +394,7 @@ function renderMix(d) {
 }
 
 function renderDispatch(d) {
+  if (!$("chart-dispatch")) return;
   const x = d.inputs.time;
   const byGroup = {};
   for (const [carrier, series] of Object.entries(d.results.dispatch_MW)) {
@@ -417,6 +429,7 @@ function singleLine(targetId, x, y, name, unit, color, digits = 1) {
 }
 
 function renderPrice(d) {
+  if (!$("chart-price")) return;
   const eur = d.results.price_national;
   Plotly.react("chart-price", [{
     type: "scatter", mode: "lines", x: d.inputs.time, y: eur, customdata: eur.map(ntd),
@@ -429,6 +442,7 @@ function renderPrice(d) {
 }
 
 function renderMap(d) {
+  if (!$("chart-map")) return;
   const buses = Object.fromEntries(d.results.buses.map((b) => [b.name, b]));
   const lines = d.results.lines;
   const maxCap = Math.max(...lines.map((l) => l.s_nom_opt_MVA || 0), 1);
@@ -478,6 +492,7 @@ function renderMap(d) {
 }
 
 function renderInputs(d) {
+  if (!$("chart-demand")) return;
   singleLine("chart-demand", d.inputs.time, d.inputs.demand_MW.map((v) => v / 1e3), t("demand_series"), "GW", cssVar("--ink-2"), 1);
   $("table-buses").innerHTML = table(
     [[t("bus_col")], [`${t("t_demand")} (TWh)`, 1], [t("peak_col"), 1], [t("gen_col"), 1], [t("price_col"), 1]],
@@ -528,6 +543,7 @@ function renderInputs(d) {
 }
 
 function renderRuns() {
+  if (!$("table-runs")) return;
   const cases = state.index.cases;
   const rows = cases.map((s) => {
     const sel = s.id === state.current ? " selected" : "";
@@ -542,13 +558,17 @@ function renderRuns() {
     <th>${t("solver_col")}</th><th>${t("period_col")}</th><th class="num">${t("buses_col")}</th><th class="num">${t("time_col")}</th>
     <th class="num">${t("t_demand")} (TWh)</th><th class="num">${t("co2_mt_col")}</th></tr></thead><tbody>${rows}</tbody></table>`;
   $("table-runs").querySelectorAll("tr[data-id]").forEach((tr) => {
-    const go = () => { selectCase(tr.dataset.id); document.getElementById("results").scrollIntoView(); };
+    const go = () => {
+      if ($("results")) { selectCase(tr.dataset.id); $("results").scrollIntoView(); }
+      else { location.href = openCaseUrl(tr.dataset.id); }
+    };
     tr.addEventListener("click", go);
     tr.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
   });
 }
 
 async function renderCompare() {
+  if (!$("chart-compare")) return;
   const details = await Promise.all(state.index.cases.map((s) => loadCase(s.id)));
   const labels = state.index.cases.map(caseLabel);
   const shares = details.map((d) => {
@@ -579,6 +599,7 @@ const CMP_MIX_COLOR = { gas: "--c-gas", nuclear: "--c-nuclear", coal: "--c-coal"
 const CMP_CAP = ["gas", "coal", "nuclear", "oil", "solar", "onwind", "offwind", "hydro", "phs", "battery"];
 
 async function renderComparison() {
+  if (!$("compare")) return;
   if (state.comparison === undefined) {
     try {
       const res = await fetch("data/comparison.json");
@@ -638,6 +659,7 @@ async function renderComparison() {
 
 
 function renderSetup(summary) {
+  if (!$("setup-panel") || !$("table-setup")) return;
   const su = (summary && summary.setup) || (state.index && state.index.setup);
   if (!su) { $("setup-panel").hidden = true; return; }
   $("setup-panel").hidden = false;
@@ -662,6 +684,7 @@ function renderSetup(summary) {
 
 // ---------- Scenarios: other weather years and future years ----------
 async function renderScenarios() {
+  if (!$("scenarios")) return;
   if (state.scenarios === undefined) {
     try {
       const res = await fetch("data/scenarios.json");
@@ -712,7 +735,10 @@ async function renderScenarios() {
       tr.classList.add("clickable");
       tr.tabIndex = 0;
       if (r.id === state.current) tr.classList.add("selected");
-      const go = () => { selectCase(r.id); document.getElementById("results").scrollIntoView(); };
+      const go = () => {
+        if ($("results")) { selectCase(r.id); $("results").scrollIntoView(); }
+        else { location.href = openCaseUrl(r.id); }
+      };
       tr.addEventListener("click", go);
       tr.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
     });
@@ -743,6 +769,7 @@ async function renderScenarios() {
 }
 
 function renderFindings() {
+  if (!$("findings-list")) return;
   $("findings-list").innerHTML = FINDINGS[state.lang].map((f) => `<li>${f}</li>`).join("");
 }
 
@@ -751,15 +778,25 @@ function applyStaticText() {
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll("[data-info-label]").forEach((el) => el.setAttribute("aria-label", t("more_info")));
   document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)));
-  $("generated").textContent = state.index ? `${t("generated")}: ${state.index.generated}` : "";
+  const title = document.querySelector(`meta[name="title-${state.lang}"]`);
+  if (title) document.title = title.content;
+  if ($("generated")) $("generated").textContent = state.index ? `${t("generated")}: ${state.index.generated}` : "";
   const select = $("case-select");
-  if (state.index) {
+  if (select && state.index) {
     select.innerHTML = state.index.cases.map((s) => {
       const sev = { good: "✓", warning: "!", critical: "✕" }[severityOf(s)];
       return `<option value="${esc(s.id)}">${sev} ${esc(caseLabel(s))}</option>`;
     }).join("");
     select.value = state.current;
   }
+  document.querySelectorAll("[data-case-link]").forEach((a) => {
+    if (!state.current) return;
+    const q = new URLSearchParams();
+    const curLang = new URL(location.href).searchParams.get("lang");
+    if (curLang) q.set("lang", curLang);
+    q.set("case", state.current);
+    a.href = `${a.dataset.caseLink}?${q.toString()}`;
+  });
 }
 
 async function loadCase(id) {
@@ -774,15 +811,17 @@ async function loadCase(id) {
 async function renderAll() {
   applyStaticText();
   renderFindings();
-  const d = await loadCase(state.current);
-  renderSetup(d.summary);
-  renderStatus(d.summary);
-  renderTiles(d.summary);
-  renderMix(d);
-  renderDispatch(d);
-  renderPrice(d);
-  renderMap(d);
-  renderInputs(d);
+  if ($("results") || $("inputs") || $("tiles") || $("setup-panel") || $("case-status")) {
+    const d = await loadCase(state.current);
+    renderSetup(d.summary);
+    renderStatus(d.summary);
+    renderTiles(d.summary);
+    renderMix(d);
+    renderDispatch(d);
+    renderPrice(d);
+    renderMap(d);
+    renderInputs(d);
+  }
   renderRuns();
   await renderCompare();
   await renderScenarios();
@@ -815,14 +854,16 @@ function setupControls() {
     storageSet("tw-lang", state.lang);
     renderAll();
   }));
-  $("case-select").addEventListener("change", (e) => selectCase(e.target.value));
-  $("theme-toggle").addEventListener("click", () => {
-    const dark = cssVar("color-scheme") === "dark";
-    const next = dark ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    storageSet("tw-theme", next);
-    renderAll();
-  });
+  if ($("case-select")) $("case-select").addEventListener("change", (e) => selectCase(e.target.value));
+  if ($("theme-toggle")) {
+    $("theme-toggle").addEventListener("click", () => {
+      const dark = cssVar("color-scheme") === "dark";
+      const next = dark ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      storageSet("tw-theme", next);
+      renderAll();
+    });
+  }
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
     if (!document.documentElement.dataset.theme) renderAll();
   });
@@ -842,7 +883,12 @@ async function init() {
     await renderAll();
   } catch (err) {
     applyStaticText();
-    $("case-status").innerHTML = `<div class="status critical"><span class="icon" aria-hidden="true">!</span><span>${esc(t("loading_error"))}<br><small>${esc(err.message)}</small></span></div>`;
+    const box = `<div class="status critical"><span class="icon" aria-hidden="true">!</span><span>${esc(t("loading_error"))}<br><small>${esc(err.message)}</small></span></div>`;
+    if ($("case-status")) $("case-status").innerHTML = box;
+    else {
+      const main = document.querySelector("main");
+      if (main) main.insertAdjacentHTML("afterbegin", box);
+    }
   }
 }
 

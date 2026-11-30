@@ -206,6 +206,7 @@ function matches(row, fields, query) {
 }
 
 function renderTiles() {
+  if (!$("tiles")) return;
   const { facts, catalog, link_status } = state.data;
   const used = catalog.filter((c) => c.model_use === "used").length;
   const verify = facts.filter((f) => f.evidence === "search_summary").length;
@@ -221,6 +222,7 @@ function renderTiles() {
 }
 
 function renderFacts() {
+  if (!$("table-facts")) return;
   const { facts } = state.data;
   fillSelect("fact-topic", [...new Set(facts.map((f) => f.topic))], (v) => t(`topic_${v}`));
   fillSelect("fact-evidence", [...new Set(facts.map((f) => f.evidence))], (v) => t(`ev_${v}`));
@@ -241,6 +243,7 @@ function renderFacts() {
 }
 
 function renderSources() {
+  if (!$("table-sources")) return;
   const { catalog } = state.data;
   fillSelect("src-category", [...new Set(catalog.map((c) => c.category))], (v) => t(`cat_${v}`));
   fillSelect("src-use", ["used", "candidate", "reference"], (v) => t(`use_${v}`));
@@ -317,93 +320,95 @@ function stacked(prefix, unit, digits) {
 
 function renderHistory() {
   if (!state.ts) return;
-  const ink = cssVar("--ink"), ink2 = cssVar("--ink-2");
-  const dash = (name, s, color, extra = {}) => ({ type: "scatter", mode: "lines+markers", x: s.x, y: s.y, name,
-    line: { color, width: 2, dash: "dash" }, marker: { size: 7, color: cssVar("--surface"), line: { color, width: 2 } }, ...extra });
+  if ($("chart-h-gen") && typeof Plotly !== "undefined") {
+    const ink = cssVar("--ink"), ink2 = cssVar("--ink-2");
+    const dash = (name, s, color, extra = {}) => ({ type: "scatter", mode: "lines+markers", x: s.x, y: s.y, name,
+      line: { color, width: 2, dash: "dash" }, marker: { size: 7, color: cssVar("--surface"), line: { color, width: 2 } }, ...extra });
 
-  // Generation: stacked history + total, derived official path, GEGIS default.
-  const gen = stacked("generation", "TWh", 1);
-  const tot = tsSeries("generation_total", ["history"]);
-  gen.push({ type: "scatter", mode: "lines", x: tot.x, y: tot.y, name: t("s_total"), line: { color: ink, width: 2 },
-             hovertemplate: `${t("s_total")}: %{y:.1f} TWh<extra></extra>` });
-  const fc = tsSeries("generation_forecast", ["projection"]);
-  gen.push(dash(t("s_forecast"), fc, ink, { hovertemplate: `${t("s_forecast")}: %{y:.1f} TWh<extra></extra>` }));
-  const gg = tsSeries("gegis_demand", ["projection"]);
-  gen.push({ type: "scatter", mode: "markers", x: gg.x, y: gg.y, name: t("s_gegis"),
-             marker: { symbol: "diamond-open", size: 10, color: ink2, line: { width: 2 } },
-             hovertemplate: `${t("s_gegis")}: %{y:.1f} TWh<extra></extra>` });
-  Plotly.react("chart-h-gen", gen, layoutBase({ yaxis: { title: { text: "TWh", font: { size: 11 } } } }), plotCfg);
+    // Generation: stacked history + total, derived official path, GEGIS default.
+    const gen = stacked("generation", "TWh", 1);
+    const tot = tsSeries("generation_total", ["history"]);
+    gen.push({ type: "scatter", mode: "lines", x: tot.x, y: tot.y, name: t("s_total"), line: { color: ink, width: 2 },
+               hovertemplate: `${t("s_total")}: %{y:.1f} TWh<extra></extra>` });
+    const fc = tsSeries("generation_forecast", ["projection"]);
+    gen.push(dash(t("s_forecast"), fc, ink, { hovertemplate: `${t("s_forecast")}: %{y:.1f} TWh<extra></extra>` }));
+    const gg = tsSeries("gegis_demand", ["projection"]);
+    gen.push({ type: "scatter", mode: "markers", x: gg.x, y: gg.y, name: t("s_gegis"),
+               marker: { symbol: "diamond-open", size: 10, color: ink2, line: { width: 2 } },
+               hovertemplate: `${t("s_gegis")}: %{y:.1f} TWh<extra></extra>` });
+    Plotly.react("chart-h-gen", gen, layoutBase({ yaxis: { title: { text: "TWh", font: { size: 11 } } } }), plotCfg);
 
-  Plotly.react("chart-h-cap", stacked("capacity", "GW", 2),
-    layoutBase({ yaxis: { title: { text: "GW", font: { size: 11 } } } }), plotCfg);
+    Plotly.react("chart-h-cap", stacked("capacity", "GW", 2),
+      layoutBase({ yaxis: { title: { text: "GW", font: { size: 11 } } } }), plotCfg);
 
-  // Peak load: day peak history, night peak history + forecast, night capability forecast.
-  const day = tsSeries("peak_load", ["history"]);
-  const nh = tsSeries("night_peak_load", ["history"]);
-  const nf_ = tsSeries("night_peak_load", ["projection"]);
-  const cap = tsSeries("night_capability", ["projection"]);
-  const accent = cssVar("--accent");
-  Plotly.react("chart-h-peak", [
-    { type: "scatter", mode: "lines", x: day.x, y: day.y, name: t("s_day_peak"), line: { color: ink, width: 2 },
-      hovertemplate: `${t("s_day_peak")}: %{y:.1f} GW<extra></extra>` },
-    { type: "scatter", mode: "lines+markers", x: nh.x, y: nh.y, name: `${t("s_night_peak")} (${t("kind_history")})`,
-      line: { color: accent, width: 2 }, marker: { size: 6, color: accent }, hovertemplate: `${t("s_night_peak")}: %{y:.1f} GW<extra></extra>` },
-    dash(`${t("s_night_peak")} (${t("kind_projection")})`, nf_, accent, { hovertemplate: `${t("s_night_peak")}: %{y:.1f} GW<extra></extra>` }),
-    dash(t("s_night_cap"), cap, cssVar("--muted"), { hovertemplate: `${t("s_night_cap")}: %{y:.1f} GW<extra></extra>` }),
-  ], layoutBase({ yaxis: { title: { text: "GW", font: { size: 11 } } } }), plotCfg);
+    // Peak load: day peak history, night peak history + forecast, night capability forecast.
+    const day = tsSeries("peak_load", ["history"]);
+    const nh = tsSeries("night_peak_load", ["history"]);
+    const nf_ = tsSeries("night_peak_load", ["projection"]);
+    const cap = tsSeries("night_capability", ["projection"]);
+    const accent = cssVar("--accent");
+    Plotly.react("chart-h-peak", [
+      { type: "scatter", mode: "lines", x: day.x, y: day.y, name: t("s_day_peak"), line: { color: ink, width: 2 },
+        hovertemplate: `${t("s_day_peak")}: %{y:.1f} GW<extra></extra>` },
+      { type: "scatter", mode: "lines+markers", x: nh.x, y: nh.y, name: `${t("s_night_peak")} (${t("kind_history")})`,
+        line: { color: accent, width: 2 }, marker: { size: 6, color: accent }, hovertemplate: `${t("s_night_peak")}: %{y:.1f} GW<extra></extra>` },
+      dash(`${t("s_night_peak")} (${t("kind_projection")})`, nf_, accent, { hovertemplate: `${t("s_night_peak")}: %{y:.1f} GW<extra></extra>` }),
+      dash(t("s_night_cap"), cap, cssVar("--muted"), { hovertemplate: `${t("s_night_cap")}: %{y:.1f} GW<extra></extra>` }),
+    ], layoutBase({ yaxis: { title: { text: "GW", font: { size: 11 } } } }), plotCfg);
 
-  // Renewable capacity history + targets (same colour, dashed).
-  const sumSeries = (ids, kinds) => {
-    const ss = ids.map((id) => tsSeries(id, kinds)).filter((s) => s.x.length);
-    if (!ss.length) return { x: [], y: [] };
-    const years = [...new Set(ss.flatMap((s) => s.x))].sort();
-    return { x: years, y: years.map((yr) => ss.reduce((a, s) => a + (s.y[s.x.indexOf(yr)] || 0), 0)) };
-  };
-  const reHist = sumSeries(["capacity_hydro", "capacity_solar", "capacity_wind", "capacity_geothermal", "capacity_biomass", "capacity_waste"], ["history"]);
-  const reTarget = tsSeries("capacity_renewables", ["target"]);
-  const solH = tsSeries("capacity_solar", ["history"]), solT = tsSeries("capacity_solar", ["target"]);
-  const windH = tsSeries("capacity_wind", ["history"]), windT = sumSeries(["capacity_offshore_wind", "capacity_onshore_wind"], ["target"]);
-  const bridge = (h, tg) => ({ x: [h.x[h.x.length - 1], ...tg.x], y: [h.y[h.y.length - 1], ...tg.y] });
-  const cSolar = cssVar("--c-solar"), cWind = cssVar("--c-onwind");
-  Plotly.react("chart-h-re", [
-    { type: "scatter", mode: "lines", x: reHist.x, y: reHist.y, name: t("s_re_total"), line: { color: ink, width: 2 }, hovertemplate: `${t("s_re_total")}: %{y:.1f} GW<extra></extra>` },
-    dash(`${t("s_re_total")} ${t("s_target")}`, bridge(reHist, reTarget), ink, { hovertemplate: `${t("s_re_total")} ${t("s_target")}: %{y:.1f} GW<extra></extra>` }),
-    { type: "scatter", mode: "lines", x: solH.x, y: solH.y, name: t("s_solar"), line: { color: cSolar, width: 2 }, hovertemplate: `${t("s_solar")}: %{y:.1f} GW<extra></extra>` },
-    dash(`${t("s_solar")} ${t("s_target")}`, bridge(solH, solT), cSolar, { hovertemplate: `${t("s_solar")} ${t("s_target")}: %{y:.1f} GW<extra></extra>` }),
-    { type: "scatter", mode: "lines", x: windH.x, y: windH.y, name: t("s_wind"), line: { color: cWind, width: 2 }, hovertemplate: `${t("s_wind")}: %{y:.1f} GW<extra></extra>` },
-    dash(`${t("s_wind")} ${t("s_target")}`, bridge(windH, windT), cWind, { hovertemplate: `${t("s_wind")} ${t("s_target")}: %{y:.1f} GW<extra></extra>` }),
-  ], layoutBase({ yaxis: { title: { text: "GW", font: { size: 11 } } } }), plotCfg);
+    // Renewable capacity history + targets (same colour, dashed).
+    const sumSeries = (ids, kinds) => {
+      const ss = ids.map((id) => tsSeries(id, kinds)).filter((s) => s.x.length);
+      if (!ss.length) return { x: [], y: [] };
+      const years = [...new Set(ss.flatMap((s) => s.x))].sort();
+      return { x: years, y: years.map((yr) => ss.reduce((a, s) => a + (s.y[s.x.indexOf(yr)] || 0), 0)) };
+    };
+    const reHist = sumSeries(["capacity_hydro", "capacity_solar", "capacity_wind", "capacity_geothermal", "capacity_biomass", "capacity_waste"], ["history"]);
+    const reTarget = tsSeries("capacity_renewables", ["target"]);
+    const solH = tsSeries("capacity_solar", ["history"]), solT = tsSeries("capacity_solar", ["target"]);
+    const windH = tsSeries("capacity_wind", ["history"]), windT = sumSeries(["capacity_offshore_wind", "capacity_onshore_wind"], ["target"]);
+    const bridge = (h, tg) => ({ x: [h.x[h.x.length - 1], ...tg.x], y: [h.y[h.y.length - 1], ...tg.y] });
+    const cSolar = cssVar("--c-solar"), cWind = cssVar("--c-onwind");
+    Plotly.react("chart-h-re", [
+      { type: "scatter", mode: "lines", x: reHist.x, y: reHist.y, name: t("s_re_total"), line: { color: ink, width: 2 }, hovertemplate: `${t("s_re_total")}: %{y:.1f} GW<extra></extra>` },
+      dash(`${t("s_re_total")} ${t("s_target")}`, bridge(reHist, reTarget), ink, { hovertemplate: `${t("s_re_total")} ${t("s_target")}: %{y:.1f} GW<extra></extra>` }),
+      { type: "scatter", mode: "lines", x: solH.x, y: solH.y, name: t("s_solar"), line: { color: cSolar, width: 2 }, hovertemplate: `${t("s_solar")}: %{y:.1f} GW<extra></extra>` },
+      dash(`${t("s_solar")} ${t("s_target")}`, bridge(solH, solT), cSolar, { hovertemplate: `${t("s_solar")} ${t("s_target")}: %{y:.1f} GW<extra></extra>` }),
+      { type: "scatter", mode: "lines", x: windH.x, y: windH.y, name: t("s_wind"), line: { color: cWind, width: 2 }, hovertemplate: `${t("s_wind")}: %{y:.1f} GW<extra></extra>` },
+      dash(`${t("s_wind")} ${t("s_target")}`, bridge(windH, windT), cWind, { hovertemplate: `${t("s_wind")} ${t("s_target")}: %{y:.1f} GW<extra></extra>` }),
+    ], layoutBase({ yaxis: { title: { text: "GW", font: { size: 11 } } } }), plotCfg);
 
-  const shH = tsSeries("re_share", ["history"]), shT = tsSeries("re_share", ["target"]);
-  Plotly.react("chart-h-share", [
-    { type: "scatter", mode: "lines", x: shH.x, y: shH.y, name: t("s_re_share"), line: { color: cWind, width: 2 }, hovertemplate: `${t("s_re_share")}: %{y:.1f}%<extra></extra>` },
-    dash(`${t("s_re_share")} ${t("s_target")}`, bridge(shH, shT), cWind, { hovertemplate: `${t("s_target")}: %{y:.0f}%<extra></extra>` }),
-  ], layoutBase({ yaxis: { title: { text: "%", font: { size: 11 } }, rangemode: "tozero" } }), plotCfg);
+    const shH = tsSeries("re_share", ["history"]), shT = tsSeries("re_share", ["target"]);
+    Plotly.react("chart-h-share", [
+      { type: "scatter", mode: "lines", x: shH.x, y: shH.y, name: t("s_re_share"), line: { color: cWind, width: 2 }, hovertemplate: `${t("s_re_share")}: %{y:.1f}%<extra></extra>` },
+      dash(`${t("s_re_share")} ${t("s_target")}`, bridge(shH, shT), cWind, { hovertemplate: `${t("s_target")}: %{y:.0f}%<extra></extra>` }),
+    ], layoutBase({ yaxis: { title: { text: "%", font: { size: 11 } }, rangemode: "tozero" } }), plotCfg);
 
-  const ef = tsSeries("grid_emission_factor", ["history"]);
-  Plotly.react("chart-h-ef", [
-    { type: "scatter", mode: "lines+markers", x: ef.x, y: ef.y, name: t("s_ef"), line: { color: ink2, width: 2 }, marker: { size: 5, color: ink2 },
-      hovertemplate: `${t("s_ef")}: %{y:.3f} kg CO2e/kWh<extra></extra>` },
-  ], layoutBase({ showlegend: false, yaxis: { title: { text: "kg CO2e/kWh", font: { size: 11 } } } }), plotCfg);
+    const ef = tsSeries("grid_emission_factor", ["history"]);
+    Plotly.react("chart-h-ef", [
+      { type: "scatter", mode: "lines+markers", x: ef.x, y: ef.y, name: t("s_ef"), line: { color: ink2, width: 2 }, marker: { size: 5, color: ink2 },
+        hovertemplate: `${t("s_ef")}: %{y:.3f} kg CO2e/kWh<extra></extra>` },
+    ], layoutBase({ showlegend: false, yaxis: { title: { text: "kg CO2e/kWh", font: { size: 11 } } } }), plotCfg);
 
-  // Thermal plan: additions up, retirements down.
-  const planBar = (id, key, color, sign, extra = {}) => {
-    const p = tsSeries(id, ["projection"]);
-    return { type: "bar", x: p.x, y: p.y.map((v) => sign * v), name: t(key),
-             customdata: p.rows.map((r) => r.note.replace(/^Figure 3-3\. Units: /, "").split(", ").join("<br>")),
-             marker: { color, line: { color: cssVar("--surface"), width: 1 } , ...extra},
-             hovertemplate: `${t(key)}: %{y:.2f} GW<br>%{customdata}<extra></extra>` };
-  };
-  Plotly.react("chart-h-plan", [
-    planBar("planned_add_gas", "s_add_gas", cssVar("--c-gas"), 1),
-    planBar("planned_retire_coal", "s_ret_coal", cssVar("--c-coal"), -1),
-    // Semi-transparent gas, so the legend swatch matches the bars.
-    planBar("planned_retire_gas", "s_ret_gas", `${cssVar("--c-gas")}80`, -1),
-    planBar("planned_retire_oil", "s_ret_oil", cssVar("--c-other"), -1),
-  ], layoutBase({ barmode: "relative", hovermode: "closest", xaxis: { dtick: 1 }, yaxis: { title: { text: "GW", font: { size: 11 } } } }), plotCfg);
+    // Thermal plan: additions up, retirements down.
+    const planBar = (id, key, color, sign, extra = {}) => {
+      const p = tsSeries(id, ["projection"]);
+      return { type: "bar", x: p.x, y: p.y.map((v) => sign * v), name: t(key),
+               customdata: p.rows.map((r) => r.note.replace(/^Figure 3-3\. Units: /, "").split(", ").join("<br>")),
+               marker: { color, line: { color: cssVar("--surface"), width: 1 } , ...extra},
+               hovertemplate: `${t(key)}: %{y:.2f} GW<br>%{customdata}<extra></extra>` };
+    };
+    Plotly.react("chart-h-plan", [
+      planBar("planned_add_gas", "s_add_gas", cssVar("--c-gas"), 1),
+      planBar("planned_retire_coal", "s_ret_coal", cssVar("--c-coal"), -1),
+      // Semi-transparent gas, so the legend swatch matches the bars.
+      planBar("planned_retire_gas", "s_ret_gas", `${cssVar("--c-gas")}80`, -1),
+      planBar("planned_retire_oil", "s_ret_oil", cssVar("--c-other"), -1),
+    ], layoutBase({ barmode: "relative", hovermode: "closest", xaxis: { dtick: 1 }, yaxis: { title: { text: "GW", font: { size: 11 } } } }), plotCfg);
+  }
 
   renderSectors();
-  Object.keys(CHART_SERIES).forEach(sourceLine);
+  Object.keys(CHART_SERIES).filter((id) => $(id)).forEach(sourceLine);
   renderSeriesTable();
   renderRefs();
 }
@@ -433,6 +438,7 @@ function areaStack(prefix, entities, group, unit, digits) {
 }
 
 function renderSectors() {
+  if (!$("chart-s-sector") || typeof Plotly === "undefined") return;
   const tall = { yaxis: { title: { text: "TWh", font: { size: 11 } }, rangemode: "tozero" } };
   Plotly.react("chart-s-sector", areaStack("sector_energy_", SECTORS, "sec", "TWh", 1), layoutBase(tall), plotCfg);
 
@@ -559,6 +565,7 @@ function sourceLine(chartId) {
 const hostOf = (url) => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return url; } };
 
 function renderRefs() {
+  if (!$("table-refs")) return;
   const used = new Set(state.ts.map((r) => r.source_id));
   const refs = Object.values(state.src).filter((r) => used.has(r.source_id));
   const head = [t("col_title"), t("col_publisher"), t("col_edition"), t("col_published"), t("col_origin"), t("col_evidence"), t("col_link"), t("col_local"), t("col_accessed"), t("col_note")];
@@ -571,6 +578,7 @@ function renderRefs() {
 }
 
 function renderSeriesTable() {
+  if (!$("table-ts")) return;
   const zh = state.lang === "zh";
   const ids = [...new Set(state.ts.map((r) => r.series))];
   const label = (id) => { const r = state.ts.find((x) => x.series === id); return r ? (zh ? r.indicator_zh : r.indicator_en) : id; };
@@ -594,6 +602,16 @@ function applyStaticText() {
   document.documentElement.lang = state.lang === "zh" ? "zh-Hant" : "en";
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === state.lang)));
+  const title = document.querySelector(`meta[name="title-${state.lang}"]`);
+  if (title) document.title = title.content;
+}
+
+function openHashDetails() {
+  if (!location.hash) return;
+  const target = document.getElementById(location.hash.slice(1));
+  if (!target) return;
+  const inner = target.matches("details") ? target : target.querySelector("details") || target.closest("details");
+  if (inner) inner.open = true;
 }
 
 function renderAll() {
@@ -613,34 +631,45 @@ async function init() {
   document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => {
     state.lang = b.dataset.lang; storageSet("tw-lang", state.lang); renderAll();
   }));
-  $("theme-toggle").addEventListener("click", () => {
-    const next = cssVar("color-scheme") === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next; storageSet("tw-theme", next);
-    renderHistory();
-  });
-  for (const id of ["fact-topic", "fact-evidence"]) $(id).addEventListener("change", renderFacts);
-  for (const id of ["src-category", "src-use"]) $(id).addEventListener("change", renderSources);
-  $("fact-search").addEventListener("input", renderFacts);
-  for (const id of ["ts-series", "ts-kind"]) $(id).addEventListener("change", renderSeriesTable);
-  $("s-year").addEventListener("change", renderSectors);
+  if ($("theme-toggle")) {
+    $("theme-toggle").addEventListener("click", () => {
+      const next = cssVar("color-scheme") === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next; storageSet("tw-theme", next);
+      renderHistory();
+    });
+  }
+  for (const id of ["fact-topic", "fact-evidence"]) if ($(id)) $(id).addEventListener("change", renderFacts);
+  for (const id of ["src-category", "src-use"]) if ($(id)) $(id).addEventListener("change", renderSources);
+  if ($("fact-search")) $("fact-search").addEventListener("input", renderFacts);
+  for (const id of ["ts-series", "ts-kind"]) if ($(id)) $(id).addEventListener("change", renderSeriesTable);
+  if ($("s-year")) $("s-year").addEventListener("change", renderSectors);
   document.querySelectorAll("#co2-method button").forEach((b) => b.addEventListener("click", () => {
     state.co2Method = b.dataset.method; renderSectors();
   }));
-  $("src-search").addEventListener("input", renderSources);
+  if ($("src-search")) $("src-search").addEventListener("input", renderSources);
+  window.addEventListener("hashchange", openHashDetails);
+  openHashDetails();
   try {
     const res = await fetch("data/taiwan_catalog.json");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     state.data = await res.json();
-    try {
-      const r2 = await fetch("data/taiwan_timeseries.json");
-      const tsData = r2.ok ? await r2.json() : null;
-      state.ts = tsData ? tsData.rows : null;
-      state.src = Object.fromEntries(((tsData && tsData.sources) || []).map((x) => [x.source_id, x]));
-    } catch { state.ts = null; }
+    if ($("history") || $("sectors") || $("table-ts") || $("table-refs")) {
+      try {
+        const r2 = await fetch("data/taiwan_timeseries.json");
+        const tsData = r2.ok ? await r2.json() : null;
+        state.ts = tsData ? tsData.rows : null;
+        state.src = Object.fromEntries(((tsData && tsData.sources) || []).map((x) => [x.source_id, x]));
+      } catch { state.ts = null; }
+    }
     renderAll();
   } catch (err) {
     applyStaticText();
-    $("tiles").innerHTML = `<div class="status critical"><span class="icon" aria-hidden="true">!</span><span>${esc(t("loading_error"))}<br><small>${esc(err.message)}</small></span></div>`;
+    const box = `<div class="status critical"><span class="icon" aria-hidden="true">!</span><span>${esc(t("loading_error"))}<br><small>${esc(err.message)}</small></span></div>`;
+    if ($("tiles")) $("tiles").innerHTML = box;
+    else {
+      const main = document.querySelector("main");
+      if (main) main.insertAdjacentHTML("afterbegin", box);
+    }
   }
 }
 

@@ -7,7 +7,7 @@
     <meta name="title-en" content="Model Inputs" />
     <meta name="title-zh" content="模型輸入" />
     <meta name="description" content="The detailed inputs of the Taiwan energy system model: grid and regions, every power plant, renewable potential and technology costs." />
-    <link rel="stylesheet" href="assets/site.css?v=f3367456" />
+    <link rel="stylesheet" href="assets/site.css?v=82f51d98" />
     <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
     <script src="assets/pages.js?v=3dee9410" defer></script>
     <script src="assets/model-data.js?v=ff5206aa" defer></script>
@@ -42,9 +42,10 @@
         <span class="layer-mark" data-layer="model"><span class="t-en">The model</span><span class="t-zh">模型</span></span>
         <a href="model.html"><span class="t-en">Overview</span><span class="t-zh">總覽</span></a>
         <a href="model-data.html" aria-current="page"><span class="t-en">Model inputs</span><span class="t-zh">模型輸入</span></a>
+        <a href="run-inputs.html"><span class="t-en">Run inputs</span><span class="t-zh">單次模擬輸入</span></a>
         <a href="weather-re.html"><span class="t-en">Weather &amp; RE potential</span><span class="t-zh">氣象與再生能源潛力</span></a>
+        <a href="validation.html"><span class="t-en">Validation</span><span class="t-zh">模型驗證</span></a>
         <a href="grid.html#sec-model" class="nav-xref" title="A part of the page: Grid &amp; fuel supply"><span class="t-en">Grid in the model</span><span class="t-zh">模型中的電網</span></a>
-        <a href="dashboard.html#compare" class="nav-xref" title="A part of the page: Today&#x27;s system &amp; plans"><span class="t-en">Validation</span><span class="t-zh">模型驗證</span></a>
       </nav>
       <script>(function(){var t=document.currentScript.closest('.topbar');if(!t||!window.ResizeObserver)return;new ResizeObserver(function(){document.documentElement.style.setProperty('--topbar-h',t.offsetHeight+'px')}).observe(t);})();</script>
       <!-- /site-nav -->
@@ -60,7 +61,7 @@
 
     <main class="shell">
       <section class="section">
-        <p class="note"><span class="t-en">What the model is built from, in full detail: the grid and its six regions, every power plant, where renewables can go and how much they could produce, and what each technology costs. These are the inputs of today's system (2013 weather) and of the MOEA 2030 and 2034 plans; results are on the <a href="dashboard.html">Results</a> pages.</span><span class="t-zh">模型的完整輸入資料：電網與六個區域、每座電廠、再生能源可設置的位置與可發電量，以及各技術的成本。資料涵蓋現況系統（2013 年氣象）與經濟部 2030、2034 年規劃；模擬結果請見<a href="dashboard.html">模擬結果</a>頁。</span></p>
+        <p class="note"><span class="t-en">What the model is built from, in full detail: the grid and its six regions, every power plant, where renewables can go and how much they could produce, and what each technology costs. These are the inputs of today's system (2013 weather) and of the MOEA 2030 and 2034 plans; per-run hourly time series are in <a href="run-inputs.html">Run inputs</a>, and simulation results are in <a href="results.html">Results</a>.</span><span class="t-zh">模型的完整輸入資料：電網與六個區域、每座電廠、再生能源可設置的位置與可發電量，以及各技術的成本。資料涵蓋現況系統（2013 年氣象）與經濟部 2030、2034 年規劃；各次模擬的逐時曲線見<a href="run-inputs.html">單次模擬輸入</a>，模擬結果請見<a href="results.html">模擬結果</a>。</span></p>
         <article class="panel" id="origin">
           <h2><span class="t-en">Where the inputs come from</span><span class="t-zh">輸入資料的來源</span></h2>
           <p class="sub"><span class="t-en">This fork runs PyPSA-Earth, an open model with its own global data. Some inputs are PyPSA-Earth's defaults, some are Taiwan data this fork adds, and some are other sources or settings added here. Every source, cost row and setting on this page carries one of these tags:</span><span class="t-zh">本分支執行開源模型 PyPSA-Earth，它有自己的全球資料。部分輸入沿用 PyPSA-Earth 預設，部分為本分支加入的台灣資料，另有部分為本分支加入的其他來源或設定。本頁每個來源、成本項目與設定都標示以下其中一種：</span></p>

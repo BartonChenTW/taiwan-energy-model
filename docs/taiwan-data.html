@@ -3,11 +3,31 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Taiwan Energy Statistics | 台灣能源統計</title>
-    <meta name="description" content="Key figures and data sources for Taiwan's electricity system, with evidence status and links." />
-    <link rel="stylesheet" href="assets/site.css?v=f3367456" />
-    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
-    <script src="assets/taiwan-data.js?v=6e06d5e6" defer></script>
+    <title>Taiwan Energy Statistics (Index) | 台灣能源統計（導覽）</title>
+    <meta name="title-en" content="Taiwan Energy Statistics (Index) | Taiwan Energy System Platform" />
+    <meta name="title-zh" content="台灣能源統計（導覽）| 台灣能源系統平台" />
+    <meta name="description" content="Index of pages split from Taiwan energy statistics: electricity history & plans, energy use by sector, key figures and sources." />
+    <script>
+      (function () {
+        var q = new URLSearchParams(location.search);
+        var lang = q.get("lang");
+        var lq = lang ? "?lang=" + encodeURIComponent(lang) : "";
+        var map = {
+          "#history": "electricity.html",
+          "#sectors": "sectors.html",
+          "#facts": "data.html#facts",
+          "#sources": "sources.html",
+          "#refs": "sources.html#refs"
+        };
+        var dest = map[location.hash];
+        if (dest) {
+          var parts = dest.split("#");
+          location.replace(parts[0] + lq + (parts[1] ? "#" + parts[1] : ""));
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="assets/site.css?v=82f51d98" />
+    <script src="assets/pages.js?v=3dee9410" defer></script>
     <script data-goatcounter="https://taiwan-energy-system-platform.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </head>
   <body>
@@ -15,7 +35,7 @@
       <div class="shell topbar-inner">
         <div>
           <div class="eyebrow"><span class="t-en">Taiwan Energy System Platform</span><span class="t-zh">台灣能源系統平台</span> <a class="ver-badge" href="https://github.com/BartonChenTW/taiwan-energy-model/releases/tag/tem-v0.3.0" rel="noopener" title="Website release version (tem-v0.3.0)"><span class="t-en">Version</span><span class="t-zh">版本</span> v0.3.0</a></div>
-          <h1 data-i18n="title">Taiwan energy statistics</h1>
+          <h1><span class="t-en">Taiwan energy statistics</span><span class="t-zh">台灣能源統計</span></h1>
         </div>
         <div class="toolbar">
           <a class="ghost ver-toolbar" href="https://github.com/BartonChenTW/taiwan-energy-model/blob/main/CHANGELOG.md" rel="noopener" title="Version &amp; Changelog">v0.3.0</a>
@@ -38,160 +58,47 @@
       <nav class="shell tabs nav-sub" data-layer="data" aria-label="Taiwan data: pages">
         <span class="layer-mark" data-layer="data"><span class="t-en">Taiwan data</span><span class="t-zh">台灣資料</span></span>
         <a href="data.html"><span class="t-en">Overview</span><span class="t-zh">總覽</span></a>
-        <a href="taiwan-data.html" aria-current="page"><span class="t-en">Energy statistics</span><span class="t-zh">能源統計</span></a>
+        <a href="electricity.html"><span class="t-en">Electricity: history &amp; plans</span><span class="t-zh">電力：歷史與規劃</span></a>
+        <a href="sectors.html"><span class="t-en">Energy use by sector</span><span class="t-zh">各部門能源使用</span></a>
         <a href="grid.html"><span class="t-en">Grid &amp; fuel supply</span><span class="t-zh">電網與燃料供應</span></a>
         <a href="challenges.html"><span class="t-en">Taiwan's challenges</span><span class="t-zh">台灣的能源挑戰</span></a>
+        <a href="sources.html"><span class="t-en">Sources</span><span class="t-zh">資料來源</span></a>
         <a href="weather-re.html#sec-taiwan-local" class="nav-xref" title="A part of the page: Weather &amp; RE potential"><span class="t-en">Measured weather &amp; RE data</span><span class="t-zh">實測氣象與再生能源資料</span></a>
       </nav>
       <script>(function(){var t=document.currentScript.closest('.topbar');if(!t||!window.ResizeObserver)return;new ResizeObserver(function(){document.documentElement.style.setProperty('--topbar-h',t.offsetHeight+'px')}).observe(t);})();</script>
       <!-- /site-nav -->
-      <nav class="shell tabs inline" aria-label="Sections">
-        <a href="#history" data-i18n="nav_history">History and projections</a>
-        <a href="#sectors" data-i18n="nav_sectors">All sectors</a>
-        <a href="#facts" data-i18n="nav_facts">Key figures</a>
-        <a href="#sources" data-i18n="nav_sources">Data sources</a>
-      </nav>
     </header>
 
     <main class="shell">
-      <p class="sub intro" data-i18n="intro"></p>
-      <section class="tiles" id="tiles" aria-label="Summary"></section>
+      <article class="summary-box" data-layer="data">
+        <p><span class="t-en">The Taiwan energy statistics page has been split into four focused pages. Old anchor links (<code>#history</code>, <code>#sectors</code>, <code>#facts</code>, <code>#sources</code>, <code>#refs</code>) redirect automatically.</span><span class="t-zh">原本的台灣能源統計頁已拆分為四個獨立頁面。舊錨點連結（<code>#history</code>、<code>#sectors</code>、<code>#facts</code>、<code>#sources</code>、<code>#refs</code>）會自動導向對應頁面。</span></p>
+      </article>
 
-      <section id="history" class="section" data-layer="data">
-        <h2 data-i18n="history_title">History and projections</h2>
-        <p class="sub" data-i18n="history_intro"></p>
-        <div class="grid two">
-          <article class="panel">
-            <h3 data-i18n="h_gen">Generation by source</h3>
-            <p class="sub" data-i18n="h_gen_sub"></p>
-            <div id="chart-h-gen" class="chart tall"></div>
-          </article>
-          <article class="panel">
-            <h3 data-i18n="h_cap">Installed capacity by source</h3>
-            <p class="sub" data-i18n="h_cap_sub"></p>
-            <div id="chart-h-cap" class="chart tall"></div>
-          </article>
-          <article class="panel">
-            <h3 data-i18n="h_peak">Peak load and supply capability</h3>
-            <p class="sub" data-i18n="h_peak_sub"></p>
-            <div id="chart-h-peak" class="chart tall"></div>
-          </article>
-          <article class="panel">
-            <h3 data-i18n="h_re">Renewable capacity: history and targets</h3>
-            <p class="sub" data-i18n="h_re_sub"></p>
-            <div id="chart-h-re" class="chart tall"></div>
-          </article>
-          <article class="panel">
-            <h3 data-i18n="h_share">Renewable share of generation</h3>
-            <p class="sub" data-i18n="h_share_sub"></p>
-            <div id="chart-h-share" class="chart"></div>
-          </article>
-          <article class="panel">
-            <h3 data-i18n="h_ef">Grid emission factor</h3>
-            <p class="sub" data-i18n="h_ef_sub"></p>
-            <div id="chart-h-ef" class="chart"></div>
-          </article>
+      <section class="section">
+        <div class="cards">
+          <a class="card" href="electricity.html">
+            <h3><span class="t-en">Electricity: history &amp; plans</span><span class="t-zh">電力：歷史與規劃</span></h3>
+            <p><span class="t-en">Generation, capacity, peak load, renewable targets, emission factor, thermal plan and all time series.</span><span class="t-zh">發電量、裝置容量、尖峰負載、再生能源目標、排碳係數、火力規劃與完整數列。</span></p>
+          </a>
+          <a class="card" href="sectors.html">
+            <h3><span class="t-en">Energy use by sector</span><span class="t-zh">各部門能源使用</span></h3>
+            <p><span class="t-en">Industry, transport, homes, services and agriculture by fuel, CO₂ by sector and household appliances.</span><span class="t-zh">工業、運輸、住宅、服務與農業能源使用、部門別 CO₂ 及家庭用電調查。</span></p>
+          </a>
+          <a class="card" href="data.html#facts">
+            <h3><span class="t-en">Taiwan data overview &amp; key figures</span><span class="t-zh">台灣資料總覽與關鍵數據</span></h3>
+            <p><span class="t-en">Key messages and the searchable table of official figures with evidence status.</span><span class="t-zh">重點摘要與附證據狀態的可搜尋關鍵數據表。</span></p>
+          </a>
+          <a class="card" href="sources.html">
+            <h3><span class="t-en">Sources</span><span class="t-zh">資料來源</span></h3>
+            <p><span class="t-en">Shared source catalogue, link-check status and time-series SHA-256 references.</span><span class="t-zh">共用的資料來源清冊、連結檢查狀態與時間數列 SHA-256 參考來源。</span></p>
+          </a>
         </div>
-        <article class="panel">
-          <h3 data-i18n="h_plan">Planned thermal additions and retirements</h3>
-          <p class="sub" data-i18n="h_plan_sub"></p>
-          <div id="chart-h-plan" class="chart"></div>
-        </article>
-        <article class="panel">
-          <h3 data-i18n="h_table">All series</h3>
-          <div class="filters">
-            <label><span data-i18n="filter_series">Series</span> <select id="ts-series"></select></label>
-            <label><span data-i18n="filter_kind">Kind</span> <select id="ts-kind"></select></label>
-            <a class="download" href="data/taiwan_timeseries.csv" download data-i18n="download_csv">Download CSV</a>
-          </div>
-          <div id="table-ts" class="table-wrap"></div>
-        </article>
-        <article class="panel" id="refs">
-          <h3 data-i18n="h_refs">References for history and projections</h3>
-          <p class="sub" data-i18n="h_refs_sub"></p>
-          <div id="table-refs" class="table-wrap"></div>
-        </article>
-      </section>
-
-      <section id="sectors" class="section" data-layer="data">
-        <h2 data-i18n="sectors_title">Energy use in all sectors</h2>
-        <p class="sub" data-i18n="sectors_intro"></p>
-        <div class="grid two">
-          <article class="panel">
-            <h3 data-i18n="h_sector">Energy use by sector</h3>
-            <p class="sub" data-i18n="h_sector_sub"></p>
-            <div id="chart-s-sector" class="chart tall"></div>
-          </article>
-          <article class="panel">
-            <h3 data-i18n="h_fuel">What each sector runs on</h3>
-            <div class="filters">
-              <label><span data-i18n="filter_year">Year</span> <select id="s-year"></select></label>
-            </div>
-            <p class="sub" data-i18n="h_fuel_sub"></p>
-            <div id="chart-s-fuel" class="chart tall"></div>
-          </article>
-          <article class="panel">
-            <h3 data-i18n="h_transport">Transport energy by fuel</h3>
-            <p class="sub" data-i18n="h_transport_sub"></p>
-            <div id="chart-s-transport" class="chart tall"></div>
-          </article>
-          <article class="panel">
-            <h3 data-i18n="h_industry">Industry energy by branch</h3>
-            <p class="sub" data-i18n="h_industry_sub"></p>
-            <div id="chart-s-industry" class="chart tall"></div>
-          </article>
-          <article class="panel">
-            <h3 data-i18n="h_co2s">CO2 from fuel combustion by sector</h3>
-            <div class="filters">
-              <div class="segmented" role="group" aria-label="Allocation" id="co2-method">
-                <button type="button" data-method="direct" aria-pressed="true" data-i18n="co2_direct">Direct</button>
-                <button type="button" data-method="incl_indirect" aria-pressed="false" data-i18n="co2_indirect">Electricity allocated to users</button>
-              </div>
-            </div>
-            <p class="sub" id="h-co2s-sub"></p>
-            <div id="chart-s-co2" class="chart tall"></div>
-          </article>
-          <article class="panel">
-            <h3 data-i18n="h_home">Household electricity by appliance</h3>
-            <p class="sub" data-i18n="h_home_sub"></p>
-            <div id="chart-s-home" class="chart tall"></div>
-          </article>
-        </div>
-        <article class="panel prose-wide">
-          <h3 data-i18n="h_heatcool">Heating, cooling and hot water</h3>
-          <ul class="findings" id="heatcool"></ul>
-        </article>
-      </section>
-
-      <section id="facts" class="section" data-layer="data">
-        <h2 data-i18n="facts_title">Key figures</h2>
-        <article class="panel">
-          <div class="filters">
-            <label><span data-i18n="filter_topic">Topic</span> <select id="fact-topic"></select></label>
-            <label><span data-i18n="filter_evidence">Evidence</span> <select id="fact-evidence"></select></label>
-            <label class="grow"><span data-i18n="filter_search">Search</span> <input id="fact-search" type="search" /></label>
-          </div>
-          <p class="muted" id="evidence-legend"></p>
-          <div id="table-facts" class="table-wrap"></div>
-        </article>
-      </section>
-
-      <section id="sources" class="section">
-        <h2 data-i18n="sources_title">Data sources</h2>
-        <article class="panel">
-          <div class="filters">
-            <label><span data-i18n="filter_category">Category</span> <select id="src-category"></select></label>
-            <label><span data-i18n="filter_use">Use in model</span> <select id="src-use"></select></label>
-            <label class="grow"><span data-i18n="filter_search">Search</span> <input id="src-search" type="search" /></label>
-          </div>
-          <p class="muted" id="use-legend"></p>
-          <div id="table-sources" class="table-wrap"></div>
-        </article>
       </section>
     </main>
 
     <footer class="shell footer">
-      <span data-i18n="footer"></span>
+      <span class="t-en">Built with PyPSA-Earth and official Taiwanese open data.</span><span class="t-zh">以 PyPSA-Earth 與台灣官方開放資料建置。</span>
+      <a href="https://github.com/BartonChenTW/taiwan-energy-model">GitHub</a>
     
       <div class="footer-meta"><span class="t-en">Version:</span><span class="t-zh">網站版本：</span><a class="ver-badge" href="https://github.com/BartonChenTW/taiwan-energy-model/releases/tag/tem-v0.3.0" rel="noopener">v0.3.0 (tem-v0.3.0)</a><a href="https://github.com/BartonChenTW/taiwan-energy-model/blob/main/CHANGELOG.md" rel="noopener"><span class="t-en">Changelog</span><span class="t-zh">更新紀錄</span></a><a href="https://github.com/BartonChenTW/taiwan-energy-model/blob/main/notes/log.md" rel="noopener"><span class="t-en">Project log</span><span class="t-zh">專案日誌</span></a><a href="https://github.com/BartonChenTW/taiwan-energy-model/blob/main/notes/todo.md" rel="noopener"><span class="t-en">Todo / Roadmap</span><span class="t-zh">待辦與規劃</span></a><a href="https://github.com/BartonChenTW/taiwan-energy-model/blob/main/model.lock" rel="noopener">model.lock</a></div>
     </footer>

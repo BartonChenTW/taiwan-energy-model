@@ -78,6 +78,31 @@ def fact(indicator, year):
     raise KeyError(f"taiwan_catalog.json: no fact '{indicator}' for {year}")
 
 
+SECTOR_ENERGY = (
+    "industry", "transport", "residential", "services",
+    "agriculture", "non_energy", "energy_own_use",
+)
+
+
+def sector_year():
+    return ts_latest("sector_energy_industry")["year"]
+
+
+def sector_total():
+    y = sector_year()
+    return sum(ts_value(f"sector_energy_{s}", y) for s in SECTOR_ENERGY)
+
+
+def ts_series_count():
+    return len({r["series"] for r in data("taiwan_timeseries")["rows"]})
+
+
+def ts_refs_count():
+    ts = data("taiwan_timeseries")
+    used = {r["source_id"] for r in ts["rows"]}
+    return sum(1 for s in ts.get("sources", []) if s["source_id"] in used)
+
+
 def margins():
     return data("grid_data")["bottlenecks_and_upgrades"]["transfer_margins_2022"]
 
@@ -110,6 +135,10 @@ STORAGE_OR_SHED = {"load shedding", "PHS", "battery"}
 
 def scenario(label):
     return next(s for s in data("scenarios")["future"] if s["label"] == label)
+
+
+def weather_scenario(label):
+    return next(s for s in data("scenarios")["weather"] if s["label"] == label)
 
 
 def mix_share(label, *carriers):
@@ -149,6 +178,8 @@ FIGURES = {
                              "taiwan_timeseries.json import_dependence, latest year (moeaea_indicators_annual)"),
     "tw.import_dependence.year": (lambda: str(ts_latest("import_dependence")["year"]), "same row, year"),
     "tw.gen_year": (gen_year, "taiwan_timeseries.json generation_total, latest year (moeaea_generation_annual)"),
+    "tw.gen_total": (lambda: num(ts_latest("generation_total")["value"], 1, "TWh"),
+                     "taiwan_timeseries.json generation_total, latest year (moeaea_generation_annual)"),
     "tw.gen_fossil_share": (lambda: pct(gen_share("gas", "coal")), "generation_gas + generation_coal over generation_total"),
     "tw.gen_gas_share": (lambda: pct(gen_share("gas"), 1), "generation_gas over generation_total"),
     "tw.gen_coal_share": (lambda: pct(gen_share("coal"), 1), "generation_coal over generation_total"),
@@ -157,6 +188,31 @@ FIGURES = {
     "tw.re_share.year": (lambda: str(ts_latest("re_share")["year"]), "same row, year"),
     "tw.re_target_2030": (lambda: num(fact("Renewable share target", 2030), 0) + "%",
                           "taiwan_catalog.json fact 'Renewable share target', 2030"),
+    "tw.ef": (lambda: num(ts_latest("grid_emission_factor")["value"], 3, "kg CO₂e/kWh"),
+              "taiwan_timeseries.json grid_emission_factor, latest year"),
+    "tw.ef.year": (lambda: str(ts_latest("grid_emission_factor")["year"]), "same row, year"),
+    "tw.ts_series_count": (lambda: str(ts_series_count()), "taiwan_timeseries.json distinct series count"),
+    "tw.sector.year": (sector_year, "taiwan_timeseries.json sector_energy_industry, latest year"),
+    "tw.sector.total": (lambda: num(sector_total(), 0, "TWh"),
+                        "taiwan_timeseries.json sum of sector_energy_* in latest year"),
+    "tw.sector.industry": (lambda: num(ts_latest("sector_energy_industry")["value"], 0, "TWh"),
+                           "taiwan_timeseries.json sector_energy_industry, latest year"),
+    "tw.sector.transport": (lambda: num(ts_latest("sector_energy_transport")["value"], 0, "TWh"),
+                            "taiwan_timeseries.json sector_energy_transport, latest year"),
+    "tw.sector.non_energy": (lambda: num(ts_latest("sector_energy_non_energy")["value"], 0, "TWh"),
+                             "taiwan_timeseries.json sector_energy_non_energy, latest year"),
+    "tw.co2.energy": (lambda: num(ts_latest("co2_sector_direct_energy")["value"], 0, "Mt"),
+                      "taiwan_timeseries.json co2_sector_direct_energy, latest year"),
+    "tw.facts.count": (lambda: str(len(data("taiwan_catalog")["facts"])),
+                       "taiwan_catalog.json facts count"),
+    "tw.facts.to_verify": (lambda: str(sum(1 for f in data("taiwan_catalog")["facts"] if f["evidence"] == "search_summary")),
+                           "taiwan_catalog.json facts with evidence=search_summary"),
+    "tw.sources.catalog": (lambda: str(len(data("taiwan_catalog")["catalog"])),
+                           "taiwan_catalog.json catalog count"),
+    "tw.sources.used": (lambda: str(sum(1 for c in data("taiwan_catalog")["catalog"] if c["model_use"] == "used")),
+                        "taiwan_catalog.json catalog entries with model_use=used"),
+    "tw.sources.ts_refs": (lambda: str(ts_refs_count()),
+                           "taiwan_timeseries.json distinct referenced sources"),
     "tw.peak_load": (lambda: num(ts_latest("peak_load")["value"], 1, "GW"),
                      "taiwan_timeseries.json peak_load, latest year (taipower_peak_annual)"),
     "tw.peak_load.year": (lambda: str(ts_latest("peak_load")["year"]), "same row, year"),
@@ -197,6 +253,16 @@ FIGURES = {
     "check.actual_coal": (lambda: pct(actual_mix(ACTUAL)["mix_share"]["coal"], 1), f"comparison.json actual_mix['{ACTUAL}'] coal"),
     "check.actual_re": (lambda: pct(actual_mix(ACTUAL)["mix_share"]["renewables"], 1),
                         f"comparison.json actual_mix['{ACTUAL}'] renewables"),
+    "check.default.demand": (lambda: num(data("comparison")["default"]["demand_TWh"], 1, "TWh"),
+                             "comparison.json default.demand_TWh"),
+    "check.default.nuclear": (lambda: num(data("comparison")["default"]["capacity_GW"]["nuclear"], 1, "GW"),
+                              "comparison.json default.capacity_GW.nuclear"),
+    "check.taiwan.demand": (lambda: num(data("comparison")["taiwan"]["demand_TWh"], 1, "TWh"),
+                            "comparison.json taiwan.demand_TWh"),
+    "check.taiwan.peak": (lambda: num(data("comparison")["taiwan"]["peak_GW"], 1, "GW"),
+                          "comparison.json taiwan.peak_GW"),
+    "check.ref.peak": (lambda: num(data("comparison")["reference"]["peak_GW_2024"], 1, "GW"),
+                       "comparison.json reference.peak_GW_2024"),
     # Results
     "res.today.re_share": (lambda: pct(scenario("today")["re_share"]), "scenarios.json future[today].re_share"),
     "res.today.gas_share": (lambda: pct(mix_share("today", "CCGT", "OCGT")), "scenarios.json future[today].energy_TWh, CCGT + OCGT"),
@@ -215,6 +281,14 @@ FIGURES = {
     "res.2030.unserved": (lambda: num(scenario("2030")["unserved_GWh"] / 1000, 2), "scenarios.json future[2030].unserved_GWh"),
     "res.2034.unserved": (lambda: num(scenario("2034")["unserved_GWh"] / 1000, 2, "TWh"),
                           "scenarios.json future[2034].unserved_GWh"),
+    "res.w2018.unserved": (lambda: num(weather_scenario("2018")["unserved_GWh"] / 1000, 2, "TWh"),
+                           "scenarios.json weather[2018].unserved_GWh"),
+    "res.w2018.re_share": (lambda: pct(weather_scenario("2018")["re_share"]),
+                           "scenarios.json weather[2018].re_share"),
+    "res.runs.total": (lambda: str(len(data("index")["cases"])),
+                       "index.json cases count"),
+    "res.runs.full_year": (lambda: str(sum(1 for c in data("index")["cases"] if c["snapshots"] >= 1000)),
+                           "index.json full-year cases count (snapshots >= 1000)"),
     "sec.lng_stock_days": (lambda: num(data("security/index")["levers"]["lng_stock_days"]["default"], 0),
                            "security/index.json levers.lng_stock_days.default (secondary sources, to verify)"),
     "sec.today30_unmet": (lambda: pct(blockade("today", 30)["metrics"]["short_share"]),
@@ -239,6 +313,17 @@ def _claims():
         "2050 imports: ammonia, synthetic methane and synthetic oil are the largest":
             sorted(y["imports_TWh"], key=y["imports_TWh"].get)[-3:] == sorted(
                 ["NH3 import", "synthetic gas import", "synthetic oil import"], key=y["imports_TWh"].get),
+        "2018 weather: less unserved demand than 2013":
+            weather_scenario("2018")["unserved_GWh"] < weather_scenario("2013")["unserved_GWh"],
+        "2030/2034 plans: renewable share rises and CO2 falls": (
+            scenario("today")["re_share"] < scenario("2030")["re_share"] <= scenario("2034")["re_share"]
+            and scenario("today")["co2_Mt"] > scenario("2030")["co2_Mt"] > scenario("2034")["co2_Mt"]
+        ),
+        "Taiwan sectors: industry is the largest energy-using sector":
+            all(
+                ts_value("sector_energy_industry", sector_year()) > ts_value(f"sector_energy_{s}", sector_year())
+                for s in SECTOR_ENERGY if s != "industry"
+            ),
     }
 
 

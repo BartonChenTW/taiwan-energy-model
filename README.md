@@ -11,7 +11,7 @@ An open model of Taiwan's energy system: Taiwan data and sources, scenarios and 
 | I want to… | Start here | Need to install? |
 | --- | --- | --- |
 | **See the results** (scenarios, grid, weather, 2050 pathway) | The website: https://bartonchentw.github.io/taiwan-energy-model/ | No |
-| **Use the Taiwan data** in my own work | [`data/sources.csv`](data/sources.csv) (every source, with link and checksum), the tables in [`data/`](data/) and the originals in [`data/official/`](data/official/); browsable on the website's [Energy statistics](https://bartonchentw.github.io/taiwan-energy-model/taiwan-data.html) and [Model inputs](https://bartonchentw.github.io/taiwan-energy-model/model-data.html) pages | No, plain CSV/JSON/PDF |
+| **Use the Taiwan data** in my own work | [`data/sources.csv`](data/sources.csv) (every source, with link and checksum), the tables in [`data/`](data/) and the originals in [`data/official/`](data/official/); browsable on the website's [Taiwan data](https://bartonchentw.github.io/taiwan-energy-model/data.html), [Sources](https://bartonchentw.github.io/taiwan-energy-model/sources.html) and [Model inputs](https://bartonchentw.github.io/taiwan-energy-model/model-data.html) pages | No, plain CSV/JSON/PDF |
 | **Run the model** myself | [Run the model](#run-the-model) below, then [GETTING_STARTED.md](GETTING_STARTED.md) | Yes |
 | **Explore results in Jupyter** | [`viewer/simulation_viewer.ipynb`](viewer/simulation_viewer.ipynb) (solved runs), [`viewer/raw_input_viewer.ipynb`](viewer/raw_input_viewer.ipynb) (inputs); section 5 of GETTING_STARTED | Yes, and a finished run |
 | **Try what-if scenarios** quickly | [`sandbox/`](sandbox/), section 6 of GETTING_STARTED (needs the full-year run first) | Yes |

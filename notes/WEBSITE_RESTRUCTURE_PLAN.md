@@ -1,7 +1,7 @@
 # Plan: restructure the website into Taiwan data → The model → Results
 
-Status: phase 1 merged into `main` (2026-11-29); phase 2 built on branch `web/phase2-home`
-(2026-11-29), waiting for review; phases 3-4 to do.
+Status: phases 1 and 2 merged into `main` (2026-11-29); phase 3 built on branch `web/phase3-split`
+(2026-11-29), waiting for review; phase 4 to do.
 
 ## Why
 
@@ -92,8 +92,8 @@ merged only after review, and stays bilingual.
 | Phase | Work | Effort | Status |
 | --- | --- | --- | --- |
 | 1 | Navigation generator; two-row menu; layer tags; clearer names (Model dashboard → Results: today's system and plans, Model data → Model inputs, Taiwan energy data → Energy statistics, Sector model → 2050 pathway); Home cards grouped by section. No URL changes. | ~½ day | done |
-| 2 | New Home (three doors, headline numbers read from `docs/data/`), section landing pages `data.html`, `model.html`, `results.html` | ½-1 day | built, in review |
-| 3 | Split the Model dashboard (results / plans / validation / inputs / all runs) and Taiwan energy data (overview / electricity / sectors / sources) | ~1 day | |
+| 2 | New Home (three doors, headline numbers read from `docs/data/`), section landing pages `data.html`, `model.html`, `results.html` | ½-1 day | done |
+| 3 | Split the Model dashboard (results / plans / validation / inputs / all runs) and Taiwan energy data (overview / electricity / sectors / sources) | ~1 day | built, in review |
 | 4 | Split Energy networks and Weather & RE at the data/model line; collapse explorers; redirect pages for old URLs and anchors | ~1 day | |
 
 ### Phase 3 detail: where the heavy pages go

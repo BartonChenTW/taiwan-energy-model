@@ -24,6 +24,10 @@ Release tags for this repository use the `tem-vX.Y.Z` prefix (to remain distinct
   AGENTS point to `setup.sh`.
 
 ### Added
+- **Website structure, phase 3 (`notes/WEBSITE_RESTRUCTURE_PLAN.md`):**
+  - Split `docs/dashboard.html` into focused pages by layer: `results-today.html` (Results › Today's system 2013), `results-plans.html` (Results › 2030 / 2034 plans), `runs.html` (Results › All runs), `validation.html` (The model › Validation), and `run-inputs.html` (The model › Run inputs).
+  - Split `docs/taiwan-data.html` into `electricity.html` (Electricity: history & plans, with "All series" collapsed), `sectors.html` (Energy use by sector), `sources.html` (shared Sources & SHA-256 reference registry), and the collapsed Key figures explorer on `data.html#facts`.
+  - Added a summary box first on every new page (with headline figures from `viewer/site_figures.py`), reused `assets/app.js` and `assets/taiwan-data.js` across the split pages, and kept `dashboard.html` and `taiwan-data.html` as short index pages that redirect old `?case=` and `#anchor` links until phase 4.
 - **Website structure, phase 2 (`notes/WEBSITE_RESTRUCTURE_PLAN.md`):**
   - New Home on one screen: three doors (Taiwan data, The model, Results) with two headline figures
     each. The Results door shows today's system and the 2030/2034 plans, then the 2050 pathway with

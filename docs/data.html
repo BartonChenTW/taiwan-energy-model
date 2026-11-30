@@ -7,8 +7,8 @@
     <meta name="title-en" content="Taiwan Data | Taiwan Energy System Platform" />
     <meta name="title-zh" content="台灣資料 | 台灣能源系統平台" />
     <meta name="description" content="Taiwan's energy data in brief: imports, the electricity mix, demand, the grid and fuel supply, with links to the full statistics and sources." />
-    <link rel="stylesheet" href="assets/site.css?v=f3367456" />
-    <script src="assets/pages.js?v=3dee9410" defer></script>
+    <link rel="stylesheet" href="assets/site.css?v=82f51d98" />
+    <script src="assets/taiwan-data.js?v=683650c5" defer></script>
     <script data-goatcounter="https://taiwan-energy-system-platform.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </head>
   <body>
@@ -39,9 +39,11 @@
       <nav class="shell tabs nav-sub" data-layer="data" aria-label="Taiwan data: pages">
         <span class="layer-mark" data-layer="data"><span class="t-en">Taiwan data</span><span class="t-zh">台灣資料</span></span>
         <a href="data.html" aria-current="page"><span class="t-en">Overview</span><span class="t-zh">總覽</span></a>
-        <a href="taiwan-data.html"><span class="t-en">Energy statistics</span><span class="t-zh">能源統計</span></a>
+        <a href="electricity.html"><span class="t-en">Electricity: history &amp; plans</span><span class="t-zh">電力：歷史與規劃</span></a>
+        <a href="sectors.html"><span class="t-en">Energy use by sector</span><span class="t-zh">各部門能源使用</span></a>
         <a href="grid.html"><span class="t-en">Grid &amp; fuel supply</span><span class="t-zh">電網與燃料供應</span></a>
         <a href="challenges.html"><span class="t-en">Taiwan's challenges</span><span class="t-zh">台灣的能源挑戰</span></a>
+        <a href="sources.html"><span class="t-en">Sources</span><span class="t-zh">資料來源</span></a>
         <a href="weather-re.html#sec-taiwan-local" class="nav-xref" title="A part of the page: Weather &amp; RE potential"><span class="t-en">Measured weather &amp; RE data</span><span class="t-zh">實測氣象與再生能源資料</span></a>
       </nav>
       <script>(function(){var t=document.currentScript.closest('.topbar');if(!t||!window.ResizeObserver)return;new ResizeObserver(function(){document.documentElement.style.setProperty('--topbar-h',t.offsetHeight+'px')}).observe(t);})();</script>
@@ -58,9 +60,9 @@
           <li><b><span class="t-en">Almost all energy is imported.</span><span class="t-zh">能源幾乎全部仰賴進口。</span></b><span class="t-en"> <span data-fig="tw.import_dependence">99.0%</span> of Taiwan's energy supply was imported in <span data-fig="tw.import_dependence.year">2025</span>. Gas arrives as LNG at <span data-fig="tw.lng_terminals">7</span> terminals and coal by sea; renewables are, in effect, the only large domestic source.</span><span class="t-zh"><span data-fig="tw.import_dependence.year">2025</span> 年台灣 <span data-fig="tw.import_dependence">99.0%</span> 的能源供給仰賴進口。天然氣以 LNG 運抵 <span data-fig="tw.lng_terminals">7</span> 座接收站，燃煤也經海運進口；再生能源實際上是唯一大型的本土能源。</span>
             <a class="more" href="challenges.html"><span class="t-en">Taiwan's challenges →</span><span class="t-zh">台灣的能源挑戰 →</span></a></li>
           <li><b><span class="t-en">Electricity comes mostly from gas and coal.</span><span class="t-zh">電力主要來自燃氣與燃煤。</span></b><span class="t-en"> In <span data-fig="tw.gen_year">2025</span>, gas made <span data-fig="tw.gen_gas_share">47.7%</span> and coal <span data-fig="tw.gen_coal_share">35.3%</span> of generation, renewables <span data-fig="tw.re_share">13.3%</span>. The official target is <span data-fig="tw.re_target_2030">30%</span> renewables in 2030.</span><span class="t-zh"><span data-fig="tw.gen_year">2025</span> 年燃氣占發電量 <span data-fig="tw.gen_gas_share">47.7%</span>、燃煤 <span data-fig="tw.gen_coal_share">35.3%</span>，再生能源 <span data-fig="tw.re_share">13.3%</span>。官方目標為 2030 年再生能源占 <span data-fig="tw.re_target_2030">30%</span>。</span>
-            <a class="more" href="taiwan-data.html#history"><span class="t-en">Energy statistics →</span><span class="t-zh">能源統計 →</span></a></li>
+            <a class="more" href="electricity.html"><span class="t-en">Electricity: history &amp; plans →</span><span class="t-zh">電力：歷史與規劃 →</span></a></li>
           <li><b><span class="t-en">Demand keeps growing.</span><span class="t-zh">用電持續成長。</span></b><span class="t-en"> Peak load reached <span data-fig="tw.peak_load">40.8 GW</span> in <span data-fig="tw.peak_load.year">2025</span>. The official outlook expects demand to grow <span data-fig="tw.demand_growth">1.7%</span> a year from 2025 to 2034.</span><span class="t-zh"><span data-fig="tw.peak_load.year">2025</span> 年尖峰負載達 <span data-fig="tw.peak_load">40.8 GW</span>。官方展望預估 2025 至 2034 年用電每年成長 <span data-fig="tw.demand_growth">1.7%</span>。</span>
-            <a class="more" href="taiwan-data.html#history"><span class="t-en">Energy statistics →</span><span class="t-zh">能源統計 →</span></a></li>
+            <a class="more" href="electricity.html"><span class="t-en">Electricity: history &amp; plans →</span><span class="t-zh">電力：歷史與規劃 →</span></a></li>
           <li><b><span class="t-en">Power flows north.</span><span class="t-zh">電力北送。</span></b><span class="t-en"> Much of the demand is in the north, much of the supply in the centre and south. In 2022 the 345 kV corridor from central to northern Taiwan had only <span data-fig="tw.margin_c2n">104 MW</span> of transfer margin left (south to central: <span data-fig="tw.margin_s2c">1,608 MW</span>).</span><span class="t-zh">用電多在北部，發電多在中南部。2022 年中部往北部的 345 kV 輸電走廊僅剩 <span data-fig="tw.margin_c2n">104 MW</span> 的輸送餘裕（南部往中部：<span data-fig="tw.margin_s2c">1,608 MW</span>）。</span>
             <a class="more" href="grid.html"><span class="t-en">Grid &amp; fuel supply →</span><span class="t-zh">電網與燃料供應 →</span></a></li>
           <li><b><span class="t-en">An island grid with little fuel in store.</span><span class="t-zh">孤島電網，燃料存量有限。</span></b><span class="t-en"> Taiwan's grid has no links to other countries, and its fuel arrives by ship. The legal minimum stock of natural gas rises to <span data-fig="tw.gas_stock_2027">14</span> days of use by 2027.</span><span class="t-zh">台灣電網沒有對外聯網，燃料靠船運進口。天然氣法定最低安全存量將於 2027 年提高到 <span data-fig="tw.gas_stock_2027">14</span> 天用量。</span>
@@ -72,9 +74,13 @@
       <section class="section" id="pages">
         <h2><span class="t-en">Pages in this section</span><span class="t-zh">本區頁面</span></h2>
         <div class="cards">
-          <a class="card" href="taiwan-data.html">
-            <h3><span class="t-en">Energy statistics</span><span class="t-zh">能源統計</span></h3>
-            <p><span class="t-en">History since 2005, official projections and targets, energy use in all sectors, key figures, and every source with its page and checksum.</span><span class="t-zh">2005 年以來的歷史、官方預測與目標、各部門能源使用、關鍵數據，以及每個來源的頁碼與檢查碼。</span></p>
+          <a class="card" href="electricity.html">
+            <h3><span class="t-en">Electricity: history &amp; plans</span><span class="t-zh">電力：歷史與規劃</span></h3>
+            <p><span class="t-en">Generation and capacity since 2005, peak load, renewable targets, emission factor, planned thermal units and all time series.</span><span class="t-zh">2005 年以來的發電量與裝置容量、尖峰負載、再生能源目標、排碳係數、火力機組規劃與完整時間數列。</span></p>
+          </a>
+          <a class="card" href="sectors.html">
+            <h3><span class="t-en">Energy use by sector</span><span class="t-zh">各部門能源使用</span></h3>
+            <p><span class="t-en">Industry, transport, homes, services and agriculture by fuel, CO₂ by sector, and what household electricity is used for.</span><span class="t-zh">工業、運輸、住宅、服務與農業各部門燃料使用、部門別 CO₂，以及家庭用電用途調查。</span></p>
           </a>
           <a class="card" href="grid.html">
             <h3><span class="t-en">Grid &amp; fuel supply</span><span class="t-zh">電網與燃料供應</span></h3>
@@ -85,12 +91,30 @@
             <h3><span class="t-en">Taiwan's energy challenges</span><span class="t-zh">台灣的能源挑戰</span></h3>
             <p><span class="t-en">Import dependence, an island grid, the north–south imbalance, nuclear phase-out, growing demand and the path to net zero.</span><span class="t-zh">進口依賴、孤島電網、北電南送的不平衡、非核、用電成長，以及邁向淨零之路。</span></p>
           </a>
+          <a class="card" href="sources.html">
+            <h3><span class="t-en">Sources</span><span class="t-zh">資料來源</span></h3>
+            <p><span class="t-en">Every dataset and official report used across the Taiwan data pages, with evidence status, link checks and SHA-256 checksums.</span><span class="t-zh">台灣資料各頁採用的所有資料集與官方報告，附證據狀態、連結檢查與 SHA-256 檢查碼。</span></p>
+          </a>
           <a class="card" href="weather-re.html#sec-taiwan-local">
             <h3><span class="t-en">Measured weather &amp; RE data</span><span class="t-zh">實測氣象與再生能源資料</span></h3>
             <p><span class="t-en">Taiwan's official and measured sun and wind data (capacity factors, surveys, county solar approvals), compared with the ERA5 weather the model uses.</span><span class="t-zh">台灣官方與實測的日照與風力資料（容量因數、調查、各縣市光電核准量），並與模型採用的 ERA5 氣象比較。</span></p>
             <span class="card-note"><span class="t-en">A part of the Weather &amp; RE potential page.</span><span class="t-zh">「氣象與再生能源潛力」頁的一部分。</span></span>
           </a>
         </div>
+      </section>
+
+      <section id="facts" class="section" data-layer="data">
+        <h2><span class="t-en">Key figures</span><span class="t-zh">關鍵數據</span></h2>
+        <details class="panel" id="facts-details">
+          <summary><span class="t-en">Browse all <span data-fig="tw.facts.count">86</span> key figures (<span data-fig="tw.facts.to_verify">17</span> still to verify)</span><span class="t-zh">瀏覽全部 <span data-fig="tw.facts.count">86</span> 筆關鍵數據（<span data-fig="tw.facts.to_verify">17</span> 筆待查證）</span></summary>
+          <div class="filters">
+            <label><span data-i18n="filter_topic">Topic</span> <select id="fact-topic"></select></label>
+            <label><span data-i18n="filter_evidence">Evidence</span> <select id="fact-evidence"></select></label>
+            <label class="grow"><span data-i18n="filter_search">Search</span> <input id="fact-search" type="search" /></label>
+          </div>
+          <p class="muted" id="evidence-legend"></p>
+          <div id="table-facts" class="table-wrap"></div>
+        </details>
       </section>
     </main>
 

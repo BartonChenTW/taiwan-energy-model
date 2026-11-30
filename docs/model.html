@@ -7,7 +7,7 @@
     <meta name="title-en" content="The Model | Taiwan Energy System Platform" />
     <meta name="title-zh" content="模型 | 台灣能源系統平台" />
     <meta name="description" content="How Taiwan is represented in PyPSA-Earth: what the model is built from, what this project changed, and how it compares with Taiwan's data." />
-    <link rel="stylesheet" href="assets/site.css?v=f3367456" />
+    <link rel="stylesheet" href="assets/site.css?v=82f51d98" />
     <script src="assets/pages.js?v=3dee9410" defer></script>
     <script data-goatcounter="https://taiwan-energy-system-platform.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </head>
@@ -40,9 +40,10 @@
         <span class="layer-mark" data-layer="model"><span class="t-en">The model</span><span class="t-zh">模型</span></span>
         <a href="model.html" aria-current="page"><span class="t-en">Overview</span><span class="t-zh">總覽</span></a>
         <a href="model-data.html"><span class="t-en">Model inputs</span><span class="t-zh">模型輸入</span></a>
+        <a href="run-inputs.html"><span class="t-en">Run inputs</span><span class="t-zh">單次模擬輸入</span></a>
         <a href="weather-re.html"><span class="t-en">Weather &amp; RE potential</span><span class="t-zh">氣象與再生能源潛力</span></a>
+        <a href="validation.html"><span class="t-en">Validation</span><span class="t-zh">模型驗證</span></a>
         <a href="grid.html#sec-model" class="nav-xref" title="A part of the page: Grid &amp; fuel supply"><span class="t-en">Grid in the model</span><span class="t-zh">模型中的電網</span></a>
-        <a href="dashboard.html#compare" class="nav-xref" title="A part of the page: Today&#x27;s system &amp; plans"><span class="t-en">Validation</span><span class="t-zh">模型驗證</span></a>
       </nav>
       <script>(function(){var t=document.currentScript.closest('.topbar');if(!t||!window.ResizeObserver)return;new ResizeObserver(function(){document.documentElement.style.setProperty('--topbar-h',t.offsetHeight+'px')}).observe(t);})();</script>
       <!-- /site-nav -->
@@ -64,7 +65,7 @@
           <li><b><span class="t-en">Renewable potential from weather and land use.</span><span class="t-zh">再生能源潛力取決於氣象與土地利用。</span></b><span class="t-en"> ERA5 weather and land-eligibility rules give a technical potential of <span data-fig="model.pot_solar">39.4 GW</span> of solar, <span data-fig="model.pot_onwind">42.5 GW</span> of onshore wind, <span data-fig="model.pot_offwind_fixed">50.3 GW</span> of fixed-bottom and <span data-fig="model.pot_offwind_float">230.6 GW</span> of floating offshore wind.</span><span class="t-zh">依 ERA5 氣象與土地適宜性規則，技術潛力為太陽光電 <span data-fig="model.pot_solar">39.4 GW</span>、陸域風電 <span data-fig="model.pot_onwind">42.5 GW</span>、固定式離岸風電 <span data-fig="model.pot_offwind_fixed">50.3 GW</span>、浮動式離岸風電 <span data-fig="model.pot_offwind_float">230.6 GW</span>。</span>
             <a class="more" href="weather-re.html#sec-potential"><span class="t-en">Weather &amp; RE potential →</span><span class="t-zh">氣象與再生能源潛力 →</span></a></li>
           <li data-layer="check"><span class="layer-mark" data-layer="check"><span class="t-en">Model check</span><span class="t-zh">模型檢驗</span></span><b><span class="t-en">Close to Taiwan's actual mix, except coal.</span><span class="t-zh">接近台灣實際發電結構，燃煤除外。</span></b><span class="t-en"> The model generates <span data-fig="model.mix_gas">46%</span> of electricity from gas, <span data-fig="model.mix_coal">40%</span> from coal and <span data-fig="model.mix_re">14%</span> from renewables; Taiwan's actual mix in <span data-fig="check.actual_year">2025</span> was <span data-fig="check.actual_gas">47.7%</span>, <span data-fig="check.actual_coal">35.3%</span> and <span data-fig="check.actual_re">13.3%</span>. Coal runs at full output all year because its availability is not modelled yet.</span><span class="t-zh">模型的發電量中燃氣占 <span data-fig="model.mix_gas">46%</span>、燃煤 <span data-fig="model.mix_coal">40%</span>、再生能源 <span data-fig="model.mix_re">14%</span>；台灣 <span data-fig="check.actual_year">2025</span> 年實際為 <span data-fig="check.actual_gas">47.7%</span>、<span data-fig="check.actual_coal">35.3%</span> 與 <span data-fig="check.actual_re">13.3%</span>。由於尚未模擬燃煤機組的可用率，燃煤全年滿載運轉。</span>
-            <a class="more" href="dashboard.html#compare"><span class="t-en">Validation →</span><span class="t-zh">模型驗證 →</span></a></li>
+            <a class="more" href="validation.html"><span class="t-en">Validation →</span><span class="t-zh">模型驗證 →</span></a></li>
         </ol>
       </section>
 
@@ -75,19 +76,22 @@
             <h3><span class="t-en">Model inputs</span><span class="t-zh">模型輸入</span></h3>
             <p><span class="t-en">What the model is built from: the grid and its regions, every power plant, renewable potential by area, and technology costs to 2050, each with its origin.</span><span class="t-zh">模型的組成：電網與區域、每座電廠、各地再生能源潛力，以及至 2050 年的技術成本，並標示各項資料的來源。</span></p>
           </a>
+          <a class="card" href="run-inputs.html">
+            <h3><span class="t-en">Run inputs</span><span class="t-zh">單次模擬輸入</span></h3>
+            <p><span class="t-en">Per-run hourly demand profile, weather-driven renewable availability and fleet/cost table for each solved case.</span><span class="t-zh">各求解案例的逐時需求曲線、氣象再生能源可用率，以及機組與成本表。</span></p>
+          </a>
           <a class="card" href="weather-re.html">
             <h3><span class="t-en">Weather &amp; RE potential</span><span class="t-zh">氣象與再生能源潛力</span></h3>
             <p><span class="t-en">ERA5 2013 vs. 2018 weather maps, monsoon wind roses, low wind-and-sun periods, land exclusions and the technical potential of five renewable carriers.</span><span class="t-zh">ERA5 2013 與 2018 氣象分布、季風風花圖、低風光期、土地排除規則與五類再生能源的技術潛力。</span></p>
+          </a>
+          <a class="card" href="validation.html">
+            <h3><span class="t-en">Validation</span><span class="t-zh">模型驗證</span></h3>
+            <p><span class="t-en">PyPSA-Earth's default data and this project's Taiwan data compared with official statistics: capacity, generation mix, demand and peak.</span><span class="t-zh">PyPSA-Earth 預設資料與本專案的台灣資料，與官方統計比較：裝置容量、發電結構、需求與尖峰。</span></p>
           </a>
           <a class="card" href="grid.html#sec-model">
             <h3><span class="t-en">Grid in the model</span><span class="t-zh">模型中的電網</span></h3>
             <p><span class="t-en">From the OpenStreetMap grid to the model's network and regions, and the corridors between the regions compared with official transfer margins.</span><span class="t-zh">從 OpenStreetMap 電網到模型的網路與區域，以及區域間輸電走廊與官方輸送餘裕的比較。</span></p>
             <span class="card-note"><span class="t-en">A part of the Grid &amp; fuel supply page.</span><span class="t-zh">「電網與燃料供應」頁的一部分。</span></span>
-          </a>
-          <a class="card" href="dashboard.html#compare">
-            <h3><span class="t-en">Validation</span><span class="t-zh">模型驗證</span></h3>
-            <p><span class="t-en">PyPSA-Earth's default data and this project's Taiwan data compared with official statistics: capacity, generation mix, demand and peak.</span><span class="t-zh">PyPSA-Earth 預設資料與本專案的台灣資料，與官方統計比較：裝置容量、發電結構、需求與尖峰。</span></p>
-            <span class="card-note"><span class="t-en">A part of the Today's system &amp; plans page.</span><span class="t-zh">「現況與規劃」頁的一部分。</span></span>
           </a>
         </div>
       </section>

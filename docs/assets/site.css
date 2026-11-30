@@ -239,10 +239,11 @@ tr.selected { background: var(--wash); }
 .footer { color: var(--muted); font-size: 12px; padding-bottom: 28px; }
 
 @media (max-width: 760px) {
-  .grid.two { grid-template-columns: 1fr; }
+  .grid.two { grid-template-columns: minmax(0, 1fr); }
   h1 { font-size: 19px; }
   .chart { height: 280px; }
   .chart.tall { height: 340px; }
+  .info-tip { position: fixed; left: 16px; right: 16px; top: auto; width: auto; max-width: none; }
 }
 
 /* (i) icon with a tooltip: opens on hover, keyboard focus, or tap (focus). */
@@ -262,6 +263,7 @@ tr.selected { background: var(--wash); }
 }
 .info:hover, .info:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
 .info-tip {
+  display: none;
   visibility: hidden;
   opacity: 0;
   position: absolute;
@@ -283,7 +285,7 @@ tr.selected { background: var(--wash); }
 }
 .info-tip > span { display: block; }
 .info-tip .tip-muted { margin-top: 8px; color: var(--ink-2); font-size: 12px; }
-.info:hover .info-tip, .info:focus .info-tip, .info:focus-within .info-tip { visibility: visible; opacity: 1; }
+.info:hover .info-tip, .info:focus .info-tip, .info:focus-within .info-tip { display: block; visibility: visible; opacity: 1; }
 
 /* Taiwan energy data page */
 .intro { max-width: 860px; margin-top: 18px; font-size: 14px; }
@@ -548,6 +550,15 @@ html[lang="zh-Hant"] :is(.section, article, .sb-main)[data-layer="draft"]::befor
 .messages .more { white-space: nowrap; font-size: 13.5px; }
 .messages + .note { max-width: 920px; }
 .card .card-note { display: block; margin-top: 8px; color: var(--muted); font-size: 12.5px; }
+
+/* Top-of-page summary box on detail pages */
+.summary-box { max-width: 920px; margin: 20px 0 22px; padding: 14px 16px; background: var(--surface);
+  border: 1px solid var(--border); border-left: 4px solid var(--layer, var(--accent)); border-radius: 0 12px 12px 0; }
+.summary-box p { margin: 0 0 8px; font-size: 14.5px; line-height: 1.6; color: var(--ink); }
+.summary-box p:last-child { margin-bottom: 0; }
+.summary-box .summary-links { color: var(--ink-2); font-size: 13.5px; }
+details.panel > summary { font-weight: 600; font-size: 14px; color: var(--ink); }
+details.panel[open] > summary { margin-bottom: 10px; }
 
 /* Phones: with three navigation rows a pinned header would take a third of the screen,
    so it scrolls away with the page there. */

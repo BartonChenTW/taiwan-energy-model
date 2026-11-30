@@ -7,7 +7,7 @@
     <meta name="title-en" content="Results | Taiwan Energy System Platform" />
     <meta name="title-zh" content="模擬結果 | 台灣能源系統平台" />
     <meta name="description" content="What the model computes for Taiwan: today's system, the 2030 and 2034 plans, energy security in a blockade and a draft 2050 pathway." />
-    <link rel="stylesheet" href="assets/site.css?v=f3367456" />
+    <link rel="stylesheet" href="assets/site.css?v=82f51d98" />
     <script src="assets/pages.js?v=3dee9410" defer></script>
     <script data-goatcounter="https://taiwan-energy-system-platform.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </head>
@@ -39,10 +39,12 @@
       <nav class="shell tabs nav-sub" data-layer="result" aria-label="Results: pages">
         <span class="layer-mark" data-layer="result"><span class="t-en">Results</span><span class="t-zh">模擬結果</span></span>
         <a href="results.html" aria-current="page"><span class="t-en">Overview</span><span class="t-zh">總覽</span></a>
-        <a href="dashboard.html"><span class="t-en">Today's system &amp; plans</span><span class="t-zh">現況與規劃</span></a>
+        <a href="results-today.html"><span class="t-en">Today's system (2013)</span><span class="t-zh">現況系統（2013）</span></a>
+        <a href="results-plans.html"><span class="t-en">2030 / 2034 plans</span><span class="t-zh">2030／2034 規劃</span></a>
         <a href="sector-draft.html"><span class="t-en">2050 pathway</span><span class="t-zh">2050 淨零路徑</span> <span class="nav-draft"><span class="t-en">Draft</span><span class="t-zh">草稿</span></span></a>
         <a href="energy-security.html"><span class="t-en">Energy security</span><span class="t-zh">能源安全</span></a>
         <a href="sandbox.html"><span class="t-en">Sandbox</span><span class="t-zh">情境沙盒</span></a>
+        <a href="runs.html"><span class="t-en">All runs</span><span class="t-zh">所有模擬</span></a>
         <a href="request.html"><span class="t-en">Request a run</span><span class="t-zh">申請模擬</span></a>
       </nav>
       <script>(function(){var t=document.currentScript.closest('.topbar');if(!t||!window.ResizeObserver)return;new ResizeObserver(function(){document.documentElement.style.setProperty('--topbar-h',t.offsetHeight+'px')}).observe(t);})();</script>
@@ -58,11 +60,11 @@
         <h2><span class="t-en">Key messages</span><span class="t-zh">重點</span></h2>
         <ol class="messages">
           <li><b><span class="t-en">Today's system runs on gas and coal.</span><span class="t-zh">現況系統以燃氣與燃煤為主。</span></b><span class="t-en"> With today's power plants and <span data-fig="model.weather_year">2013</span> weather, the model generates <span data-fig="res.today.gas_share">46%</span> of electricity from gas, <span data-fig="res.today.coal_share">40%</span> from coal and <span data-fig="res.today.re_share">14%</span> from renewables, and emits <span data-fig="res.today.co2">134 Mt</span> of CO₂.</span><span class="t-zh">以現有電廠與 <span data-fig="model.weather_year">2013</span> 年氣象，模型的發電量中燃氣占 <span data-fig="res.today.gas_share">46%</span>、燃煤 <span data-fig="res.today.coal_share">40%</span>、再生能源 <span data-fig="res.today.re_share">14%</span>，排放 <span data-fig="res.today.co2">134 Mt</span> CO₂。</span>
-            <a class="more" href="dashboard.html#results"><span class="t-en">Today's system →</span><span class="t-zh">現況系統 →</span></a></li>
+            <a class="more" href="results-today.html"><span class="t-en">Today's system →</span><span class="t-zh">現況系統 →</span></a></li>
           <li><b><span class="t-en">The line into Taipei is the bottleneck.</span><span class="t-zh">進入台北的輸電是瓶頸。</span></b><span class="t-en"> <span data-fig="res.today.unserved">0.83 TWh</span> (<span data-fig="res.today.unserved_pct">0.33%</span>) of demand goes unserved, in the Taipei region in summer: the line into Taipei is at its limit while gas plants elsewhere sit idle. With lines at their full rating, no demand goes unserved. The <span data-fig="model.regions">6</span>-region model simplifies the grid, so treat this as an indication, not a grid study.</span><span class="t-zh">有 <span data-fig="res.today.unserved">0.83 TWh</span>（<span data-fig="res.today.unserved_pct">0.33%</span>）的需求未能供應，集中在夏季的台北區域：進入台北的線路達到上限，其他地區的燃氣機組卻閒置。若線路可使用全部額定容量，則沒有未供電。<span data-fig="model.regions">6</span> 區域模型簡化了電網，此結果僅供參考，並非電網研究。</span>
-            <a class="more" href="dashboard.html#findings"><span class="t-en">Findings →</span><span class="t-zh">發現 →</span></a></li>
+            <a class="more" href="results-today.html#results"><span class="t-en">Network &amp; dispatch →</span><span class="t-zh">電網與調度 →</span></a></li>
           <li><b><span class="t-en">The 2030 and 2034 plans cut coal and CO₂.</span><span class="t-zh">2030 與 2034 年規劃減少燃煤與 CO₂。</span></b><span class="t-en"> With the MOEA plan and demand growing <span data-fig="tw.demand_growth">1.7%</span> a year, renewables reach <span data-fig="res.2030.re_share">36%</span> (2030) and <span data-fig="res.2034.re_share">38%</span> (2034) of generation, coal falls to <span data-fig="res.2030.coal_share">30%</span> and <span data-fig="res.2034.coal_share">19%</span>, and CO₂ to <span data-fig="res.2030.co2">113</span> and <span data-fig="res.2034.co2">97 Mt</span>. The line into Taipei still limits supply (<span data-fig="res.2030.unserved">0.36</span> and <span data-fig="res.2034.unserved">0.83 TWh</span> unserved).</span><span class="t-zh">依經濟部規劃並以每年 <span data-fig="tw.demand_growth">1.7%</span> 成長需求，再生能源發電占比達 <span data-fig="res.2030.re_share">36%</span>（2030）與 <span data-fig="res.2034.re_share">38%</span>（2034），燃煤降至 <span data-fig="res.2030.coal_share">30%</span> 與 <span data-fig="res.2034.coal_share">19%</span>，CO₂ 降至 <span data-fig="res.2030.co2">113</span> 與 <span data-fig="res.2034.co2">97 Mt</span>。進入台北的線路仍限制供電（未供電 <span data-fig="res.2030.unserved">0.36</span> 與 <span data-fig="res.2034.unserved">0.83 TWh</span>）。</span>
-            <a class="more" href="dashboard.html#scenarios"><span class="t-en">The plans →</span><span class="t-zh">規劃情境 →</span></a></li>
+            <a class="more" href="results-plans.html"><span class="t-en">2030 / 2034 plans →</span><span class="t-zh">2030／2034 規劃 →</span></a></li>
           <li><b><span class="t-en">A blockade hits gas first.</span><span class="t-zh">封鎖首先衝擊燃氣。</span></b><span class="t-en"> The model assumes LNG stocks of about <span data-fig="sec.lng_stock_days">11</span> days of use (still to verify). If no fuel ships arrive for 30 days from 1 July, today's system cannot meet <span data-fig="sec.today30_unmet">41%</span> of demand, and that is a best case: the model rations the stocks perfectly.</span><span class="t-zh">模型假設 LNG 存量約為 <span data-fig="sec.lng_stock_days">11</span> 天用量（仍待查證）。若 7 月 1 日起 30 天沒有燃料船抵達，現況系統有 <span data-fig="sec.today30_unmet">41%</span> 的需求無法滿足；這已是最佳情況，因為模型完美分配存量。</span>
             <a class="more" href="energy-security.html"><span class="t-en">Energy security →</span><span class="t-zh">能源安全 →</span></a></li>
           <li data-layer="draft"><span class="draft-pill"><span class="t-en">Draft</span><span class="t-zh">草稿</span></span><b><span class="t-en">2050: net zero with imported fuels.</span><span class="t-zh">2050 年：以進口燃料達成淨零。</span></b><span class="t-en"> With the official options, net zero is reached in 2050 without new nuclear and without unmet demand. The model imports about <span data-fig="path.imports">310 TWh</span> of fuels a year, mostly ammonia, synthetic methane and synthetic oil. A first technical test, not reviewed: do not quote these numbers.</span><span class="t-zh">採用官方選項時，2050 年不新建核電、也沒有未供應的需求即可達成淨零。模型每年進口約 <span data-fig="path.imports">310 TWh</span> 燃料，主要為氨、合成甲烷與合成燃油。此為第一次技術測試，尚未審查，請勿引用這些數字。</span>
@@ -73,9 +75,13 @@
       <section class="section" id="pages">
         <h2><span class="t-en">Pages in this section</span><span class="t-zh">本區頁面</span></h2>
         <div class="cards">
-          <a class="card" href="dashboard.html">
-            <h3><span class="t-en">Today's system &amp; plans</span><span class="t-zh">現況與規劃</span></h3>
-            <p><span class="t-en">Every model run in detail: generation mix, hourly dispatch, prices, the grid, and the 2030 and 2034 plans.</span><span class="t-zh">每次模擬的詳細結果：發電結構、逐時調度、電價、電網，以及 2030 與 2034 年規劃。</span></p>
+          <a class="card" href="results-today.html">
+            <h3><span class="t-en">Today's system (2013)</span><span class="t-zh">現況系統（2013）</span></h3>
+            <p><span class="t-en">Generation mix, installed capacity, hourly dispatch, wholesale prices and grid loading for a selected run.</span><span class="t-zh">所選模擬的發電結構、裝置容量、逐時調度、批發電價與電網負載。</span></p>
+          </a>
+          <a class="card" href="results-plans.html">
+            <h3><span class="t-en">2030 / 2034 plans</span><span class="t-zh">2030／2034 規劃</span></h3>
+            <p><span class="t-en">Weather-year sensitivity (2013 vs 2018) and the official MOEA 2030 and 2034 power plans.</span><span class="t-zh">氣象年比較（2013 對 2018）以及經濟部 2030 與 2034 年電力規劃。</span></p>
           </a>
           <a class="card" href="sector-draft.html">
             <h3><span class="t-en">2050 pathway</span><span class="t-zh">2050 淨零路徑</span> <span class="draft-pill"><span class="t-en">Draft</span><span class="t-zh">草稿</span></span></h3>
@@ -89,10 +95,9 @@
             <h3><span class="t-en">Sandbox: what if…?</span><span class="t-zh">情境沙盒：如果……？</span></h3>
             <p><span class="t-en">Add offshore wind, restart nuclear, retire coal, cap CO₂ or change prices, and see cost, emissions and supply security, with uncertainty ranges.</span><span class="t-zh">增加離岸風電、重啟核電、燃煤除役、設定 CO₂ 上限或改變價格，查看成本、排放與供電安全，並附不確定性範圍。</span></p>
           </a>
-          <a class="card" href="dashboard.html#runs">
+          <a class="card" href="runs.html">
             <h3><span class="t-en">All runs</span><span class="t-zh">所有模擬</span></h3>
             <p><span class="t-en">Every solved case with its setup, solver and warnings, including test runs and weather years.</span><span class="t-zh">每個已求解的案例及其設定、求解器與警示，包括測試模擬與不同氣象年。</span></p>
-            <span class="card-note"><span class="t-en">A part of the Today's system &amp; plans page.</span><span class="t-zh">「現況與規劃」頁的一部分。</span></span>
           </a>
           <a class="card" href="request.html">
             <h3><span class="t-en">Request a run</span><span class="t-zh">申請模擬</span></h3>

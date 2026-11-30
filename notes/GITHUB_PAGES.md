@@ -12,20 +12,27 @@ The site entry point is `docs/index.html`, the landing page. The pages, by menu 
 | Section | Page | File | Script |
 | --- | --- | --- | --- |
 | | Home: three doors with headline figures | `docs/index.html` | `assets/pages.js` |
-| Taiwan data | Overview: key messages, cards | `docs/data.html` | `assets/pages.js` |
-| Taiwan data | Energy statistics | `docs/taiwan-data.html` | `assets/taiwan-data.js` |
+| Taiwan data | Overview: key messages, cards, searchable key figures | `docs/data.html` | `assets/taiwan-data.js` |
+| Taiwan data | Electricity: history & plans | `docs/electricity.html` | `assets/taiwan-data.js` |
+| Taiwan data | Energy use by sector | `docs/sectors.html` | `assets/taiwan-data.js` |
 | Taiwan data | Grid & fuel supply (Taiwan electrical grid, substations, LNG & fuel supply) | `docs/grid.html` | `assets/grid.js` |
 | Taiwan data | Taiwan's energy challenges | `docs/challenges.html` | `assets/pages.js` |
+| Taiwan data | Sources & SHA-256 reference registry | `docs/sources.html` | `assets/taiwan-data.js` |
 | The model | Overview: key messages, cards | `docs/model.html` | `assets/pages.js` |
 | The model | Model inputs (grid, plants, renewable potential, costs) | `docs/model-data.html` | `assets/model-data.js` |
+| The model | Run inputs (per-run hourly demand, weather availability, technology data) | `docs/run-inputs.html` | `assets/app.js` |
 | The model | Weather & RE potential (ERA5 2013/2018, wind roses, Dunkelflaute, 5-carrier potential) | `docs/weather-re.html` | `assets/weather-re.js` |
+| The model | Validation (PyPSA-Earth default vs Taiwan data & actual mix) | `docs/validation.html` | `assets/app.js` |
 | Results | Overview: key messages, cards | `docs/results.html` | `assets/pages.js` |
-| Results | Today's system & plans (was "Model dashboard"; was `index.html`, old `index.html?case=...` links redirect) | `docs/dashboard.html` | `assets/app.js` |
+| Results | Today's system (2013) (old `index.html?case=...` and `dashboard.html?case=...` redirect here) | `docs/results-today.html` | `assets/app.js` |
+| Results | 2030 / 2034 plans (weather years & official MOEA scenarios) | `docs/results-plans.html` | `assets/app.js` |
 | Results | 2050 pathway (draft) | `docs/sector-draft.html` | `assets/sector-draft.js`, `assets/sector-pathway.js` |
 | Results | Energy security | `docs/energy-security.html` | `assets/security.js` |
 | Results | Sandbox | `docs/sandbox.html` | `assets/sandbox.js` |
+| Results | All runs (run inventory & mix across runs) | `docs/runs.html` | `assets/app.js` |
 | Results | Request a run | `docs/request.html` | `assets/request.js` |
 | | About | `docs/about.html` | `assets/pages.js` |
+| *(legacy)* | Index & anchor redirects for old dashboard / statistics links | `docs/dashboard.html`, `docs/taiwan-data.html` | `assets/pages.js` |
 
 The text pages hold both languages in the HTML (`.t-en` / `.t-zh`), and `pages.js` switches them. The language and theme choices are shared across all pages.
 
@@ -76,9 +83,9 @@ Results are exported as aggregated numbers. The model data page also publishes m
 - **PyPSA vs Taiwan costs:** `data/taiwan_cost_benchmarks.csv` (feed-in tariff parameters of 2026 and, for offshore wind, 2023; Taipower's actual cost by source), compared with the PyPSA rows of cost year 2030.
 - **Sources:** every section lists its sources from `data/sources.csv` (ids in `SECTION_SOURCES`), and each plant carries its own sources for capacity, location and year (Taipower unit list, OpenStreetMap object, powerplantmatching, news reports, the MOEA plan).
 
-## Energy statistics page
+## Taiwan data pages (statistics, sectors, key figures & sources)
 
-`docs/taiwan-data.html` lists key figures and data sources for Taiwan's electricity system. The exporter builds it into `docs/data/taiwan_catalog.json` from:
+`docs/electricity.html`, `docs/sectors.html`, `docs/data.html#facts`, and `docs/sources.html` (split from the former `docs/taiwan-data.html`) present official time series, sectoral energy use, key figures, and data sources for Taiwan's energy system. The exporter builds them into `docs/data/taiwan_catalog.json` and `docs/data/taiwan_timeseries.json` from:
 
 - `data/taiwan_key_facts.csv`: figures with value, unit, year, scope, source, link and evidence. Evidence is `downloaded`, `page_opened`, `search_summary` (still to verify) or `model_output`.
 - `data/taiwan_energy_catalog.csv`: data sources with provider, content, format, update frequency, licence, link and model use (`used`, `candidate`, `reference`).
@@ -94,7 +101,7 @@ The page loads its data with `fetch`, which browsers block for files opened dire
 python -m http.server 8765 --bind 127.0.0.1 -d docs
 ```
 
-Then open http://127.0.0.1:8765/. Add `?lang=zh` for Traditional Chinese; `dashboard.html?case=<id>` opens a specific case.
+Then open http://127.0.0.1:8765/. Add `?lang=zh` for Traditional Chinese; `results-today.html?case=<id>` opens a specific case.
 
 ## Sandbox page
 
