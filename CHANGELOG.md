@@ -5,6 +5,8 @@ Release tags for this repository use the `tem-vX.Y.Z` prefix (to remain distinct
 
 ## [Unreleased]
 
+## [tem-v0.4.0] - 2026-11-30
+
 ### Changed
 - **Website structure, phase 1 (`notes/WEBSITE_RESTRUCTURE_PLAN.md`):**
   - The menu has three sections: Taiwan data, The model, Results, plus Home and About. It replaces

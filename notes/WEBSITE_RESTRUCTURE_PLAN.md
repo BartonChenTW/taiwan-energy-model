@@ -1,7 +1,6 @@
 # Plan: restructure the website into Taiwan data → The model → Results
 
-Status: phases 1-3 merged into `main` (2026-11-29/30); phase 4 built on branch `web/phase4-split`
-(2026-11-30), waiting for review. That completes the plan.
+Status: done. Phases 1-4 merged into `main` (2026-11-29/30) and released as `tem-v0.4.0`.
 
 ## Why
 
@@ -96,7 +95,7 @@ merged only after review, and stays bilingual.
 | 1 | Navigation generator; two-row menu; layer tags; clearer names (Model dashboard → Results: today's system and plans, Model data → Model inputs, Taiwan energy data → Energy statistics, Sector model → 2050 pathway); Home cards grouped by section. No URL changes. | ~½ day | done |
 | 2 | New Home (three doors, headline numbers read from `docs/data/`), section landing pages `data.html`, `model.html`, `results.html` | ½-1 day | done |
 | 3 | Split the Model dashboard (results / plans / validation / inputs / all runs) and Taiwan energy data (overview / electricity / sectors / sources) | ~1 day | done |
-| 4 | Split Energy networks and Weather & RE at the data/model line; collapse explorers; redirect pages for old URLs and anchors | ~1 day | built, in review |
+| 4 | Split Energy networks and Weather & RE at the data/model line; collapse explorers; redirect pages for old URLs and anchors | ~1 day | done |
 
 ### Phase 3 detail: where the heavy pages go
 
