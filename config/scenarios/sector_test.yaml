@@ -1,6 +1,7 @@
 # Scenario overlay: first test of PyPSA-Earth's sector-coupled workflow for Taiwan.
-# Use on top of the Test 2 config:
-#   snakemake -j 1 solve_sector_networks --configfile config/config_tw_test2_highs.yaml config/scenarios/sector_test.yaml
+# Use on top of the Test 2 config
+# (run in the model folder, with C=../taiwan-energy-model/config):
+#   snakemake -j 1 solve_sector_networks --configfile $C/config_tw_test2_highs.yaml $C/scenarios/sector_test.yaml
 # Purpose: find out which sector inputs PyPSA-Earth can build for Taiwan (energy
 # balances, heat, transport, industry) before any sector scenario is designed.
 # Kept small: one planning horizon, 6-day time steps (144h), 6 buses.

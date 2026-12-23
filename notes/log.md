@@ -686,5 +686,22 @@ Executed Track A and Track B across `taiwan-energy-model` and `../pypsa-earth`:
 - **Track B2 (Weather, drought & wind stress tests):** Added `"drought"` (`-50%` hydro inflow) and `"tw_wind"` (`28.5%` onwind CF) variants in `sandbox/levers.py`/`run_scenario.py`, solved both full-year cases (`RE 33.39` vs `35.13 TWh`), and exported the 4-way comparison to `docs/weather-re.html`.
 - **Track B3 (Regional LNG terminals & subsea pipeline blockades):** Added `yongan_lng`, `taichung_lng`, `guantang_lng`, and `subsea_gas_pipeline` to `DAMAGE_SITES` in `sandbox/levers.py` & 3-region gas dispatching in `sandbox/run_scenario.py`, solved 5 blockade stress tests (`3,126.7 -> 8,978.9 GWh` unserved), passed `36` unit tests in `sandbox/test_levers.py`, and exported results to `docs/grid.html`.
 
+---
+
+## 2026-12-23 — Published base case as a config, data scripts repaired, more GitHub checks
+
+Follow-up to a review of the repository. No model was solved, and no published result or data value changed.
+
+- **Base case:** the guides led to Test 2 alone, which is infeasible. The setting of the published run is now committed as `config/scenarios/base_case.yaml` (load shedding allowed, run `tw_test2_highs_2013_fullyear_4h_6b_ls`), and the guides, `setup.sh` and `AGENTS.md` use it.
+  - `sandbox/levers.py` reads the overlay instead of repeating the setting. The merged sandbox config is the same except for the run name, and the hash of the empty spec is still `d161cb737b89`.
+  - The sandbox read the prepared network only from Test 2's folder. `base_path()` now also finds it in the base case's own folder, so Test 2 need not be run separately.
+- **Data scripts:** five scripts had crashed on a path since the split (`b40699f`). Checked in a scratch copy:
+  - today's fleet, the 2030 and 2034 fleets, the time series and the sector growth table come out identical to the committed files. The time series was checked with stand-in GEGIS files made from the committed values, because the originals are only in the model's data bundle.
+  - the MOTEL export runs, but two files differ from the committed ones: one source description and line wrapping, no values. Not committed (`notes/todo.md`, #40).
+  - `build_timeseries.py` now stops when the GEGIS files are missing.
+- **GitHub checks:** `check-data.yml` also rebuilds the future fleets, runs the MOTEL export and runs the tests that need no model. 8 of the 36 sandbox tests moved to `sandbox/test_spec.py` for this, with 4 new ones; `data/test_build_timeseries.py` is new.
+- **Limit of reproducibility:** the published run used OpenStreetMap data of 2026-07-17 and an earlier model commit. A fresh clone downloads current data, so an exact match is not guaranteed (`notes/todo.md`, #39).
+- **Notes:** issue #1 and the 2018 weather run added; old model commit and pre-split paths corrected.
+
 TODO:
  - to run PyPSA-Earth Taiwan!

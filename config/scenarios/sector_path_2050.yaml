@@ -1,6 +1,7 @@
 # Scenario overlay: sector-coupled pathway 2030 -> 2040 -> 2050 (myopic, brownfield).
-# Use on top of the Test 2 config, with the Gurobi overlay for local runs:
-#   snakemake -j 1 solve_sector_networks_myopic --configfile config/config_tw_test2_highs.yaml config/scenarios/sector_path_2050.yaml config/scenarios/solver_gurobi_local.yaml
+# Use on top of the Test 2 config, with the Gurobi overlay for local runs
+# (run in the model folder, with C=../taiwan-energy-model/config):
+#   snakemake -j 1 solve_sector_networks_myopic --configfile $C/config_tw_test2_highs.yaml $C/scenarios/sector_path_2050.yaml $C/scenarios/solver_gurobi_local.yaml
 #
 # Starting point: the official 2030 system (data/fleet/custom_powerplants_tw2030.csv, i.e. today's
 # fleet plus the MOEA 113年度 thermal schedule and 2030 renewable targets). Each horizon then

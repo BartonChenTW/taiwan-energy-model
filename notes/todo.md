@@ -74,7 +74,20 @@ Everything still open, in one place. Details are in the linked notes; the phase 
 34. [ ] **Upstream pull requests** for the bug fixes in the fork's `FORK_CHANGES.md`, section 2 (`notes/REPO_SPLIT_PLAN.md`, step 6; postponed).
 35. [ ] **Update the fork** to current upstream (step 7; about 73 commits behind as of 2026-09-26).
 36. [ ] **Old branch:** delete `pypsa-taiwan-dev` in the fork once nobody needs it (the tag `pre-split-2026-09` keeps its state).
-37. [ ] **`model.lock`:** update it after the next fork change (it matches fork commit `82cfd1a2` now).
+37. [ ] **`model.lock`:** update it after the next fork change (it matches fork commit `ef45b96f` now, the tip of `taiwan` on 2026-12-23).
+
+### Published results to check
+38. [ ] **2050 adequacy ([issue #1](https://github.com/BartonChenTW/taiwan-energy-model/issues/1), open since 2026-09-30):** a check with hourly shapes finds the 2050 fleet short on a calm summer weekday evening (19:00): 9.5–12.9 GW in `official_imp` and 2.4–6.0 GW in `official_imp_4h`, although both runs report no unmet demand. Proposed in the issue:
+   - re-solve the 2050 dispatch at 1-hour steps with fixed capacities, also for a second weather year, and report unmet demand;
+   - limit vehicle-to-grid (60.6 GW in the model) to a realistic share, e.g. 10–20% in the evening;
+   - add a firm-capacity margin, or report the margin over the net peak;
+   - if the fleet changes, update `sector_pathway.json` and `notes/TAIWAN_2050_PATHWAY.md`.
+39. [ ] **Reproduce the base case from a fresh clone** (needs a machine with the model). `config/scenarios/base_case.yaml` was written on 2026-12-23 from the settings in `sandbox/levers.py` and has not been solved since.
+   - Run it and print the three figures with the commands in `GETTING_STARTED.md`, section 5, then run `$PY -m pytest sandbox -q` in this folder.
+   - Expected (`docs/data/index.json`): objective 9.4119e9, 834.9 GWh unserved, 134.1 Mt CO₂.
+   - The published run used OpenStreetMap data of 2026-07-17 and the model before the Hualien 690 kV fix (#27). A fresh clone downloads current data, so the result may differ. If it does, archive the OSM extract or republish the base case.
+   - The website exporter still reads Test 2's own folders (`BASE_RUN` in `viewer/export_model_data.py`), so refreshing the site also needs the networks of Test 2.
+40. [ ] **MOTEL records:** `data/export_motel.py` no longer gives exactly the committed files. No value changes; one source description drops an outdated file path, and some lines wrap differently. Re-export them when the records are next updated.
 
 
 ## Phase 1: baseline model (today's 2025 energy system runs, results make sense)
@@ -154,7 +167,7 @@ Found while checking the 2026-09-24 results against Taiwan 2024 (gas 42.4%, coal
 
 1. [x] future fleets for 2030 and 2034 from the MOEA 2025 supply-demand report (thermal schedule Figure 3-3, renewable targets Table 3-1): `data/build_future_powerplants.py`. To review, see `notes/REVIEW_CHECKLIST.md`.
 2. [x] scenario configs `config/scenarios/future_{2030,2034}.yaml` (2013 weather, demand +1.7%/yr, fixed grid, load shedding allowed) and results on the dashboard (2026-09-24)
-3. [ ] weather-year sensitivity: `config/scenarios/weather_{2011,2018}.yaml` written; waiting for the ERA5 cutouts
+3. [ ] weather-year sensitivity: `config/scenarios/weather_{2011,2018}.yaml` written. 2018 is solved and published (51.2 GWh unserved); 2011 waits for its ERA5 cutout.
 4. [ ] future years with the 2026 outlook (+2.5%/yr demand, about 26 GW new gas) once the full report is published
 5. [ ] let the model invest (extendable generators, storage, lines) in future years, instead of the fixed planned fleet
 

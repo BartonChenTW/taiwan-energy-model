@@ -58,11 +58,11 @@ In `scripts/solve_network.py`:
 ## Runs
 
 Both runs reuse sensitivity D's electricity network, which has floating offshore wind and
-geothermal:
+geothermal. Run them in the model folder (`pypsa-earth/`):
 
 ```bash
-B="--configfile config/config_tw_test2_highs.yaml config/scenarios/sector_path_2050.yaml config/scenarios/sector_path_2050_D_float_geothermal.yaml"
-S=config/scenarios
+S=../taiwan-energy-model/config/scenarios
+B="--configfile ../taiwan-energy-model/config/config_tw_test2_highs.yaml $S/sector_path_2050.yaml $S/sector_path_2050_D_float_geothermal.yaml"
 python -m snakemake -j 1 solve_sector_networks_myopic $B $S/sector_path_2050_official.yaml $S/solver_gurobi_local.yaml --rerun-triggers mtime
 python -m snakemake -j 1 solve_sector_networks_myopic $B $S/sector_path_2050_official.yaml $S/sector_path_2050_official_mix.yaml $S/solver_gurobi_local.yaml --rerun-triggers mtime
 ```

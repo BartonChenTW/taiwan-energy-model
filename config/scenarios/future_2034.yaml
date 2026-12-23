@@ -1,6 +1,7 @@
 # Scenario overlay: the planned system in 2034, under 2013 weather.
-# Use on top of the Test 2 config:
-#   snakemake -j 1 solve_all_networks --configfile config/config_tw_test2_highs.yaml config/scenarios/future_2034.yaml
+# Use on top of the Test 2 config
+# (run in the model folder, with C=../taiwan-energy-model/config):
+#   snakemake -j 1 solve_all_networks --configfile $C/config_tw_test2_highs.yaml $C/scenarios/future_2034.yaml
 # Fleet: data/fleet/custom_powerplants_tw2034.csv from data/build_future_powerplants.py
 # (MOEA 全國電力資源供需報告 113年度, data.gov.tw/dataset/16437: thermal schedule of Figure 3-3,
 # renewable targets of Table 3-1). The grid stays as today, nothing is

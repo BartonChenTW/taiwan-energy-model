@@ -2,8 +2,9 @@
 # Splits science-park load pockets (Hsinchu, Taichung, Tainan), coastal generation hubs
 # (Tatan, Tunghsiao, Changhua, Mailiao, Hsinta), pumped hydro (Nantou) and East Coast (Hualien-Taitung)
 # so Central->North and South->Central 345 kV bottlenecks are resolved instead of lumped into 6 buses.
-# Layer on top of config_tw_test2_highs.yaml:
-#   snakemake -j 1 solve_all_networks --configfile config/config_tw_test2_highs.yaml config/scenarios/clusters_12.yaml
+# Layer on top of config_tw_test2_highs.yaml
+# (run in the model folder, with C=../taiwan-energy-model/config):
+#   snakemake -j 1 solve_all_networks --configfile $C/config_tw_test2_highs.yaml $C/scenarios/clusters_12.yaml
 
 run:
   name: "tw_test2_highs_2013_fullyear_4h_12b_ls"

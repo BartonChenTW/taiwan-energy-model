@@ -5,6 +5,29 @@ Release tags for this repository use the `tem-vX.Y.Z` prefix (to remain distinct
 
 ## [Unreleased]
 
+### Added
+- **Published base case as a config:** `config/scenarios/base_case.yaml` allows load shedding on top of
+  Test 2, as run `tw_test2_highs_2013_fullyear_4h_6b_ls`. Until now this setting was only in
+  `sandbox/levers.py`, and the guides led to Test 2 alone, which is infeasible. GETTING_STARTED,
+  AGENTS and `setup.sh` now use it, and the guides give the published figures to compare with.
+- **GitHub checks:** every pull request now also rebuilds the 2030 and 2034 fleets and compares them
+  with the committed files, runs the MOTEL export, and runs the tests that need no model folder
+  (`sandbox/test_spec.py`, split from `test_levers.py`, and `data/test_build_timeseries.py`).
+
+### Changed
+- **Sandbox:** reads the base case's settings from the overlay, and finds its prepared network when
+  only the base case was run. Results and cache keys are unchanged.
+- **Notes:** issue #1 (2050 adequacy) is in `notes/todo.md`; the 2018 weather run and the model commit
+  are up to date; commands in the scenario headers and the 2050 pathway note use the paths since the
+  September split.
+
+### Fixed
+- **Data scripts:** `build_future_powerplants.py`, `export_motel.py`, `build_timeseries.py`,
+  `build_custom_powerplants.py` and `build_sector_growth_tw.py` run to the end again; they had crashed
+  on a path since the September split.
+- **`build_timeseries.py`:** stops with a clear message when the model folder is missing. It used to
+  drop the 6 rows of GEGIS demand.
+
 ## [tem-v0.4.0] - 2026-11-30
 
 ### Changed
