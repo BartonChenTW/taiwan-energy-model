@@ -6,6 +6,9 @@ the solved network in the expected direction.
 
 Scenarios come from the cache in results/sandbox/ (solve the grid first with
 batch.py); a missing scenario is solved on the fly (about 30 s each).
+
+These tests need the model folder with the solved base case. The checks of the spec
+format need no model and are in test_spec.py.
 """
 
 import logging
@@ -19,7 +22,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from levers import BASES, normalise, scenario_key, spec_hash  # noqa: E402
+from levers import BASES  # noqa: E402
 from run_scenario import REPO, emissions_t, run  # noqa: E402
 
 logging.disable(logging.WARNING)
@@ -58,23 +61,6 @@ def capacity(n, carriers):
 
 def demand(n):
     return float(n.loads_t.p_set.sum(axis=1).mul(n.snapshot_weightings.generators).sum())
-
-
-# ---------- spec format ----------
-def test_hash_ignores_defaults_order_and_label():
-    a = spec_hash({})
-    assert spec_hash({"base": "today", "levers": {"add_solar_GW": 0}}) == a
-    assert spec_hash({"label": "anything", "levers": {"line_rating": 0.7}}) == a
-    x = {"levers": {"add_solar_GW": 5, "demand_scale": 1.1}}
-    y = {"levers": {"demand_scale": 1.1, "add_solar_GW": 5.0}}
-    assert spec_hash(x) == spec_hash(y) != a
-
-
-@pytest.mark.parametrize("levers", [{"add_solar_GW": -16}, {"demand_scale": 2}, {"co2_cap_frac": 0.1},
-                                    {"nuclear_restart": ["lungmen"]}, {"no_such_lever": 1}])
-def test_invalid_specs_are_rejected(levers):
-    with pytest.raises(ValueError):
-        normalise({"levers": levers})
 
 
 # ---------- base case ----------
@@ -194,14 +180,6 @@ def test_line_rating():
 
 
 # ---------- uncertainty variants ----------
-def test_variant_hashes():
-    assert spec_hash({"variant": "central"}) == spec_hash({})
-    assert spec_hash({"variant": "low"}) != spec_hash({})
-    assert scenario_key({"variant": "low", "levers": {"add_solar_GW": 5}}) == spec_hash({"levers": {"add_solar_GW": 5}})
-    with pytest.raises(ValueError):
-        normalise({"variant": "w1999"})
-
-
 def test_low_high_variants_scale_demand():
     lo, hi, b = solved_variant("low"), solved_variant("high"), solved()
     assert demand(lo) == pytest.approx(0.9 * demand(b), rel=1e-9)
@@ -220,15 +198,6 @@ FULL_CUT = dict(lng_import_frac=0.0, coal_import_frac=0.0, oil_import_frac=0.0)
 
 def shed(n):
     return energy(n, [SHED])
-
-
-def test_security_defaults_keep_old_hashes():
-    assert spec_hash({"levers": {"blockade_days": 0, "lng_import_frac": 1.0, "damage": []}}) == spec_hash({})
-    # Window-only levers mean nothing without a blockade window.
-    assert spec_hash({"levers": {"lng_stock_days": 14}}) == spec_hash({})
-    assert spec_hash({"levers": {"blockade_days": 30}}) != spec_hash({})
-    with pytest.raises(ValueError):
-        normalise({"levers": {"blockade_days": 30, "damage": ["nowhere"]}})
 
 
 def test_blockade_with_normal_imports_matches_base():

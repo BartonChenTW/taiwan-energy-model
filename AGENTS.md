@@ -43,7 +43,7 @@ Configs come from this repository; paths inside them are relative to the model f
 ```bash
 cd /f/Barton/Repositories/pypsa-earth
 C=../taiwan-energy-model/config
-$PY -m snakemake -j 1 solve_all_networks --configfile $C/config_tw_test2_highs.yaml -n
+$PY -m snakemake -j 1 solve_all_networks --configfile $C/config_tw_test2_highs.yaml $C/scenarios/base_case.yaml -n   # the published base case
 $PY -m snakemake -j 1 solve_all_networks --configfile $C/config_tw_test2_highs.yaml $C/scenarios/future_2030.yaml
 ```
 
@@ -51,11 +51,12 @@ $PY -m snakemake -j 1 solve_all_networks --configfile $C/config_tw_test2_highs.y
 | --- | --- | --- |
 | `config_tw_test1_highs.yaml` | 2013-03-01 to 03-08, 4H | HiGHS |
 | `config_tw_test1_gurobi.yaml` | 2013-03-01 to 03-08, 4H | Gurobi |
-| `config_tw_test2_highs.yaml` | full year 2013, 4H | HiGHS |
+| `config_tw_test2_highs.yaml` | full year 2013, 4H; infeasible without an overlay that allows load shedding | HiGHS |
 
 - **Test configs:** all three model today's fixed system on 6 buses: no extendable generators, no load shedding, fixed transmission (`ll: ["v1.0"]`).
+- **Published base case:** Test 2 plus `config/scenarios/base_case.yaml`, which allows load shedding (run `tw_test2_highs_2013_fullyear_4h_6b_ls`). Published result: objective 9.4119e9, 834.9 GWh unserved, 134.1 Mt CO2.
 - **Weather:** they share the full-year cutout `cutouts/cutout-2013-era5-tw.nc` in the model folder, with `build_cutout: false`.
-- **Scenario overlays** in `config/scenarios/` go on top of Test 2: other weather years, and the future years 2030 and 2034.
+- **Scenario overlays** in `config/scenarios/` go on top of Test 2: the base case, other weather years, and the future years 2030 and 2034.
 - **Future fleets** come from `$PY data/build_future_powerplants.py`, run in this folder; it writes `data/fleet/`.
 
 ### Sector-coupled pathway 2030 → 2050
@@ -78,7 +79,7 @@ $PY -m snakemake -j 1 solve_sector_networks_myopic --configfile ../taiwan-energy
 ## Sandbox (what-if scenarios, run in this folder)
 
 `sandbox/` solves "what if" scenarios without Snakemake, with HiGHS only:
-- It loads the base case's prepared network from the model folder.
+- It loads the base case's prepared network from the model folder (run the base case first).
 - It applies a lever spec (`levers.py`).
 - It solves with the model's `scripts/solve_network.py`.
 
@@ -91,7 +92,7 @@ $PY sandbox/batch.py --list        # the Phase 1 grid (42 scenarios)
 $PY sandbox/batch.py               # solve what is not cached (about 20 s each)
 $PY sandbox/batch.py --security    # the 28 blockade cases (about 2 min)
 $PY sandbox/batch.py --security --base plan2034
-$PY -m pytest sandbox/test_levers.py -q
+$PY -m pytest sandbox -q            # test_spec.py alone needs no model folder
 ```
 
 - The full grid takes about 15 minutes on DDM06479. Tell the other users of the machine before starting it.
@@ -112,6 +113,6 @@ $PY -m pytest sandbox/test_levers.py -q
 - **Shared workstation:** run one Snakemake job at a time (`-j 1`), and give a heads-up before any batch over about 15 minutes.
 - **Solver:** use HiGHS for anything a web service could trigger. Gurobi is for local research only (`solver_gurobi_local.yaml`).
 - **Credentials:** keep them out of the repository.
-- **Sources:** register new sources in `data/sources.csv`, with evidence and origin, then run `$PY data/check_data.py` (it also runs on every pull request).
+- **Sources:** register new sources in `data/sources.csv`, with evidence and origin, then run `$PY data/check_data.py` (it also runs on every pull request, with the builders and tests that need no model folder).
 - **Guides:** `GETTING_STARTED.md` is for people who run the model, and `CONTRIBUTING.md` for people who add data or code. Keep both in step when the layout or the workflow changes.
 - **Two languages:** `README.md`, `GETTING_STARTED.md` and `CONTRIBUTING.md` have Traditional Chinese twins (`*.zh-TW.md`, Taiwan usage). English is the main version; update the twin in the same commit.

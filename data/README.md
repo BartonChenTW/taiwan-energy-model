@@ -55,7 +55,7 @@ Hsinta new CC #2 (0 MW at the snapshot) is listed but not included.
 
 ## Effect on the full-year run (2026-09-24 diagnostics)
 
-Test 2 (2013 weather, 4H, 6 buses, fixed grid), with load shedding allowed so that any shortfall shows up as unserved energy:
+Test 2 (2013 weather, 4H, 6 buses, fixed grid), with load shedding allowed (`config/scenarios/base_case.yaml`) so that any shortfall shows up as unserved energy:
 
 | | powerplantmatching fleet, demand scale 0.86 | this file, demand scale 0.86 | this file, demand scale 0.749 | Taipower system 2024 |
 | --- | --- | --- | --- | --- |

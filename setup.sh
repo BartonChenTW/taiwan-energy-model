@@ -205,6 +205,6 @@ if [ "$RUN_TEST" = 0 ]; then
   echo "  \$PY -m snakemake -j 1 solve_all_networks --configfile \$C/config_tw_test1_highs.yaml$EXTRA   # Test 1, one week"
 fi
 cat <<'EOF'
-  $PY -m snakemake -j 1 solve_all_networks --configfile $C/config_tw_test2_highs.yaml      # full year 2013
+  $PY -m snakemake -j 1 solve_all_networks --configfile $C/config_tw_test2_highs.yaml $C/scenarios/base_case.yaml   # full year 2013, the base case
 See GETTING_STARTED.md for scenarios, the sandbox and the website data.
 EOF

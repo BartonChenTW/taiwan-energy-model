@@ -733,7 +733,7 @@ def export_sandbox(repo, out):
         if not nc.exists() or levers.spec_hash(meta["spec"]) != key:
             print(f"[skip] sandbox {key}: missing network or outdated spec")
             continue
-        costs = pd.read_csv(repo / base["costs"], index_col=0)
+        costs = pd.read_csv(levers.base_path(repo, meta["spec"]["base"], "costs"), index_col=0)
         if set(meta["spec"]["levers"]) & set(levers.SECURITY_LEVERS):
             continue  # energy-security case: exported by export_security
         if meta["spec"].get("base", "today") != "today":

@@ -98,23 +98,48 @@ conda activate pypsa-earth
 C=../taiwan-energy-model/config
 python -m snakemake -j 1 solve_all_networks --configfile $C/config_tw_test1_highs.yaml -n   # 試跑：列出將執行的步驟
 python -m snakemake -j 1 solve_all_networks --configfile $C/config_tw_test1_highs.yaml      # 2013 年的一週，數分鐘
-python -m snakemake -j 1 solve_all_networks --configfile $C/config_tw_test2_highs.yaml      # 2013 全年
+python -m snakemake -j 1 solve_all_networks --configfile $C/config_tw_test2_highs.yaml $C/scenarios/base_case.yaml   # 2013 全年
 ```
 
 | 設定檔（在 `config/` 中） | 模擬內容 |
 | --- | --- |
 | `config_tw_test1_highs.yaml` | 現況系統，2013 年 3 月 1-8 日，4 小時時間步長，6 個區域（快速檢查） |
-| `config_tw_test2_highs.yaml` | 現況系統，2013 全年（網站的基準案例） |
+| `config_tw_test2_highs.yaml` | 現況系統，2013 全年。單獨執行無可行解，務必加上下列疊加檔之一 |
+| `+ scenarios/base_case.yaml` | **網站的基準案例**：測試 2，並允許缺電（load shedding） |
 | `+ scenarios/future_2030.yaml`、`future_2034.yaml` | 經濟部 2030 與 2034 年規劃 |
 | `+ scenarios/weather_2011.yaml`、`weather_2018.yaml` | 其他氣象年（各需自己的氣象資料檔） |
 | `+ scenarios/sector_path_2050*.yaml` | 部門耦合路徑 2030 → 2050（見 `notes/TAIWAN_2050_PATHWAY.md`，英文） |
 
 情境疊加檔放在基準設定檔之後：`--configfile $C/config_tw_test2_highs.yaml $C/scenarios/future_2030.yaml`。
 
+- **基準案例為何需要疊加檔**：在 6 個區域的模型中，通往臺北區域的單一線路無法承載夏季尖峰，因此
+  單獨執行測試 2 無解。`base_case.yaml` 允許缺電，不足的部分會以未供應電量呈現。
 - **結果**：寫入 `pypsa-earth/results/<執行名稱>/`。網路檔為 PyPSA 格式（`.nc`），可在 Python 中
   以 `pypsa.Network(path)` 開啟。
 - **設定**：要查看或修改設定，請讀 `config/` 中的設定檔。台灣設定檔對 PyPSA-Earth 預設值所做的
   每一項修改都寫在其中。
+
+### 核對您的基準案例
+
+在 `taiwan-energy-model/` 中執行下列指令，顯示您的執行結果的三項主要數字：
+
+```bash
+python - <<'EOF'
+import sys; sys.path.insert(0, "sandbox")
+import pypsa
+from levers import BASES
+from run_scenario import REPO, emissions_t
+n = pypsa.Network(str(REPO / BASES["today"]["solved"]))
+shed = n.generators_t.p[n.generators.index[n.generators.carrier == "load shedding"]].sum(axis=1)
+print(f"objective {n.objective:.4e}")
+print(f"unserved {(shed * n.snapshot_weightings.generators).sum() / 1e3:.1f} GWh, CO2 {emissions_t(n) / 1e6:.1f} Mt")
+EOF
+```
+
+- **已發布的結果**（`docs/data/index.json`）：目標函數值 9.4119e+09、未供應電量 834.9 GWh、CO2 排放
+  134.1 Mt。
+- **您的數字可能不同**：新環境會下載當下的 OpenStreetMap 電網資料，並使用 `model.lock` 中的模型
+  commit；已發布的結果則使用 2026-07-17 的電網資料與較早的 commit。
 
 ### 用 Jupyter 檢視結果
 
@@ -133,13 +158,13 @@ $PY -m jupyter lab viewer/simulation_viewer.ipynb
 
 ## 6. 不用 Snakemake 的「如果…會怎樣」情境（情境沙盒）
 
-情境沙盒在記憶體中修改現況系統，並以 HiGHS 在約 20 秒內重新求解。須先完成測試 2。以下指令在
+情境沙盒在記憶體中修改現況系統，並以 HiGHS 在約 20 秒內重新求解。須先完成基準案例（第 5 節）。以下指令在
 `taiwan-energy-model/` 中執行：
 
 ```bash
 python sandbox/run_scenario.py --levers '{"add_offwind_GW": 10, "co2_cap_frac": 0.5}'
 python sandbox/batch.py --list      # 預先定義的情境組合
-python -m pytest sandbox/test_levers.py -q
+python -m pytest sandbox -q         # 尚未求解的情境會當場求解，每個約 30 秒
 ```
 
 可調整的參數（lever）列在 `sandbox/levers.py`。

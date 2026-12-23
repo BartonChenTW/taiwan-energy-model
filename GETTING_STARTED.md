@@ -100,23 +100,48 @@ All Snakemake commands run in `pypsa-earth/`, with configs from `taiwan-energy-m
 C=../taiwan-energy-model/config
 python -m snakemake -j 1 solve_all_networks --configfile $C/config_tw_test1_highs.yaml -n   # dry run: what would run
 python -m snakemake -j 1 solve_all_networks --configfile $C/config_tw_test1_highs.yaml      # one week of 2013, minutes
-python -m snakemake -j 1 solve_all_networks --configfile $C/config_tw_test2_highs.yaml      # full year 2013
+python -m snakemake -j 1 solve_all_networks --configfile $C/config_tw_test2_highs.yaml $C/scenarios/base_case.yaml   # full year 2013
 ```
 
 | Config (in `config/`) | What it models |
 | --- | --- |
 | `config_tw_test1_highs.yaml` | Today's system, 1-8 March 2013, 4-hour steps, 6 regions (quick check) |
-| `config_tw_test2_highs.yaml` | Today's system, full year 2013 (the base case of the website) |
+| `config_tw_test2_highs.yaml` | Today's system, full year 2013. Infeasible on its own; always add an overlay below |
+| `+ scenarios/base_case.yaml` | **The base case of the website:** Test 2 with load shedding allowed |
 | `+ scenarios/future_2030.yaml`, `future_2034.yaml` | The MOEA plans for 2030 and 2034 |
 | `+ scenarios/weather_2011.yaml`, `weather_2018.yaml` | Other weather years (each needs its own cutout) |
 | `+ scenarios/sector_path_2050*.yaml` | Sector-coupled pathway 2030 → 2050 (see `notes/TAIWAN_2050_PATHWAY.md`) |
 
 Scenario overlays go after the base config: `--configfile $C/config_tw_test2_highs.yaml $C/scenarios/future_2030.yaml`.
 
+- **Why the base case needs an overlay:** with 6 regions, the single line into the Taipei region cannot
+  carry the summer peak, so Test 2 alone has no solution. `base_case.yaml` allows load shedding, and the
+  shortfall shows up as unserved energy.
 - **Results:** they are written to `pypsa-earth/results/<run name>/`. The networks are PyPSA files
   (`.nc`); open them with `pypsa.Network(path)` in Python.
 - **Settings:** to see or change a setting, read the config files in `config/`. Every change that
   the Taiwan configs make to PyPSA-Earth's defaults is written there.
+
+### Check your base case
+
+Print the three main figures of your run, in `taiwan-energy-model/`:
+
+```bash
+python - <<'EOF'
+import sys; sys.path.insert(0, "sandbox")
+import pypsa
+from levers import BASES
+from run_scenario import REPO, emissions_t
+n = pypsa.Network(str(REPO / BASES["today"]["solved"]))
+shed = n.generators_t.p[n.generators.index[n.generators.carrier == "load shedding"]].sum(axis=1)
+print(f"objective {n.objective:.4e}")
+print(f"unserved {(shed * n.snapshot_weightings.generators).sum() / 1e3:.1f} GWh, CO2 {emissions_t(n) / 1e6:.1f} Mt")
+EOF
+```
+
+- **Published run** (`docs/data/index.json`): objective 9.4119e+09, 834.9 GWh unserved, 134.1 Mt CO2.
+- **Your figures may differ:** a new setup downloads today's OpenStreetMap grid and uses the model
+  commit in `model.lock`. The published run used grid data of 2026-07-17 and an earlier commit.
 
 ### Look at the results in Jupyter
 
@@ -136,12 +161,12 @@ $PY -m jupyter lab viewer/simulation_viewer.ipynb
 ## 6. What-if scenarios without Snakemake (the sandbox)
 
 The sandbox changes today's system in memory and re-solves it with HiGHS in about 20 seconds. It
-needs Test 2 to have run first. Run these commands in `taiwan-energy-model/`:
+needs the base case (section 5) to have run first. Run these commands in `taiwan-energy-model/`:
 
 ```bash
 python sandbox/run_scenario.py --levers '{"add_offwind_GW": 10, "co2_cap_frac": 0.5}'
 python sandbox/batch.py --list      # the predefined grid of scenarios
-python -m pytest sandbox/test_levers.py -q
+python -m pytest sandbox -q         # solves missing scenarios, about 30 s each
 ```
 
 The levers are listed in `sandbox/levers.py`.

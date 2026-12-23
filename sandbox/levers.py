@@ -13,6 +13,7 @@ mean the same thing get the same hash and are solved once.
 
 import hashlib
 import json
+from pathlib import Path
 
 # Bump when the meaning of a lever changes, so old cached results are not reused.
 SPEC_VERSION = 1
@@ -22,13 +23,14 @@ BASES = {
     "today": {
         "label": "Today's system (Test 2, 2013 weather, load shedding allowed)",
         # The prepared network does not depend on load shedding (added at solve time),
-        # so the Test 2 network is the one the _ls run solved.
+        # so the Test 2 network is the one the _ls run solved. base_path() finds it in either
+        # run's folder.
         "prepared": "networks/tw_test2_highs_2013_fullyear_4h_6b/elec_s_6_ec_lv1.0_Co2L-4H.nc",
         "solved": "results/tw_test2_highs_2013_fullyear_4h_6b_ls/networks/elec_s_6_ec_lv1.0_Co2L-4H.nc",
         "run": "tw_test2_highs_2013_fullyear_4h_6b_ls",
-        "configs": ["config.default.yaml", "config/config_tw_test2_highs.yaml"],
-        # The one-off overlay of the _ls run (see notes/log.md).
-        "overrides": {"solving": {"options": {"load_shedding": True}}},
+        "configs": ["config.default.yaml", "config/config_tw_test2_highs.yaml",
+                    "config/scenarios/base_case.yaml"],
+        "overrides": {},
         "costs": "resources/tw_test2_highs_2013_fullyear_4h_6b/costs_2030_elec.csv",
         "case": "elec_s_6_ec_lv1.0_Co2L-4H",
         # Same system under other weather years (Snakemake runs of config/scenarios/weather_*.yaml),
@@ -54,6 +56,20 @@ BASES = {
         "weather_variants": {},
     },
 }
+
+
+def base_path(model_dir, base, key):
+    """The "prepared" network or "costs" file of a base case in the model folder.
+
+    "today" names Test 2's folders. Someone who ran only the base case (config/scenarios/base_case.yaml)
+    has the same files under that run's name, so those are used when Test 2's are missing.
+    """
+    b = BASES[base]
+    path = Path(model_dir) / b[key]
+    top, _, name = b[key].split("/")
+    own = Path(model_dir) / top / b["run"] / name
+    return own if own.exists() and not path.exists() else path
+
 
 # Uncertainty variants: each scenario is also solved under these, and the page shows the
 # range. "low"/"high" multiply the scenario's own gas price, coal price and demand.

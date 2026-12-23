@@ -1,0 +1,16 @@
+# Scenario overlay: the published base case (today's system, full year 2013).
+# Use on top of the Test 2 config (run in the model folder, with C=../taiwan-energy-model/config):
+#   snakemake -j 1 solve_all_networks --configfile $C/config_tw_test2_highs.yaml $C/scenarios/base_case.yaml
+# Test 2 alone is infeasible: the single line into the Taipei bus cannot carry the summer peak.
+# This overlay allows load shedding, so the shortfall shows up as unserved energy. Nothing else
+# changes. It is the "today" case of the website and the sandbox (sandbox/levers.py).
+# Published result (docs/data/index.json): objective 9.4119e9, 834.9 GWh unserved, 134.1 Mt CO2.
+
+run:
+  name: "tw_test2_highs_2013_fullyear_4h_6b_ls"
+  sector_name: "tw_test2_highs_2013_fullyear_4h_6b_ls"
+
+solving:
+  options:
+    # true = 1,000 EUR/MWh (scripts/solve_network.py multiplies the value by 1,000)
+    load_shedding: true

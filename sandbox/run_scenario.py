@@ -40,7 +40,7 @@ sys.path.insert(0, str(REPO / "scripts"))
 
 from levers import (  # noqa: E402
     BASES, BLOCKADE_SEASONS, DAMAGE_SITES, NUCLEAR_NEW_SITE, NUCLEAR_PLANTS, STANDBY_UNITS, VARIANTS,
-    describe, normalise, security, spec_hash,
+    base_path, describe, normalise, security, spec_hash,
 )
 
 SANDBOX = REPO / "results" / "sandbox"
@@ -163,7 +163,7 @@ def scale_fuel_price(n, carriers, mult, vom):
 def apply_levers(n, spec, base_emissions):
     """Apply a normalised spec to the prepared network in place. Returns what was changed."""
     lv = spec["levers"]
-    costs = pd.read_csv(REPO / BASES[spec["base"]]["costs"], index_col=0)
+    costs = pd.read_csv(base_path(REPO, spec["base"], "costs"), index_col=0)
     applied = {}
 
     if lv["demand_scale"] != 1.0:
@@ -403,9 +403,10 @@ def run(spec, force=False):
     base_solved = pypsa.Network(str(REPO / b["solved"]))
     base_emissions = emissions_t(base_solved)
     variant = VARIANTS[norm.get("variant", "central")]
-    prepared = REPO / (b["weather_variants"][variant["weather"]] if "weather" in variant else b["prepared"])
+    prepared = (REPO / b["weather_variants"][variant["weather"]] if "weather" in variant
+                else base_path(REPO, norm["base"], "prepared"))
     if not prepared.exists():
-        raise FileNotFoundError(f"{prepared} is missing: run the Snakemake scenario for that weather year first")
+        raise FileNotFoundError(f"{prepared} is missing: run its Snakemake scenario first")
     n = pypsa.Network(str(prepared))
     effective = norm
     if "mult" in variant:  # fuel prices and demand scaled on top of the scenario's own levers
@@ -425,7 +426,7 @@ def run(spec, force=False):
         if len(onw_i):
             n.generators_t.p_max_pu.loc[:, onw_i] = (n.generators_t.p_max_pu[onw_i] * sc).clip(upper=1.0)
     applied = apply_levers(n, effective, base_emissions)
-    applied.update(apply_security(n, effective, base_solved, pd.read_csv(REPO / b["costs"], index_col=0)))
+    applied.update(apply_security(n, effective, base_solved, pd.read_csv(base_path(REPO, norm["base"], "costs"), index_col=0)))
 
     log_dir = REPO / "logs" / "sandbox" / key / "solve_network"
     log_dir.mkdir(parents=True, exist_ok=True)
