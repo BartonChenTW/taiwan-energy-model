@@ -413,7 +413,7 @@ def write(path, records, header):
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(header)
         yaml.dump(records, f, Dumper=NoAliasDumper, allow_unicode=True, sort_keys=False, width=100)
-    print(f"wrote {len(records):3d} records to {path.relative_to(REPO)}")
+    print(f"wrote {len(records):3d} records to {path.relative_to(HERE.parent)}")
 
 
 def main():

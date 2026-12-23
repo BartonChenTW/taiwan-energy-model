@@ -112,7 +112,7 @@ def main():
 
     out = pd.DataFrame(doc)
     out.to_csv(OUT, index=False)
-    print(f"wrote TW rows to data/demand/*_cagr.csv and {OUT.relative_to(REPO)} ({len(out)} rows)")
+    print(f"wrote TW rows to data/demand/*_cagr.csv and {OUT.relative_to(HERE.parent)} ({len(out)} rows)")
     print("note: industry trends are 2018-2025 (the classification changed in 2018)")
 
 

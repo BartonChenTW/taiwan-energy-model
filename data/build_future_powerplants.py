@@ -134,7 +134,7 @@ def main():
         out = HERE / "fleet" / f"custom_powerplants_tw{year}.csv"
         ppl.to_csv(out)
         by_type = ppl.groupby("Fueltype").Capacity.sum() / 1000
-        print(f"{year}: {len(ppl)} plants, {ppl.Capacity.sum() / 1000:.2f} GW -> {out.relative_to(REPO)}")
+        print(f"{year}: {len(ppl)} plants, {ppl.Capacity.sum() / 1000:.2f} GW -> {out.relative_to(HERE.parent)}")
         print(by_type.round(2).to_string())
         for step in log:
             print("   ", *step)

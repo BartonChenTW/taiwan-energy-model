@@ -152,7 +152,7 @@ def main():
     snapshot = json.loads(units_file.read_bytes().decode("utf-8-sig"))["DateTime"]
     print(f"Taipower snapshot {snapshot} ({units_file.name})")
     print(f"added from supplementary_units.csv: {fill.sum()} units, {units.loc[fill, 'capacity'].sum():.0f} MW")
-    print(f"wrote {len(out)} plants to {OUTPUT.relative_to(REPO)}\n")
+    print(f"wrote {len(out)} plants to {OUTPUT.relative_to(HERE.parent)}\n")
     print((out.groupby(["Fueltype", "Technology"]).Capacity.sum() / 1e3).round(2).rename("GW").to_string())
     print(f"\ntotal {out.Capacity.sum() / 1e3:.2f} GW")
     print(f"\nleft out: outlying islands {islands.capacity.sum():.1f} MW; "

@@ -32,6 +32,8 @@ local copy, checksum) and a ``locator`` (table and page, or file column).
 Run from the repository root:
 
     python data/build_timeseries.py
+
+The GEGIS files are in the model folder (paths.py). Without them the script stops and writes nothing.
 """
 
 from pathlib import Path
@@ -299,7 +301,21 @@ def row(series, en, zh, kind, year, value, unit, scope, source_id, locator="", n
             "evidence": evidence or src.evidence, "note": note}
 
 
+GEGIS_FILES = {year: REPO / "data" / "ssp2-2.6" / str(year) / "era5_2013" / "Asia.csv" for year in (2030, 2040, 2050)}
+
+
+def check_model_files():
+    """Stop before anything is written if the GEGIS files are missing: their rows would be dropped."""
+    missing = [str(f) for f in GEGIS_FILES.values() if not f.exists()]
+    if missing:
+        sys.exit("Stopped, nothing written: the GEGIS demand files of the model folder are missing:\n  "
+                 + "\n  ".join(missing)
+                 + "\nThey come with PyPSA-Earth's data bundle, which the first model run downloads (GETTING_STARTED.md, "
+                 "section 4).\nIf the model folder is elsewhere, set PYPSA_EARTH_DIR.")
+
+
 def main():
+    check_model_files()
     rows = []
     gen = pd.read_csv(OFF / "moeaea_generation_by_source_annual.csv", encoding="utf-8-sig").set_index("西元年")
     cap = pd.read_csv(OFF / "moeaea_capacity_by_source_annual.csv", encoding="utf-8-sig").set_index("西元年")
@@ -372,10 +388,7 @@ def main():
                                                    for u, m, mo in zip(g.unit_en, g.mw, g.month))))
 
     # PyPSA-Earth default demand projection (GEGIS, SSP2-2.6, 2013 weather).
-    for year in [2030, 2040, 2050]:
-        f = REPO / "data" / "ssp2-2.6" / str(year) / "era5_2013" / "Asia.csv"
-        if not f.exists():
-            continue
+    for year, f in GEGIS_FILES.items():
         d = pd.read_csv(f, sep=";")
         tw = d[d.region_code.astype(str) == "TW"]["Electricity demand"]
         rows.append(row("gegis_demand", "Electricity demand (PyPSA-Earth default)", "電力需求（PyPSA-Earth 預設）",
@@ -400,7 +413,7 @@ def main():
 
     out = pd.DataFrame(rows).sort_values(["series", "year", "kind"])
     out.to_csv(OUT, index=False, encoding="utf-8")
-    print(f"wrote {len(out)} rows, {out.series.nunique()} series to {OUT.relative_to(REPO)}")
+    print(f"wrote {len(out)} rows, {out.series.nunique()} series to {OUT.relative_to(HERE.parent)}")
     print(out.groupby("kind").size().to_string())
 
 
