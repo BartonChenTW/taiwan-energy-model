@@ -37,10 +37,10 @@ code, and corrections to the website or its Chinese text.
    python data/check_data.py        # needs only Python and pandas
    ```
    - If you changed a table that a builder script produces, also run that script.
-     `data/build_timeseries.py` needs the model folder next to this one.
+     `data/build_timeseries.py` needs the model folder next to this one, and stops without it.
    - If you changed the website, open it locally (`cd docs && python -m http.server`).
-4. **Open a pull request.** The template has a short checklist, and the data checks run
-   automatically on every pull request.
+4. **Open a pull request.** The template has a short checklist, and the data checks, and
+   the builders and tests that need no model folder, run automatically on every pull request.
 5. **Review:** a maintainer checks the sources. Figures are compared with the documents they cite.
 
 ## 3. Contributing data
@@ -135,7 +135,8 @@ Never mark a figure `downloaded` or `page_opened` unless you have seen it in the
   - Fixes that would help every PyPSA-Earth user belong upstream in
     [pypsa-meets-earth/pypsa-earth](https://github.com/pypsa-meets-earth/pypsa-earth).
 - **Study code:** the sandbox (`sandbox/`), exporter (`viewer/`) and data builders (`data/*.py`)
-  are here. Keep `python -m pytest sandbox/test_levers.py` passing.
+  are here. Keep `python -m pytest sandbox` passing. Without the model folder, run
+  `python -m pytest sandbox/test_spec.py data/test_build_timeseries.py`.
 - **Setting up to run the model:** `bash setup.sh` (see [GETTING_STARTED.md](GETTING_STARTED.md)).
   If you change the layout, the configs' relative paths or `model.lock`, check that `setup.sh` still
   works.

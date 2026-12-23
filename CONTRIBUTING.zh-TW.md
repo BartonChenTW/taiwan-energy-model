@@ -36,9 +36,10 @@
    python data/check_data.py        # 只需要 Python 與 pandas
    ```
    - 若修改的是由建置腳本產生的資料表，也請執行該腳本。`data/build_timeseries.py` 需要模型
-     資料夾放在本資料夾旁。
+     資料夾放在本資料夾旁；找不到時會停止執行。
    - 若修改了網站，請在本機開啟檢查（`cd docs && python -m http.server`）。
-4. **開啟 pull request**：範本中有簡短的檢查清單，每個 pull request 都會自動執行資料檢查。
+4. **開啟 pull request**：範本中有簡短的檢查清單，每個 pull request 都會自動執行資料檢查，以及
+   不需要模型資料夾的建置腳本與測試。
 5. **審查**：維護者會查核來源，並將數字與所引用的文件比對。
 
 ## 3. 貢獻資料
@@ -129,7 +130,8 @@
   - 對所有 PyPSA-Earth 使用者都有幫助的修正，應送到上游
     [pypsa-meets-earth/pypsa-earth](https://github.com/pypsa-meets-earth/pypsa-earth)。
 - **研究程式碼**：情境沙盒（`sandbox/`）、匯出程式（`viewer/`）與資料建置腳本（`data/*.py`）
-  都在本儲存庫。請確保 `python -m pytest sandbox/test_levers.py` 通過。
+  都在本儲存庫。請確保 `python -m pytest sandbox` 通過。若沒有模型資料夾，請執行
+  `python -m pytest sandbox/test_spec.py data/test_build_timeseries.py`。
 - **準備執行模型**：`bash setup.sh`（見 [GETTING_STARTED.zh-TW.md](GETTING_STARTED.zh-TW.md)）。
   若修改了資料夾配置、設定檔中的相對路徑或 `model.lock`，請確認 `setup.sh` 仍可正常運作。
 

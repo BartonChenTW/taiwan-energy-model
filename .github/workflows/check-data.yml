@@ -16,5 +16,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install pandas
+      # Fixed versions, so a new release cannot change the rebuilt files
+      - run: pip install pandas==2.3.3 pyyaml==6.0.3 pytest
       - run: python data/check_data.py
+      # The builders that need no model folder must run, and the fleets must match the committed files.
+      # The MOTEL records are not compared: their wording has changed since the last export (notes/todo.md, #40).
+      - name: Rebuild the future fleets and the MOTEL records
+        run: |
+          python data/build_future_powerplants.py
+          python data/export_motel.py
+          git diff --exit-code --stat -- data/fleet data/future_fleet_summary.csv
+      # The other sandbox tests (sandbox/test_levers.py) need the model folder and solved networks
+      - name: Tests that need no model folder
+        run: python -m pytest sandbox/test_spec.py data/test_build_timeseries.py -q
