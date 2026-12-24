@@ -229,6 +229,6 @@ python data/build_model_vs_reality.py
 | `5_*.csv`, `chart_5_regions_*.svg` | Demand per model region |
 | `raw_files.csv` | Every raw file: address, time, size, SHA-256, period |
 
-- **Raw files:** they are too large for git (253 MB). They are on DDM06479 in `E:/Barton/Data/taiwan-energy-model/raw`; set `TEM_RAW_DIR` if they are elsewhere. The script stops if a file does not match its SHA-256.
+- **Raw files:** they are too large for git (253 MB). They are on Barton's workstation, not public; set `TEM_RAW_DIR` to use another folder. The script stops if a file does not match its SHA-256.
 - **Older months disappear:** Taipower replaces the 10-minute files (datasets 37331 and 37326) with newer months. Earlier months come from copies in the Internet Archive.
 - **Errors in the daily file (dataset 19995, 2025 to 2026), corrected in the script:** the columns for peak load and reserve are in 0.1 GW, not in 10 MW as the header says. From the gas turbine column (氣渦輪) on, the values stand one column too far to the left.

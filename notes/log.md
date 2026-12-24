@@ -709,7 +709,7 @@ Each was checked against its source first. Older entries in this log keep their 
 
 ---
 
-## 2026-12-24 — Website page Data gaps (preview, not published)
+## 2026-12-24 — Website page Data gaps
 
 - New page `docs/data-gaps.html` in the section The model: short introduction, the three most important gaps, the five comparisons of the base case with Taipower's open data, and the gap table with 18 rows that open on click.
 - `viewer/gap_page.py` writes the table and the charts from `data/model_gap_table.csv` and `data/model_vs_reality/`. The charts sit in the page as SVG, so it also works when the file is opened without a server. The chart functions of `data/build_model_vs_reality.py` have a layout for phones; the saved SVG files did not change.

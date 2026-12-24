@@ -4,8 +4,8 @@
 
 Reads the raw files listed in data/model_vs_reality/raw_files.csv (each is checked against its
 SHA-256 first) and writes the result tables and SVG charts to data/model_vs_reality/. Needs pandas
-and pyarrow, not the PyPSA-Earth model. The raw files are too large for git. Their folder is
-E:/Barton/Data/taiwan-energy-model/raw; set TEM_RAW_DIR if it is elsewhere. The 10-minute files are
+and pyarrow, not the PyPSA-Earth model. The raw files are too large for git and not
+public; the default folder is RAW below, set TEM_RAW_DIR to use another. The 10-minute files are
 converted once to Parquet, in a folder `compact` next to it.
 
 The five comparisons (reality = Taipower open data; model = Test 2, weather year 2013):
