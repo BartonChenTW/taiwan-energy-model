@@ -423,7 +423,7 @@ def build_comparison(repo, featured_path):
     return {
         "default": {**default, "demand_TWh": _r(default["demand_TWh"] / DEFAULT_DATA_SCALE, 1),
                     "peak_GW": _r(default["peak_GW"] / DEFAULT_DATA_SCALE, 1),
-                    "note": "powerplantmatching fleet + IRENA 2023 top-up; GEGIS 2030 demand (unscaled)"},
+                    "note": "powerplantmatching fleet + IRENA 2023 top-up; GEGIS 2030 demand (unscaled); mix from a run with demand x 0.86"},
         "taiwan": {**taiwan, "demand_TWh": _r(taiwan["demand_TWh"], 1), "peak_GW": _r(taiwan["peak_GW"], 1),
                    "note": "Taipower unit list 2026-09-24 (+ new units); demand scaled to Taipower system 2024"},
         "actual_mix": actual,

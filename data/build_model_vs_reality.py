@@ -582,7 +582,7 @@ def chart_plants(use, lang):
              pick(type="coal", period="2026-05 to 2026-07", plants="all coal plants of the model"), False)]
     c = Chart("模型中燃煤電廠全年滿載，實際上沒有" if zh else "Coal runs at full power all year in the model, but not in reality",
               "燃煤電廠裝置容量的使用情形（%）" if zh else "Use of the coal plants' capacity, %", 330,
-              ["資料：台電開放資料 19995、33581、35393（政府資料開放授權 v1）；基準模型 Test 2。每日尖峰的出力高於全日平均。"] if zh else
+              ["資料：台電開放資料 19995、33581、35393（政府資料開放授權 v1）；基準情境 Test 2。每日尖峰的出力高於全日平均。"] if zh else
               ["Data: Taipower open data 19995, 33581, 35393 (Government Open Data License v1); base case Test 2.", "Output at the daily peak is higher than the average over the day."])
     labels = (["發電", "未達滿載", "停機，未列入大修", "停機，大修中"] if zh else ["Output", "Running below full power", "Off, no overhaul listed", "Off, overhaul"])
     c.legend(24, 82, [(labels[0], REAL), *zip(labels[1:], (AQUA, YELLOW, PINK))])
@@ -606,9 +606,9 @@ def chart_peak(steps, lang):
     zh = lang == "zh"
     n = steps[steps.source == "reality"].groupby("day").clear_days.first()
     c = Chart("實際上週日的尖峰在晚上，模型則在下午" if zh else "Real Sundays peak in the evening; in the model they peak in the afternoon",
-              "每日尖峰落在各時段的日數比例（%），5–7 月，臺灣時間" if zh else "Share of days with the daily peak in each 4-hour step, %, May to July, Taiwan time", 350,
+              "每日尖峰落在各時段的日數比例（%），5–7 月，台灣時間" if zh else "Share of days with the daily peak in each 4-hour step, %, May to July, Taiwan time", 350,
               [f"實際：2026 年，由台電開放資料 19995 與 37331 推算（政府資料開放授權 v1）；可判定的日數：平日 {n['weekday']}、週六 {n['Saturday']}、週日 {n['Sunday']}。",
-               "模型：基準模型 Test 2，2013 年。"] if zh else
+               "模型：基準情境 Test 2，2013 年。"] if zh else
               ["Reality: 2026, derived from Taipower open data 19995 and 37331 (Government Open Data License v1); days with a clear result:",
                f"{n['weekday']} weekdays, {n['Saturday']} Saturdays, {n['Sunday']} Sundays. Model: base case Test 2, 2013."])
     c.legend(24, 82, [("實際" if zh else "Reality", REAL), ("模型" if zh else "Model", MODEL)])
@@ -639,8 +639,8 @@ def chart_pumped(hours, lang):
     zh = lang == "zh"
     v = hours["May to July 2026"]
     c = Chart("抽蓄水力實際上主要在傍晚發電，模型中從未運轉" if zh else "Real pumped hydro runs mostly in the evening; the model never uses it",
-              "抽蓄水力平均發電（GW），2026 年 5–7 月，臺灣時間" if zh else "Average output of pumped hydro, GW, May to July 2026, Taiwan time", 340,
-              ["資料：台電開放資料 37331（政府資料開放授權 v1）；基準模型 Test 2。資料不含抽水用電，也沒有電池。"] if zh else
+              "抽蓄水力平均發電（GW），2026 年 5–7 月，台灣時間" if zh else "Average output of pumped hydro, GW, May to July 2026, Taiwan time", 340,
+              ["資料：台電開放資料 37331（政府資料開放授權 v1）；基準情境 Test 2。資料不含抽水用電，也沒有電池。"] if zh else
               ["Data: Taipower open data 37331 (Government Open Data License v1); base case Test 2.", "The file has no pumping and no batteries."])
     x0, base, tall, step = 52, 270, 160, 26.5
     for g in (0, 0.5, 1.0):
@@ -660,8 +660,8 @@ def chart_pumped(hours, lang):
 def chart_flow(hours, model, lang):
     zh = lang == "zh"
     c = Chart("實際上電力白天往北、夜間往南" if zh else "Real power flows north by day and south by night",
-              "中部送往北部的平均潮流（GW），臺灣時間；負值為由北往中" if zh else "Average flow from the centre to the north, GW, Taiwan time; below zero: from north to centre", 380,
-              ["資料：台電開放資料 37326（政府資料開放授權 v1），2024 年 5 月至 2026 年 4 月共 18 個月取自 Internet Archive 副本；基準模型 Test 2。",
+              "中部送往北部的平均潮流（GW），台灣時間；負值為由北往中" if zh else "Average flow from the centre to the north, GW, Taiwan time; below zero: from north to centre", 380,
+              ["資料：台電開放資料 37326（政府資料開放授權 v1），2024 年 5 月至 2026 年 4 月共 18 個月取自 Internet Archive 副本；基準情境 Test 2。",
                "模型的北部含新竹全區；台電以新竹縣鳳山溪為界。"] if zh else
               ["Data: Taipower open data 37326 (Government Open Data License v1); 18 earlier months (May 2024 to April 2026) from Internet Archive copies.",
                "Model: base case Test 2, average over the year. Its north contains all of Hsinchu; Taipower's ends at the Fengshan river."])
@@ -682,9 +682,9 @@ def chart_flow(hours, model, lang):
 
 def chart_regions(t, lang):
     zh = lang == "zh"
-    c = Chart("模型把過多用電放在臺北" if zh else "The model puts too much demand in Taipei",
+    c = Chart("模型把過多用電放在台北" if zh else "The model puts too much demand in Taipei",
               "各模型區域占全年用電比例（%）" if zh else "Share of yearly demand per model region, %", 400,
-              ["資料：台電開放資料 14135（政府資料開放授權 v1），2025 年；鄉鎮座標：GeoNames（CC BY 4.0）；基準模型 Test 2。",
+              ["資料：台電開放資料 14135（政府資料開放授權 v1），2025 年；鄉鎮座標：GeoNames（CC BY 4.0）；基準情境 Test 2。",
                "細線：區界 5 公里內的鄉鎮改列鄰區時的範圍。不含澎湖、金門、連江。"] if zh else
               ["Data: Taipower open data 14135 (Government Open Data License v1), 2025; coordinates: GeoNames (CC BY 4.0); base case Test 2.",
                "Thin line: range if townships within 5 km of a border belonged to the other side. Without Penghu, Kinmen and Lienchiang."])

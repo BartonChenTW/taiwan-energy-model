@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" width="720" height="350" role="img" aria-label="實際上週日的尖峰在晚上，模型則在下午" font-family="system-ui, -apple-system, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">
 <rect width="720" height="350" fill="#ffffff"/>
 <text x="24.0" y="30.0" fill="#191919" font-size="17" text-anchor="start" font-weight="600">實際上週日的尖峰在晚上，模型則在下午</text>
-<text x="24.0" y="51.0" fill="#666666" font-size="13" text-anchor="start" font-weight="400">每日尖峰落在各時段的日數比例（%），5–7 月，臺灣時間</text>
+<text x="24.0" y="51.0" fill="#666666" font-size="13" text-anchor="start" font-weight="400">每日尖峰落在各時段的日數比例（%），5–7 月，台灣時間</text>
 <text x="24.0" y="320.0" fill="#666666" font-size="11" text-anchor="start" font-weight="400">實際：2026 年，由台電開放資料 19995 與 37331 推算（政府資料開放授權 v1）；可判定的日數：平日 65、週六 13、週日 12。</text>
-<text x="24.0" y="336.0" fill="#666666" font-size="11" text-anchor="start" font-weight="400">模型：基準模型 Test 2，2013 年。</text>
+<text x="24.0" y="336.0" fill="#666666" font-size="11" text-anchor="start" font-weight="400">模型：基準情境 Test 2，2013 年。</text>
 <rect x="24.0" y="72.0" width="12" height="12" rx="3" fill="#257de0"/>
 <text x="42.0" y="82.0" fill="#666666" font-size="12" text-anchor="start" font-weight="400">實際</text>
 <rect x="86.0" y="72.0" width="12" height="12" rx="3" fill="#f47230"/>

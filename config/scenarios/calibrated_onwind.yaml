@@ -1,6 +1,7 @@
-# Scenario overlay: calibrate onshore wind CF against Taiwan empirical fleet (25-28.6%)
-# ERA5 0.3-degree cells smooth coastal wind gradients over Taiwan's terrain, yielding 11.6% CF
-# for 2013 vs. 27.6% empirical 2016-2018 onshore-only fleet mean (28.54% MOEA FiT benchmark).
+# Scenario overlay: raise onshore wind to the output that Taiwan's feed-in tariff rules assume (28.54%).
+# The base case runs today's wind farms at 22.5% of full output (2013 weather): 28.54 / 22.5 = 1.27, as in
+# sandbox/levers.py (tw_wind). Until 2026-12-24 this was 2.38 = 27.6 / 11.6, but 11.6% is the average of all
+# eligible land, not of the wind farms, so 2.38 overshoots. No published result used it.
 # Layer on top of config_tw_test2_highs.yaml:
 #   snakemake -j 1 solve_all_networks --configfile config/config_tw_test2_highs.yaml config/scenarios/calibrated_onwind.yaml
 
@@ -10,7 +11,7 @@ run:
 
 renewable:
   onwind:
-    correction_factor: 2.38
+    correction_factor: 1.27
 
 solving:
   options:

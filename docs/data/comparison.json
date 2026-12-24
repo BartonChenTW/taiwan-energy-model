@@ -22,7 +22,7 @@
   "demand_TWh": 335.7,
   "peak_GW": 55.2,
   "phs_hours": 0.0,
-  "note": "powerplantmatching fleet + IRENA 2023 top-up; GEGIS 2030 demand (unscaled)"
+  "note": "powerplantmatching fleet + IRENA 2023 top-up; GEGIS 2030 demand (unscaled); mix from a run with demand x 0.86"
  },
  "taiwan": {
   "capacity_GW": {

@@ -83,7 +83,7 @@ PyPSA-Earth first simplifies `elec.nc` to **`elec_s.nc`** (**79 buses**, **130 l
 | `4` | `TW0 2 ↔ TW0 3` | Kaohsiung/Pingtung ↔ Tainan/Chiayi | 10,406.5 | 7,284.5 | 123.6 | 3 | `8` (`345 kV×4, 161 kV×3, 69 kV×1`) |
 | `5` | `TW0 4 ↔ TW0 5` | Taoyuan/Hsinchu ↔ Taichung/Changhua | 9,969.6 | 6,978.8 | 120.2 | 4 | `5` (`345 kV×3, 161 kV×2`) |
 
-In Test 2 (`config_tw_test2_highs.yaml`), **Corridor 3 (`TW0 1 ↔ TW0 4`)** reaches its `9,748.7 MW` usable limit and binds summer northern supply (`834.9 GWh` unserved in Taipei). In actual Taipower operations, `ndc_2050_grid_storage` (PDF p. 22) reports a 2022 remaining **Central→North** transfer margin of only **104 MW** (and **South→Central 1,608 MW**) before trunk upgrades—highlighting why future modeling needs explicit operational stability/N-1 constraints beyond raw OSM thermal sums.
+In Test 2 (`config_tw_test2_highs.yaml`), **Corridor 3 (`TW0 1 ↔ TW0 4`)** reaches its `9,748.7 MW` usable limit and binds summer northern supply (`834.9 GWh` unserved in Taipei). `ndc_2050_grid_storage` (PDF p. 22) gives **104 MW** for **Central→North** and **1,608 MW** for **South→Central** in 2022. This is the room still *left* on top of the flows already carried, not the total limit, so it cannot be compared with the usable capacities above. **Open:** Taipower's total limits, and the real limit into Taipei, were not found in any source. Future modelling needs explicit operational stability/N-1 limits beyond raw OSM thermal sums.
 
 ---
 
@@ -103,7 +103,7 @@ Total investment **NT$564.5 billion** (2022–2032):
   - Trunk Line 2 (`超二路`: `龍潭~峨眉線`, `義和~中寮線`): `2,000 → 3,000 MW`
   - Trunk Line 3 (`超三路`: `竹園~中寮段`): `2,000 → 3,000 MW`
 - **Renewable grid corridors (PDF pp. 23–25):** Offshore wind **7 stations / 7 lines** (`+11.0 GW`); Solar PV **9 stations / 10 lines** (`+6.5 GW`); **4 STATCOMs** (PDF p. 26).
-- **Battery storage & pumped hydro:** **1.42 GW** built & grid-connected by July 2025 (`1.41 GW` AFC/E-dReg + `0.01 GW` behind-the-meter, `moea_psd_fy2024` p. 17), targeting **1.5 GW (2025)** and **5.5 GW (2030)** (`ndc_2050_grid_storage` PDF p. 15), plus new pumped hydro at **Guangming (光明)** and **Shimen (石門)**.
+- **Battery storage & pumped hydro:** **1.42 GW** grid-connected by the end of 2024 (`0.16 GW` built by Taipower + about `1.26 GW` bought as a service through the trading platform, `moea_psd_fy2024` p. 17), targeting **1.5 GW (2025)** and **5.5 GW (2030)** (`ndc_2050_grid_storage` PDF p. 15), plus new pumped hydro at **Guangming (光明)** and **Shimen (石門)**.
 - **Demand response & smart grid KPIs:** **1,314 MW** DR achieved in 2024 (`934 MW` traditional + `380 MW` aggregator/E-dReg, `moea_psd_fy2024` p. 10); **AMI** `2.25M` (end-2022) → `3.0M` (2025) → `6.0M` (2030); **IEC 61850** digital substations `50` (2025) → `185` (2030); **FDIR** automated feeders `4,200 → 8,600`; **CDCC / ADCC / DDCC** hierarchical control (PDF pp. 30–35).
 
 ---
@@ -127,7 +127,7 @@ Sources: `moea_psd_fy2024` (p. 15 / PDF p. 19, `downloaded`), `cpc_lng_network`,
 ### 5.2 Figure-8 Pipeline Topology, Coal/Oil Ports & Stockpiles
 
 - **Gas pipeline network:** Paired **western subsea spine** (`Yongan–Tongxiao #1/#2`, `Taichung–Tongxiao`, `Tongxiao–Datan #1/#2`) and **western onshore trunk**, plus southern power-plant onshore ring (`Intercontinental–Talin–Nanpu–Hsinta–Yongan`), forming mutual north–south redundancy ("figure-8" network).
-- **LNG statutory reserves (`moea_psd_fy2024` p. 15, `moeaea_lng_safety_stock`):** Safety stock rises from **7 d (2019)** → **8 d (2022)** → **11 d (2025)** → **14 d (2027)**; minimum tank volume capacity rises **16 d (2022–24)** → **20 d (2025–26)** → **24 d (2027+)**.
+- **LNG statutory reserves (`moea_psd_fy2024` p. 15):** at least **8 d** in 2024, rising to **14 d** by 2027. **To verify** (not in that report): 7 d in 2019 (`moeaea_lng_safety_stock`, `search_summary`), 11 d in 2025, and a minimum tank volume of 16 d (2022–24) → 20 d (2025–26) → 24 d (2027+); no source is recorded for the last two.
 - **Coal & Oil:** Major coal import ports serve `Linkou` (2,400 MW), `Taichung` (5,500 MW + indoor coal domes), `Mailiao`, `Kaohsiung Talin/Hsinta`, and east-coast `Ho-Ping` (1,308.6 MW). Taipower coal stockpiles sit around **~41 days** (`taipeitimes_2022_coal_stock`, `search_summary`). Petroleum reserves operate via CPC Taoyuan, CPC Dalin, and FPCC Mailiao refineries under the Petroleum Administration Act (`>=60 d` industry + `>=30 d` government = `>=90 d` statutory; reported `>100–146 d`).
 
 ---
@@ -135,9 +135,9 @@ Sources: `moea_psd_fy2024` (p. 15 / PDF p. 19, `downloaded`), `cpc_lng_network`,
 ## 6. High-Resolution 12-Node Cutsets & Regional LNG Blockade Results (Added `tem-v0.3.0`)
 
 - **Latitudinal 345/161/69 kV cutsets & 12-subregion clustering (`config/scenarios/clusters_12.yaml`, `viewer/export_grid_data.py`):**
-  - *Taipei Basin (`24.95°N`):* Raw `elec.nc` carries `12` crossing lines (`17,627 MVA`, incl. `5 × 345 kV` `15,417 MVA`). Clustering to `6` nodes collapses this into `2,137 MW` usable (`3,053 MVA × 0.7`), causing artificial load shedding, whereas clustering `79`-bus `elec_s.nc` to `12` subregions restores `3` lines (`9,250 MVA` / `6,475 MW` usable) while explicitly separating Taipei-Keelung, Xizhi-Yilan, and Taoyuan-Hsinchu (`Tatan`).
-  - *Central→North (`24.65°N`):* `7` lines (`13,413 MVA`, incl. `4 × 345 kV` `12,334 MVA`) in `elec.nc`; `4` lines (`9,970 MVA` / `6,979 MW` usable) at `12` nodes vs. Taipower's `104 MW` 2022 operational transfer margin.
-  - *South→Central (`23.50°N`):* `19` lines (`12,539 MVA`) in `elec.nc`; `7` lines (`10,843 MVA` / `7,590 MW` usable) at `12` nodes vs. Taipower's `1,608 MW` 2022 operational transfer margin.
+  - *Taipei Basin (`24.95°N`):* Raw `elec.nc` carries `12` crossing lines (`17,627 MVA`, incl. `5 × 345 kV` `15,417 MVA`). Clustering to `6` nodes leaves one line with `9,749 MW` usable (`13,927 MVA × 0.7`, corridor 3 in section 3.3). An earlier version of this note said `2,137 MW`; the exported data (`grid_data.json`, `clusters_6_usable_mw`) and the solved base case do not support that. Clustering `79`-bus `elec_s.nc` to `12` subregions gives `3` lines (`9,250 MVA` / `6,475 MW` usable) and separates Taipei-Keelung, Xizhi-Yilan, and Taoyuan-Hsinchu (`Tatan`).
+  - *Central→North (`24.65°N`):* `7` lines (`13,413 MVA`, incl. `4 × 345 kV` `12,334 MVA`) in `elec.nc`; `4` lines (`9,970 MVA` / `6,979 MW` usable) at `12` nodes. Taipower's `104 MW` for 2022 is the room still left, not a total limit.
+  - *South→Central (`23.50°N`):* `19` lines (`12,539 MVA`) in `elec.nc`; `7` lines (`10,843 MVA` / `7,590 MW` usable) at `12` nodes. Taipower's `1,608 MW` for 2022 is the room still left, not a total limit.
 - **Sub-national LNG terminal & pipeline blockade stress tests (30-day summer blockade, `50%` LNG imports, `sandbox/levers.py`):**
   - *Baseline (intact national pool):* `3,126.7 GWh` unserved (`10,090 GWh` gas, incl. `6,879 GWh` in North `TW0 1`/`TW0 4`).
   - *Northbound subsea gas pipeline cut (`subsea_gas_pipeline`):* Total unserved stays `3,126.7 GWh` because the intact `345 kV` AC grid substitutes electricity transmission from South/Central plants while North gas dispatch drops from `6,879` -> `1,413 GWh`.

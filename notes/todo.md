@@ -61,7 +61,7 @@ Everything still open, in one place. Details are in the linked notes; the phase 
 25. [x] **Detailed Taiwan electrical grid & energy network data:** compiled Taipower transmission/substation stats (`18,782 ckt-km`, `627` substations), MOEA historical line losses & load factors, 10-Year Grid Resilience Plan (`NT$564.5B`), 345 kV trunk bottlenecks/upgrades, OpenStreetMap (`734` substations, `1,876` lines, `253` cables) vs. PyPSA `elec.nc`/`elec_s_6_ec.nc` analysis, and all 7 LNG terminals & figure-8 gas pipelines into `notes/TAIWAN_GRID_DATA.md`, `data/sources.csv`, `data/taiwan_key_facts.csv`, `viewer/export_grid_data.py`, and the dedicated `docs/grid.html` tab.
 26. [ ] **Verify and replace `search_summary` grid/gas statistics** with direct official files/links (Taipower `18,782 ckt-km` / `627` substations sustainability report table, `NT$564.5B` resilience plan breakdown, CPC LNG tank & pipeline data).
 27. [x] **Fix Hualien 690 kV OSM tagging artifact (`way/1331526157`, `初英分歧線`):** overrode `"690000": "69000"` in the fork's `scripts/clean_osm_data.py` (documented in `FORK_CHANGES.md` and pinned in `model.lock`). *(Existing pre-built `elec.nc` in `tw_test2` retains the snapshot until `clean_osm_data` is rerun.)*
-28. [ ] **Ingest Taipower open feeder & HV hosting capacity datasets** (`data.gov.tw` / `taipower.com.tw` 11/22.8 kV feeders and 69/161 kV substation remaining capacity) and reconcile missing OSM multi-circuit line tags against real 345 kV North–Central transfer margins (`104 MW` C→N, `1,608 MW` S→C).
+28. [ ] **Ingest Taipower open feeder & HV hosting capacity datasets** (`data.gov.tw` / `taipower.com.tw` 11/22.8 kV feeders and 69/161 kV substation remaining capacity) and reconcile missing OSM multi-circuit line tags against Taipower's total limits between regions, which are not found yet (`104 MW` C→N and `1,608 MW` S→C are only the room left in 2022).
 29. [x] **Model sub-national LNG terminal & gas pipeline bottlenecks** in `sandbox/levers.py` & `sandbox/run_scenario.py` (`yongan_lng`, `taichung_lng`, `guantang_lng`, `subsea_gas_pipeline`) and export 30-day blockade stress tests to `docs/grid.html`.
 
 ### Weather and renewable potential
@@ -74,7 +74,7 @@ Everything still open, in one place. Details are in the linked notes; the phase 
 34. [ ] **Upstream pull requests** for the bug fixes in the fork's `FORK_CHANGES.md`, section 2 (`notes/REPO_SPLIT_PLAN.md`, step 6; postponed).
 35. [ ] **Update the fork** to current upstream (step 7; about 73 commits behind as of 2026-09-26).
 36. [ ] **Old branch:** delete `pypsa-taiwan-dev` in the fork once nobody needs it (the tag `pre-split-2026-09` keeps its state).
-37. [ ] **`model.lock`:** update it after the next fork change (it matches fork commit `82cfd1a2` now).
+37. [ ] **`model.lock`:** update it after the next fork change (now at fork commit `ef45b96f`).
 
 
 ## Phase 1: baseline model (today's 2025 energy system runs, results make sense)
@@ -141,7 +141,7 @@ Found while checking the 2026-09-24 results against Taiwan 2024 (gas 42.4%, coal
 3. [x] pumped hydro: set real storage hours (6 h in the draft fleet, source in the README). The draft also fixes the root cause: the old list had no `Duration`, and `add_electricity` only replaces `max_hours == 0`.
 4. [ ] hydro: check run-of-river and reservoir inflow (run-of-river capacity factor was 2.8%; 15% with the draft fleet)
 5. [x] demand: scale to **Taipower-system** generation, not the national total (scale 0.749 enabled 2026-09-24; the 251.44 TWh figure is still to confirm)
-   - The draft fleet covers Taipower's system only, so demand scaled to 288.6 TWh (national, including self-generation such as Mailiao) is too high. Scale 0.749 gives 250.9 TWh against 251.44 TWh for Taipower 2024 (to confirm), and a 41.4 GW peak against the official 40,882 MW.
+   - The draft fleet covers Taipower's system only, so demand scaled to 288.6 TWh (national, including self-generation such as Mailiao) is too high. Scale 0.749 gives 251.44 TWh, the same as the 251.44 TWh for Taipower 2024 (to confirm), and a 41.4 GW peak against the official 40,882 MW.
    - Diagnostic with the fleet and scale 0.749: unserved 0.83 TWh (0.33%), June–August, all behind the Taipei corridor (#9). Mix: gas 46%, coal 40%, renewables 14% (Taipower 2024: gas 47%, coal 31%, renewables 12%, nuclear 8%).
 6. [ ] costs: move from `costs_2030.csv` to current fuel prices, and consider coal availability or emission limits; coal still runs at a 100% capacity factor
 7. [x] new units in trial operation: Taichung CC #1–2 and Hsinta new CC #3 (1,300 MW each, sources in `data/supplementary_units.csv`) added 2026-09-24. Hsinta new CC #2 is left out (not generating yet). They did **not** change the unserved energy, because the limit is transmission (#9).

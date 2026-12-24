@@ -15,7 +15,7 @@ tag on each source:
 
 | Input | Origin | What is used | What this fork changes |
 | --- | --- | --- | --- |
-| Grid | PyPSA-Earth | OpenStreetMap via earth-osm | Lines of 35 kV and above instead of 51 kV (`clean_osm_data_options.threshold_voltage`), so Taiwan's 69 kV grid is included |
+| Grid | PyPSA-Earth | OpenStreetMap via earth-osm | Lines of 35 kV and above instead of 51 kV (`clean_osm_data_options.threshold_voltage`). For Taiwan both give the same grid, because the lowest voltage in the built network is 69 kV (`notes/log.md`, voltage-threshold check) |
 | Regions | PyPSA-Earth | GADM 4.1, Marine Regions EEZ v11, clustering | 6 regions (`scenario.clusters`); isolated substations joined to the main grid |
 | Demand | PyPSA-Earth + fork | GEGIS 2030 profile (SSP2-2.6, 2013 weather) | `load_options.scale: 0.749` to match Taipower-system generation in 2024 |
 | Weather | PyPSA-Earth | ERA5 2013, atlite | Taiwan cutout for 2013 built locally |

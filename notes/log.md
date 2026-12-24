@@ -686,5 +686,26 @@ Executed Track A and Track B across `taiwan-energy-model` and `../pypsa-earth`:
 - **Track B2 (Weather, drought & wind stress tests):** Added `"drought"` (`-50%` hydro inflow) and `"tw_wind"` (`28.5%` onwind CF) variants in `sandbox/levers.py`/`run_scenario.py`, solved both full-year cases (`RE 33.39` vs `35.13 TWh`), and exported the 4-way comparison to `docs/weather-re.html`.
 - **Track B3 (Regional LNG terminals & subsea pipeline blockades):** Added `yongan_lng`, `taichung_lng`, `guantang_lng`, and `subsea_gas_pipeline` to `DAMAGE_SITES` in `sandbox/levers.py` & 3-region gas dispatching in `sandbox/run_scenario.py`, solved 5 blockade stress tests (`3,126.7 -> 8,978.9 GWh` unserved), passed `36` unit tests in `sandbox/test_levers.py`, and exported results to `docs/grid.html`.
 
+---
+
+## 2026-12-24 — Contradictions between notes, data and website corrected
+
+Each was checked against its source first. Older entries in this log keep their original text; where they differ, this list is right. Published model results are unchanged.
+
+| Topic | Now | Source |
+| --- | --- | --- |
+| Limit into Taipei (6 regions) | 9,749 MW usable, not 2,137 MW. Taipower's real limit: open | `docs/data/grid_data.json` (`clusters_6_usable_mw`, `corridors`), base case line 3 |
+| Room between regions | 104 and 1,608 MW are the room left in 2022, not total limits. Total limits: open | `ndc_2050_grid_storage`, PDF p. 22 |
+| 35 kV threshold | Does not change Taiwan's grid; the lowest voltage in the built network is 69 kV | this log (voltage-threshold check); `docs/data/model_data.json`, line voltages |
+| Onshore wind factor | 1.27 instead of 2.38 | base case capacity factor 22.5%, feed-in tariff rules 28.54% |
+| Solar limit | 39.4 GW from the land rules; 50.3 GW in the solved base case; 65.6 GW in the 2050 draft. The model raises a local limit where plants already exceed it. That this explains the full difference still needs the model machine | fork `scripts/_helpers.py`, `update_p_nom_max` |
+| Batteries, 1.42 GW | End of 2024: 0.16 GW built by Taipower + about 1.26 GW bought as a service | `moea_psd_fy2024`, PDF p. 21 |
+| Legal LNG stock | 8 days (2024), 14 days (2027). 7 days (2019), 11 days (2025) and tank volumes: to verify | `moea_psd_fy2024`, PDF p. 19 |
+| Demand at scale 0.749 | 251.44 TWh, not 250.9 | base case summary |
+| 2018 weather run | Solved and published, 51.2 GWh unserved | `docs/data/index.json` |
+| Datasets 37331 and 38959 | Output every 10 minutes; only shares inside each county | the files (`data/model_vs_reality/raw_files.csv`) |
+| PyPSA-Earth's default mix | From a run with demand × 0.86 (288.7 TWh), not 335.7 TWh. National total for 2024: 289.4 TWh, not 288.6 | `viewer/export_dashboard_data.py`, dataset 16481 |
+| Buses before clustering; `model.lock` | 79 (81 before the isolated buses were merged); `ef45b96f` | `notes/TAIWAN_GRID_DATA.md`; `model.lock` |
+
 TODO:
  - to run PyPSA-Earth Taiwan!

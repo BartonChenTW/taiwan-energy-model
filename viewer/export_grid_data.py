@@ -175,13 +175,13 @@ BOTTLENECKS_AND_UPGRADES = {
             "note_zh": "設置於關鍵輸電變電所，維持高再生能源佔比下之動態電壓穩定。",
         },
         {
-            "item_en": "Grid-connected battery storage (actual Jul 2025)",
-            "item_zh": "全國併網型儲能實際建置（2025 年 7 月）",
+            "item_en": "Grid-connected battery storage (actual, end of 2024)",
+            "item_zh": "全國併網型儲能實績（2024 年底）",
             "value": "1.42 GW",
-            "timeline": "2025-07",
+            "timeline": "2024-12",
             "source_id": "moea_psd_fy2024",
-            "note_en": "1.41 GW AFC/E-dReg utility/market storage + 0.01 GW behind-the-meter (printed p. 17).",
-            "note_zh": "含 1.41 GW 電力交易平台調頻與 E-dReg 及 0.01 GW 用戶端儲能（報告第 17 頁）。",
+            "note_en": "0.16 GW built by Taipower + about 1.26 GW bought as a service (printed p. 17).",
+            "note_zh": "台電自建 0.16 GW，加上透過電力交易平台採購約 1.26 GW（報告第 17 頁）。",
         },
         {
             "item_en": "Battery storage policy targets (2025 / 2030)",
@@ -474,12 +474,12 @@ FUEL_PORTS_AND_STOCKS = [
         "category": "lng_rule",
         "name_en": "Statutory LNG Safety Stock Schedule",
         "name_zh": "天然氣事業法定安全存量與儲槽容積規範",
-        "capacity_en": "Safety stock: 7 d (2019) -> 8 d (2022) -> 11 d (2025) -> 14 d (2027)",
-        "capacity_zh": "安全存量天數：7天(2019) -> 8天(2022) -> 11天(2025) -> 14天(2027)",
+        "capacity_en": "Safety stock: at least 8 d (2024) -> 14 d (2027). To verify: 7 d (2019), 11 d (2025)",
+        "capacity_zh": "安全存量天數：至少8天(2024) -> 14天(2027)。待查證：7天(2019)、11天(2025)",
         "lat": 25.0455,
         "lon": 121.0608,
-        "stock_rule_en": "Required tank volume capacity: 16 d (2022–24) -> 20 d (2025–26) -> 24 d (2027+)",
-        "stock_rule_zh": "法定儲槽容積天數：16天(2022-24) -> 20天(2025-26) -> 24天(2027起)",
+        "stock_rule_en": "Required tank volume, to verify: 16 d (2022–24) -> 20 d (2025–26) -> 24 d (2027+)",
+        "stock_rule_zh": "法定儲槽容積天數（待查證）：16天(2022-24) -> 20天(2025-26) -> 24天(2027起)",
     },
 ]
 
@@ -927,16 +927,19 @@ def build_high_res_and_lng_blockade(repo: Path, ne: pypsa.Network, ns: pypsa.Net
 
     cutset_defs = [
         ("taipei_basin", 24.95, "Taipei Basin Import (24.95°N)", "大台北盆地匯入斷面 (24.95°N)",
-         "Lumped into a single 3,053 MVA bottleneck at 6 nodes; resolves to 9,250 MVA across 3 lines at 12 nodes."),
+         "At 6 nodes, one line of 13,927 MVA; at 12 nodes, 3 lines of 9,250 MVA. Taipower's real limit into Taipei was not found.",
+         "6 分區時為一條 13,927 MVA 的線路，12 分區時為 3 條共 9,250 MVA。未查到台電進入台北的實際輸電上限。"),
         ("central_north", 24.65, "Central -> North Trunk (24.65°N)", "中電北送主幹線 (24.65°N, 苗竹界)",
-         "Taipower 2022 operational transfer margin: 104 MW; planned upgrade of 345 kV Trunks 1–3 to 3,000 MW each by 2030."),
+         "Room left in 2022 on top of the flow already carried: 104 MW. This is not a total limit. 345 kV Trunks 1–3 are to reach 3,000 MW each by 2030.",
+         "2022 年在既有潮流之外的剩餘輸電裕度為 104 MW，並非總上限。345 kV 超一至超三路規劃於 2030 年前各提升至 3,000 MW。"),
         ("south_central", 23.50, "South -> Central Trunk (23.50°N)", "南電中送主幹線 (23.50°N, 嘉雲界)",
-         "Taipower 2022 operational transfer margin: 1,608 MW across Chiayi–Yunlin 345 kV corridors."),
+         "Room left in 2022 on top of the flow already carried: 1,608 MW. This is not a total limit.",
+         "2022 年在既有潮流之外的剩餘輸電裕度為 1,608 MW，並非總上限。"),
     ]
     cutsets = []
     ne_y = ne.buses["y"]
     n6_y = n6.buses["y"]
-    for key, lat, name_en, name_zh, note_en in cutset_defs:
+    for key, lat, name_en, name_zh, note_en, note_zh in cutset_defs:
         ne_cross = ne.lines[(ne.lines["bus0"].map(ne_y) - lat) * (ne.lines["bus1"].map(ne_y) - lat) < 0]
         by_v = ne_cross.groupby("v_nom")["s_nom"].sum().to_dict()
         cnt_v = ne_cross.groupby("v_nom")["s_nom"].count().to_dict()
@@ -950,6 +953,7 @@ def build_high_res_and_lng_blockade(repo: Path, ne: pypsa.Network, ns: pypsa.Net
             "name_en": name_en,
             "name_zh": name_zh,
             "note_en": note_en,
+            "note_zh": note_zh,
             "elec_lines": int(len(ne_cross)),
             "elec_mva": _r(float(ne_cross["s_nom"].sum()), 0),
             "elec_345_mva": _r(float(by_v.get(345.0, 0.0)), 0),

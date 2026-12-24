@@ -5,6 +5,19 @@ Release tags for this repository use the `tem-vX.Y.Z` prefix (to remain distinct
 
 ## [Unreleased]
 
+### Fixed
+- **Contradictions between notes, data and website** (list with sources: `notes/log.md`, 2026-12-24):
+  - Line into Taipei: 9,749 MW usable in the 6-region model everywhere; the note with 2,137 MW was wrong
+    (this also corrects the cutset note under tem-v0.3.0). Taipower's real limit is still not found.
+  - Taipower's 104 and 1,608 MW (2022) are the room still left, not total limits; they are no longer
+    set beside line capacities.
+  - `config/scenarios/calibrated_onwind.yaml`: factor 1.27 instead of 2.38. No published result used it.
+  - The 35 kV threshold does not change Taiwan's grid; 1.42 GW of batteries is the end of 2024 (0.16 GW
+    built + 1.26 GW bought); legal LNG stock is 8 days (2024) and 14 days (2027), other steps to verify.
+  - Solar limits explained: 39.4 GW from the land rules, 50.3 GW in the solved base case.
+  - Smaller: demand 251.4 TWh in `data/README.md`, status of the 2018 run, descriptions of datasets 37331 and
+    38959, the demand behind PyPSA-Earth's default mix, 79 buses, `model.lock` commit.
+
 ## [tem-v0.4.0] - 2026-11-30
 
 ### Changed

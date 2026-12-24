@@ -97,8 +97,8 @@
       <div class="status warning">
         <span class="icon" aria-hidden="true">!</span>
         <span>${pick(
-          `<strong>Hualien 690 kV OSM tagging artifact &amp; North-Central bottleneck contrast:</strong> In <code>elec.nc</code>, Bus <code>${esc(bus91?.id || "91")}</code> near Hualien shows <code>v_nom = 690 kV</code> because OSM way <code>${esc(way690?.id || 1331526157)}</code> (${esc(way690?.name || "初英分歧線")}) carries <code>tags.voltage=690000</code> (an extra zero on a 69 kV feeder). Meanwhile, the 6-region model aggregates Taipei–Taoyuan into <code>13,927 MVA</code> nominal (9,749 MW usable), which is much larger than Taipower's real 2022 Central→North remaining transfer margin (<strong>104 MW</strong>).`,
-          `<strong>花蓮 690 kV 圖資異常與中送北瓶頸對照：</strong>在未簡化模型 <code>elec.nc</code> 中，花蓮節點 <code>Bus ${esc(bus91?.id || "91")}</code> 出現異常的 <code>690 kV</code>，實因 OSM 線路 <code>${esc(way690?.id || 1331526157)}</code>（${esc(way690?.name || "初英分歧線")}）誤標為 <code>690000</code> 伏特（應為 69 kV）。此外，六區模型將桃園–台北跨區廊道簡化為 <code>13,927 MVA</code>（可用 9,749 MW），對照台電 2022 年實際中送北輸電裕度僅 <strong>104 MW</strong>。`
+          `<strong>Hualien 690 kV OSM tagging error &amp; transfer limits:</strong> In <code>elec.nc</code>, Bus <code>${esc(bus91?.id || "91")}</code> near Hualien shows <code>v_nom = 690 kV</code> because OSM way <code>${esc(way690?.id || 1331526157)}</code> (${esc(way690?.name || "初英分歧線")}) carries <code>tags.voltage=690000</code> (an extra zero on a 69 kV feeder). The 6-region model merges the lines between Taipei and Taoyuan into <code>13,927 MVA</code> (9,749 MW usable). We found no official limit for this border. Taipower's <strong>104 MW</strong> for 2022 (centre to north) is the room still left on top of the flow already carried, so the two numbers cannot be compared.`,
+          `<strong>花蓮 690 kV 圖資錯誤與輸電上限：</strong>在未簡化模型 <code>elec.nc</code> 中，花蓮節點 <code>Bus ${esc(bus91?.id || "91")}</code> 出現異常的 <code>690 kV</code>，實因 OSM 線路 <code>${esc(way690?.id || 1331526157)}</code>（${esc(way690?.name || "初英分歧線")}）誤標為 <code>690000</code> 伏特（應為 69 kV）。此外，六區模型將桃園–台北之間的線路合併為 <code>13,927 MVA</code>（可用 9,749 MW），此界線查無官方上限。台電 2022 年中送北的 <strong>104 MW</strong> 是既有潮流之外的剩餘裕度，因此兩者不能直接比較。`
         )}</span>
       </div>
     `;
@@ -132,18 +132,18 @@
       },
       {
         val: `${fmtNum(m.central_to_north_MW)} / ${fmtNum(m.south_to_central_MW)} <span class="unit">MW</span>`,
-        lbl: pick("2022 Central→North / South→Central margin", "2022 中送北／南送中輸電裕度"),
+        lbl: pick("Room left in 2022: centre→north / south→centre", "2022 年剩餘裕度：中送北／南送中"),
         sub: pick("Expanding Trunk Lines 1–3 to 3,000 MW each by 2030", "超一至超三路目標 2030 年擴至各 3,000 MW"),
       },
       {
         val: `${fmtNum(d.resilience_plan.total_billion_ntd, 1)} <span class="unit">${pick("B NT$", "十億元")}</span>`,
         lbl: pick("10-Year Grid Resilience Plan", "十年強化電網韌性建設計畫"),
-        sub: pick("1.42 GW battery built (Jul 2025); 5.5 GW target (2030)", "併網儲能已達 1.42 GW (2025.07)；2030 目標 5.5 GW"),
+        sub: pick("1.42 GW battery (end of 2024); 5.5 GW target (2030)", "併網儲能 1.42 GW（2024 年底）；2030 目標 5.5 GW"),
       },
       {
         val: `${d.lng_terminals.length} <span class="unit">LNG</span>`,
         lbl: pick("LNG terminals & figure-8 gas network", "LNG 接收站與 8 字海陸輸氣網"),
-        sub: pick("Statutory stock 8 d → 11 d (2025) → 14 d (2027)", "法定安全存量：8 天 → 11 天 (2025) → 14 天 (2027)"),
+        sub: pick("Legal minimum stock 8 d (2024) → 14 d (2027)", "法定安全存量：8 天（2024）→ 14 天（2027）"),
       },
     ];
     $("grid-tiles").innerHTML = tiles.map((t) => `
@@ -495,8 +495,8 @@
   function renderModelSection(d) {
     const cors = d.pypsa.corridors;
     $("corridor-sub").textContent = pick(
-      "PyPSA-Earth clusters Taiwan into 6 regions connected by 6 equivalent 380 kV corridors (s_max_pu = 0.7). Notice how nominal clustered MVA compares with both elec.nc cross-region lines and Taipower's real operational transfer margins.",
-      "PyPSA-Earth 將台灣整併為六大節點與六條等效 380 kV 聯絡廊道（s_max_pu = 0.7）。下表顯示聚合後容量與未簡化跨區線路、以及台電實際輸電裕度的對照。"
+      "PyPSA-Earth clusters Taiwan into 6 regions connected by 6 equivalent 380 kV corridors (s_max_pu = 0.7). The table compares the merged capacity with the elec.nc lines that cross each border. Taipower's total limits between regions were not found.",
+      "PyPSA-Earth 將台灣整併為六大節點與六條等效 380 kV 聯絡廊道（s_max_pu = 0.7）。下表比較合併後的容量與 elec.nc 中跨越各界線的線路。台電區域間的總輸電上限查無資料。"
     );
     $("table-corridors").innerHTML = `
       <table>
@@ -617,7 +617,7 @@
             <td class="num">${c.elec_345_lines} lines · ${fmtNum(c.elec_345_mva)} MVA</td>
             <td class="num"><strong>${fmtNum(c.clusters_12_usable_mw)} MW</strong><br><small class="muted">${c.clusters_12_lines} lines (${fmtNum(c.clusters_12_mva)} MVA)</small></td>
             <td class="num">${fmtNum(c.clusters_6_usable_mw)} MW<br><small class="muted">${c.clusters_6_lines} lines (${fmtNum(c.clusters_6_mva)} MVA)</small></td>
-            <td><small>${esc(c.note_en)}</small></td>
+            <td><small>${esc(pick(c.note_en, c.note_zh))}</small></td>
           </tr>`).join("")}
         </tbody>
       </table>

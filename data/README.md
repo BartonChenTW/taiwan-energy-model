@@ -59,7 +59,7 @@ Test 2 (2013 weather, 4H, 6 buses, fixed grid), with load shedding allowed so th
 
 | | powerplantmatching fleet, demand scale 0.86 | this file, demand scale 0.86 | this file, demand scale 0.749 | Taipower system 2024 |
 | --- | --- | --- | --- | --- |
-| Demand | 288.7 TWh | 288.7 TWh | 250.9 TWh | 251.4 TWh |
+| Demand | 288.7 TWh | 288.7 TWh | 251.4 TWh | 251.4 TWh |
 | Peak (4H average) | 47.5 GW | 47.5 GW | 41.4 GW | 40.9 GW (net peak) |
 | Gas | 21% | 51% | 46% | 47.2% |
 | Coal | 55% | 35% | 40% | 31.1% |

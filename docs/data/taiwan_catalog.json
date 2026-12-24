@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-24 18:00 UTC",
+ "generated": "2026-12-24 22:05 UTC",
  "links_checked": "2026-09-24",
  "link_status": {
   "https://cds.climate.copernicus.eu/": "0",
@@ -575,8 +575,8 @@
   },
   {
    "topic": "resource",
-   "indicator_en": "Solar technical potential (model)",
-   "indicator_zh": "太陽光電技術潛力（模型）",
+   "indicator_en": "Solar limit used in the solved base case",
+   "indicator_zh": "基準情境採用的太陽光電上限",
    "value": "50.3",
    "unit": "GW",
    "year": "2013 weather",
@@ -584,12 +584,12 @@
    "source_name": "PyPSA-Earth land eligibility",
    "link": "",
    "evidence": "model_output",
-   "note": "Maximum installable capacity on eligible land in the model"
+   "note": "Higher than the land potential of 39.44 GW: PyPSA-Earth raises the local limit where existing plants already exceed it (update_p_nom_max)"
   },
   {
    "topic": "resource",
-   "indicator_en": "Onshore wind technical potential (model)",
-   "indicator_zh": "陸域風電技術潛力（模型）",
+   "indicator_en": "Onshore wind limit used in the solved base case",
+   "indicator_zh": "基準情境採用的陸域風電上限",
    "value": "43.0",
    "unit": "GW",
    "year": "2013 weather",
@@ -597,7 +597,7 @@
    "source_name": "PyPSA-Earth land eligibility",
    "link": "",
    "evidence": "model_output",
-   "note": ""
+   "note": "Higher than the land potential of 42.45 GW for the same reason as solar"
   },
   {
    "topic": "resource",
@@ -969,12 +969,12 @@
    "indicator_zh": "已建置併網儲能容量（實績）",
    "value": "1.42",
    "unit": "GW",
-   "year": "2025-07",
-   "scope": "Taipower + AFC / behind-the-meter",
+   "year": "2024-12",
+   "scope": "Taipower (own and bought as a service)",
    "source_name": "MOEA: National Power Supply-Demand Report (FY2024)",
    "link": "https://data.gov.tw/dataset/16437",
    "evidence": "downloaded",
-   "note": "Printed p. 17 (PDF p. 21): 1.41 GW AFC/E-dReg + 0.01 GW behind-the-meter; 2030 target 5.5 GW"
+   "note": "Printed p. 17 (PDF p. 21): 0.16 GW built by Taipower + about 1.26 GW bought through the trading platform by the end of 2024; 2030 target 5.5 GW"
   },
   {
    "topic": "grid",
@@ -1026,7 +1026,7 @@
    "source_name": "MOEA: National Power Supply-Demand Report (FY2024)",
    "link": "https://data.gov.tw/dataset/16437",
    "evidence": "downloaded",
-   "note": "Printed p. 15 (PDF p. 19): minimum safety stock rising 8 d (2022) -> 11 d (2025) -> 14 d (2027); tank volume 16 -> 20 -> 24 d"
+   "note": "Printed p. 15 (PDF p. 19): at least 8 d in 2024, 14 d by 2027. Not in this report and still to verify: 7 d in 2019, 11 d in 2025, tank volume 16/20/24 d"
   },
   {
    "topic": "grid",
@@ -1204,13 +1204,13 @@
    "name_en": "Historical generation by unit",
    "name_zh": "台灣電力公司各機組過去發電量",
    "provider": "Taipower",
-   "content": "Monthly generation per unit (3-month lag)",
-   "format": "CSV",
+   "content": "Net output of every unit, every 10 minutes (about 3 months later)",
+   "format": "JSON",
    "update": "monthly",
    "license": "Government Open Data License v1",
    "link": "https://data.gov.tw/dataset/37331",
    "model_use": "candidate",
-   "note": "Could validate dispatch and capacity factors per plant"
+   "note": "Compared with the base case in data/model_vs_reality/"
   },
   {
    "category": "electricity",
@@ -1249,7 +1249,7 @@
    "license": "Government Open Data License v1",
    "link": "https://data.gov.tw/dataset/38959/",
    "model_use": "candidate",
-   "note": "Could distribute demand spatially"
+   "note": "Only the shares inside each county, no totals. With the monthly sales per county (dataset 29935) it gives county totals"
   },
   {
    "category": "electricity",

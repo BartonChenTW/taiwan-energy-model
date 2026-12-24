@@ -479,7 +479,7 @@ def export_sources(repo):
 INPUT_OVERVIEW = [
     {"input": ["Grid: substations and lines", "電網：變電所與線路"], "origin": ["pypsa-earth"],
      "used": ["OpenStreetMap via earth-osm", "OpenStreetMap（earth-osm）"],
-     "change": ["Lines from 35 kV instead of 51 kV, so Taiwan's 69 kV grid is included", "納入 35 kV 以上線路（預設 51 kV），以包含台灣的 69 kV 電網"],
+     "change": ["Lines from 35 kV instead of 51 kV; for Taiwan both give the same grid, because its lowest voltage is 69 kV", "納入 35 kV 以上線路（預設 51 kV）；台灣電網最低電壓為 69 kV，因此兩者得到相同電網"],
      "sources": ["osm_grid_earth_osm"]},
     {"input": ["Regions", "區域"], "origin": ["pypsa-earth"],
      "used": ["GADM 4.1 and Marine Regions EEZ, substations clustered", "GADM 4.1 與 Marine Regions EEZ，變電所分群"],

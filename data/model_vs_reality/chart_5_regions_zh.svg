@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" aria-label="模型把過多用電放在臺北" font-family="system-ui, -apple-system, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" aria-label="模型把過多用電放在台北" font-family="system-ui, -apple-system, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">
 <rect width="720" height="400" fill="#ffffff"/>
-<text x="24.0" y="30.0" fill="#191919" font-size="17" text-anchor="start" font-weight="600">模型把過多用電放在臺北</text>
+<text x="24.0" y="30.0" fill="#191919" font-size="17" text-anchor="start" font-weight="600">模型把過多用電放在台北</text>
 <text x="24.0" y="51.0" fill="#666666" font-size="13" text-anchor="start" font-weight="400">各模型區域占全年用電比例（%）</text>
-<text x="24.0" y="370.0" fill="#666666" font-size="11" text-anchor="start" font-weight="400">資料：台電開放資料 14135（政府資料開放授權 v1），2025 年；鄉鎮座標：GeoNames（CC BY 4.0）；基準模型 Test 2。</text>
+<text x="24.0" y="370.0" fill="#666666" font-size="11" text-anchor="start" font-weight="400">資料：台電開放資料 14135（政府資料開放授權 v1），2025 年；鄉鎮座標：GeoNames（CC BY 4.0）；基準情境 Test 2。</text>
 <text x="24.0" y="386.0" fill="#666666" font-size="11" text-anchor="start" font-weight="400">細線：區界 5 公里內的鄉鎮改列鄰區時的範圍。不含澎湖、金門、連江。</text>
 <rect x="24.0" y="72.0" width="12" height="12" rx="3" fill="#257de0"/>
 <text x="42.0" y="82.0" fill="#666666" font-size="12" text-anchor="start" font-weight="400">實際</text>
