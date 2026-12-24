@@ -7,7 +7,7 @@
     <meta name="title-en" content="Today's System (2013) | Taiwan Energy System Platform" />
     <meta name="title-zh" content="現況系統（2013）| 台灣能源系統平台" />
     <meta name="description" content="Model results for Taiwan's current electricity system: generation mix, installed capacity, hourly dispatch, prices and network loading." />
-    <link rel="stylesheet" href="assets/site.css?v=a380770f" />
+    <link rel="stylesheet" href="assets/site.css?v=15647fe8" />
     <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
     <script src="assets/app.js?v=a7cdf28b" defer></script>
     <script data-goatcounter="https://taiwan-energy-system-platform.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -56,6 +56,7 @@
       <article class="summary-box" data-layer="result">
         <p><span class="t-en">With today's power plants and <span data-fig="model.weather_year">2013</span> weather, the model generates <span data-fig="res.today.gas_share">46%</span> of electricity from gas, <span data-fig="res.today.coal_share">40%</span> from coal and <span data-fig="res.today.re_share">14%</span> from renewables, and emits <span data-fig="res.today.co2">134 Mt</span> of CO₂.</span><span class="t-zh">以現有電廠與 <span data-fig="model.weather_year">2013</span> 年氣象模擬，發電量中燃氣占 <span data-fig="res.today.gas_share">46%</span>、燃煤 <span data-fig="res.today.coal_share">40%</span>、再生能源 <span data-fig="res.today.re_share">14%</span>，排放 <span data-fig="res.today.co2">134 Mt</span> CO₂。</span></p>
         <p><span class="t-en"><span data-fig="res.today.unserved">0.83 TWh</span> (<span data-fig="res.today.unserved_pct">0.33%</span>) of demand goes unserved in the Taipei region in summer because the aggregated line into Taipei hits its 70% limit while gas plants elsewhere sit idle; with lines at full rating, no demand goes unserved (in this <span data-fig="model.regions">6</span>-region simplification).</span><span class="t-zh">夏季台北區域有 <span data-fig="res.today.unserved">0.83 TWh</span>（<span data-fig="res.today.unserved_pct">0.33%</span>）需求未供電，因為進入台北的匯總線路達到 70% 上限，其他地區仍有閒置燃氣機組；若線路可用滿額定容量，則無未供電（此為 <span data-fig="model.regions">6</span> 區域簡化模型）。</span></p>
+        <p class="region-note" data-note="region-demand"><span class="t-en">The demand per region is being corrected: the model puts too much of it into Taipei. This shortage may become much smaller; that is not tested yet. <a href="data-gaps.html#cmp-regions">Details</a></span><span class="t-zh">各分區的用電正在修正：模型把過多用電放在台北。這項缺電結果可能大幅縮小，但尚未測試。<a href="data-gaps.html#cmp-regions">詳情</a></span></p>
         <p class="summary-links"><span class="t-en">Inspect this run's <a href="run-inputs.html" data-case-link="run-inputs.html">hourly demand &amp; weather inputs</a>, compare <a href="results-plans.html">2030 / 2034 plans</a>, or browse <a href="runs.html">all runs</a>.</span><span class="t-zh">查看本次模擬的<a href="run-inputs.html" data-case-link="run-inputs.html">逐時需求與氣象輸入</a>、比較 <a href="results-plans.html">2030／2034 規劃</a>，或瀏覽<a href="runs.html">所有模擬</a>。</span></p>
       </article>
 

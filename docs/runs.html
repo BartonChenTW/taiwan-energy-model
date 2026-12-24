@@ -7,7 +7,7 @@
     <meta name="title-en" content="All Runs | Taiwan Energy System Platform" />
     <meta name="title-zh" content="所有模擬 | 台灣能源系統平台" />
     <meta name="description" content="Inventory of every exported PyPSA-Earth Taiwan run with solver timing, automatic checks and generation mix comparison." />
-    <link rel="stylesheet" href="assets/site.css?v=a380770f" />
+    <link rel="stylesheet" href="assets/site.css?v=15647fe8" />
     <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
     <script src="assets/app.js?v=a7cdf28b" defer></script>
     <script data-goatcounter="https://taiwan-energy-system-platform.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -64,6 +64,7 @@
           <h3 data-i18n="inventory">Run inventory</h3>
           <p class="sub" data-i18n="inventory_sub">Select a row to view that run</p>
           <div id="table-runs" class="table-wrap"></div>
+          <p class="region-note" data-note="region-demand"><span class="t-en">The demand per region is being corrected: the model puts too much of it into Taipei. This shortage may become much smaller; that is not tested yet. <a href="data-gaps.html#cmp-regions">Details</a></span><span class="t-zh">各分區的用電正在修正：模型把過多用電放在台北。這項缺電結果可能大幅縮小，但尚未測試。<a href="data-gaps.html#cmp-regions">詳情</a></span></p>
         </article>
         <article class="panel">
           <h3 data-i18n="compare_mix">Generation mix by run</h3>

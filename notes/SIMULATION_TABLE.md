@@ -39,6 +39,7 @@ Results as of 2026-09-24 (network file `elec_s_6_ec_lv1.0_Co2L-4H.nc`). Solve ti
 ## Notes
 
 - `2013` is the weather year used in the current Taiwan files and cutout naming today.
+- Unserved energy in the runs 2d, S2, F1 and F2: **The demand per region is being corrected** (the model puts too much of it into Taipei), so this shortage may become much smaller; not tested yet ([log](log.md), 2026-12-24).
 - `2025` is listed here as the requested reference year. To run it consistently, the cutout and any weather-year-dependent inputs will need to be aligned to that year.
 - If runtime becomes too large, the first dimension to relax is usually geospatial resolution, then horizon, while keeping `1H` for the more serious runs.
 - For the current Taiwan artifacts, the simplified network maps to `79` buses before the final clustering step (`elec_s.nc`; it was `81` before the two isolated buses were merged), so `79 buses/clusters` is the present practical upper bound for this setup.

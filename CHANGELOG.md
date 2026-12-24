@@ -28,6 +28,8 @@ Release tags for this repository use the `tem-vX.Y.Z` prefix (to remain distinct
   - Solar limits explained: 39.4 GW from the land rules, 50.3 GW in the solved base case.
   - Smaller: demand 251.4 TWh in `data/README.md`, status of the 2018 run, descriptions of datasets 37331 and
     38959, the demand behind PyPSA-Earth's default mix, 79 buses, `model.lock` commit.
+- **Note on the shortage in the Taipei region:** every place that uses this result now says that the demand per
+  region is being corrected. The text exists once, in `viewer/region_note.py`.
 
 ## [tem-v0.4.0] - 2026-11-30
 

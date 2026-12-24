@@ -564,6 +564,12 @@ html[lang="zh-Hant"] :is(.section, article, .sb-main)[data-layer="draft"]::befor
 details.panel > summary { font-weight: 600; font-size: 14px; color: var(--ink); }
 details.panel[open] > summary { margin-bottom: 10px; }
 
+/* The demand per region is being corrected (text: viewer/region_note.py). */
+.region-note { margin: 10px 0; padding: 6px 10px; border-left: 3px solid var(--warning); background: var(--wash);
+  font-size: 13px; line-height: 1.55; color: var(--ink-2); }
+.summary-box .region-note { font-size: 13px; color: var(--ink-2); }
+.messages .region-note, .prose-wide li .region-note { margin-bottom: 0; }
+
 /* Phones: with three navigation rows a pinned header would take a third of the screen,
    so it scrolls away with the page there. */
 @media (max-width: 760px) {

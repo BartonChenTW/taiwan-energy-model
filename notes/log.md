@@ -715,5 +715,13 @@ Each was checked against its source first. Older entries in this log keep their 
 - `viewer/gap_page.py` writes the table and the charts from `data/model_gap_table.csv` and `data/model_vs_reality/`. The charts sit in the page as SVG, so it also works when the file is opened without a server. The chart functions of `data/build_model_vs_reality.py` have a layout for phones; the saved SVG files did not change.
 - `viewer/check_gap_page.py` compares every number on the page with the CSV files and the saved charts.
 
+---
+
+## 2026-12-24 — Shortage in the Taipei region: demand per region is being corrected
+
+The base case leaves 834.9 GWh unserved, all behind the line into Taipei. But it puts 34.7% of demand into the Taipei region; Taipower's sales per postal district give 18.5% (`data/model_vs_reality/5_region_demand.csv`). With the real shares the shortage may largely disappear. This is **not tested**: it needs new runs on the model machine.
+
+Until then a short note stands wherever the result is used. Website (text in `viewer/region_note.py`): Results overview (2), Today's system, 2030/2034 plans (2), Taiwan's challenges (4), Energy security, Grid & regions, Sandbox, All runs. Notes: `data/README.md`, `notes/SIMULATION_TABLE.md`, `notes/TAIWAN_GRID_DATA.md`, `notes/TAIWAN_WEATHER_RE_DATA.md`, `notes/todo.md`. Published results are unchanged.
+
 TODO:
  - to run PyPSA-Earth Taiwan!

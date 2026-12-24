@@ -108,3 +108,5 @@ Solved full-year `"today"` system comparisons (`sandbox/levers.py` variants `dro
 | **2018 Weather (`w2018`)** | 2.87 | 1.50 | 29.99 | 34.36 | 216.98 | 0.05 | 134.44 |
 | **Severe Hydro Drought (`drought`, `-50%` inflow)** | 1.39 | 1.59 | 30.41 | 33.39 | 217.18 | 0.87 | 134.59 |
 | **Calibrated Onshore Wind (`tw_wind`, `28.5%` CF)** | 2.71 | 2.00 | 30.41 | 35.13 | 215.48 | 0.83 | 134.00 |
+
+Unserved energy: **The demand per region is being corrected** (the model puts too much of it into Taipei), so this shortage may become much smaller; not tested yet ([log](log.md), 2026-12-24).

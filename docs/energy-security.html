@@ -7,7 +7,7 @@
     <meta name="title-en" content="Taiwan Energy Security" />
     <meta name="title-zh" content="台灣能源安全" />
     <meta name="description" content="What happens to Taiwan's electricity supply if fuel imports stop: blockade scenarios with LNG, coal and oil stocks." />
-    <link rel="stylesheet" href="assets/site.css?v=a380770f" />
+    <link rel="stylesheet" href="assets/site.css?v=15647fe8" />
     <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
     <script src="assets/pages.js?v=3dee9410" defer></script>
     <script src="assets/security.js?v=19cd8534" defer></script>
@@ -123,7 +123,8 @@
           <li><span class="t-en">The model knows when the blockade ends, so it spreads each stock to exactly zero on the last day. In reality operators would not know, and would likely run short earlier or keep more in reserve.</span><span class="t-zh">模型知道封鎖何時結束，因此會把每種存量剛好在最後一天用完。現實中調度者無從得知，可能更早短缺，或保留更多存量。</span></li>
           <li><span class="t-en">In a full blockade gas is limited by the fuel left, not by the plants: losing the Tatan gas plant or half of the lines into Taipei changes almost nothing. Coal is the opposite: after 30 summer days about a quarter of the coal stock is still there because the coal plants already run flat out, so losing the Taichung coal plant hurts most.</span><span class="t-zh">完全封鎖時，燃氣受限於剩餘燃料而非電廠：失去大潭電廠或進入台北的一半線路幾乎沒有影響。燃煤則相反：夏季 30 天後仍剩約四分之一的煤，因為燃煤機組已全力運轉，所以失去台中電廠的影響最大。</span></li>
           <li><span class="t-en">Rationing 20% of demand does not reduce the total shortfall here, because the model already sheds load in the least harmful way. Its real value is planned cuts instead of sudden blackouts, which this model does not capture. Rationed demand is counted as "not met".</span><span class="t-zh">在此配給 20% 需求並未減少總缺口，因為模型本來就會以代價最小的方式切除負載。配給的實際價值在於以計畫性限電取代突然停電，這點本模型無法呈現。配給減少的需求計入「未能供應」。</span></li>
-          <li><span class="t-en">Even with normal imports, today's fixed system cannot meet about 1% of summer demand in this model (the same shortfall as the base case); "Caused by the blockade" subtracts it.</span><span class="t-zh">即使進口正常，在本模型中現有固定系統夏季仍有約 1% 需求無法滿足（與基準情境相同）；「封鎖造成」已扣除此部分。</span></li>
+          <li><span class="t-en">Even with normal imports, today's fixed system cannot meet about 1% of summer demand in this model (the same shortfall as the base case); "Caused by the blockade" subtracts it.</span><span class="t-zh">即使進口正常，在本模型中現有固定系統夏季仍有約 1% 需求無法滿足（與基準情境相同）；「封鎖造成」已扣除此部分。</span>
+            <p class="region-note" data-note="region-demand"><span class="t-en">The demand per region is being corrected: the model puts too much of it into Taipei. This shortage may become much smaller; that is not tested yet. <a href="data-gaps.html#cmp-regions">Details</a></span><span class="t-zh">各分區的用電正在修正：模型把過多用電放在台北。這項缺電結果可能大幅縮小，但尚未測試。<a href="data-gaps.html#cmp-regions">詳情</a></span></p></li>
         </ul>
       </section>
 

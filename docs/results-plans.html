@@ -7,7 +7,7 @@
     <meta name="title-en" content="2030 / 2034 Plans | Taiwan Energy System Platform" />
     <meta name="title-zh" content="2030／2034 規劃 | 台灣能源系統平台" />
     <meta name="description" content="Scenario comparisons across weather years (2013 vs 2018) and the official MOEA 2030 and 2034 power plans." />
-    <link rel="stylesheet" href="assets/site.css?v=a380770f" />
+    <link rel="stylesheet" href="assets/site.css?v=15647fe8" />
     <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
     <script src="assets/app.js?v=a7cdf28b" defer></script>
     <script src="assets/weather-re.js?v=2b12aef0" defer></script>
@@ -57,6 +57,7 @@
       <article class="summary-box" data-layer="result">
         <p><span class="t-en">With the MOEA plan and demand growing <span data-fig="tw.demand_growth">1.7%</span> a year, renewables rise to <span data-fig="res.2030.re_share">36%</span> in 2030 and <span data-fig="res.2034.re_share">38%</span> in 2034, coal falls to <span data-fig="res.2030.coal_share">30%</span> and <span data-fig="res.2034.coal_share">19%</span>, and CO₂ drops to <span data-fig="res.2030.co2">113</span> and <span data-fig="res.2034.co2">97 Mt</span>.</span><span class="t-zh">依經濟部規劃並以每年 <span data-fig="tw.demand_growth">1.7%</span> 成長需求，再生能源在 2030 與 2034 年升至 <span data-fig="res.2030.re_share">36%</span> 與 <span data-fig="res.2034.re_share">38%</span>，燃煤降至 <span data-fig="res.2030.coal_share">30%</span> 與 <span data-fig="res.2034.coal_share">19%</span>，CO₂ 降至 <span data-fig="res.2030.co2">113</span> 與 <span data-fig="res.2034.co2">97 Mt</span>。</span></p>
         <p><span class="t-en">With today's grid kept fixed, the line into Taipei still leaves <span data-fig="res.2030.unserved">0.36</span> and <span data-fig="res.2034.unserved">0.83 TWh</span> unserved; on today's system, 2018 weather lowers unserved demand to <span data-fig="res.w2018.unserved">0.05 TWh</span> because of a lower summer peak.</span><span class="t-zh">在電網維持現狀下，進入台北的線路仍造成 <span data-fig="res.2030.unserved">0.36</span> 與 <span data-fig="res.2034.unserved">0.83 TWh</span> 未供電；以現況系統比較，2018 年氣象因夏季尖峰較低，未供電降至 <span data-fig="res.w2018.unserved">0.05 TWh</span>。</span></p>
+        <p class="region-note" data-note="region-demand"><span class="t-en">The demand per region is being corrected: the model puts too much of it into Taipei. This shortage may become much smaller; that is not tested yet. <a href="data-gaps.html#cmp-regions">Details</a></span><span class="t-zh">各分區的用電正在修正：模型把過多用電放在台北。這項缺電結果可能大幅縮小，但尚未測試。<a href="data-gaps.html#cmp-regions">詳情</a></span></p>
         <p class="summary-links"><span class="t-en">Select any row below to open its full dispatch and grid loading on <a href="results-today.html">Today's system (2013)</a>.</span><span class="t-zh">點選下方任一列，可在<a href="results-today.html">現況系統（2013）</a>頁面查看該情境的完整調度與電網負載。</span></p>
       </article>
 
@@ -93,6 +94,7 @@
           <span class="t-zh">全年 4 小時步長電力調度壓力測試：量化 2018 氣象年變異、極端枯水期水力入流減半，以及將陸域風電容量因數校正至經濟部 28.5% 基準對發電結構與碳排之影響（對應設定檔 <code>config/scenarios/calibrated_onwind.yaml</code>）。</span>
         </p>
         <div id="table-weather-stress" class="table-wrap"></div>
+        <p class="region-note" data-note="region-demand"><span class="t-en">The demand per region is being corrected: the model puts too much of it into Taipei. This shortage may become much smaller; that is not tested yet. <a href="data-gaps.html#cmp-regions">Details</a></span><span class="t-zh">各分區的用電正在修正：模型把過多用電放在台北。這項缺電結果可能大幅縮小，但尚未測試。<a href="data-gaps.html#cmp-regions">詳情</a></span></p>
         <p class="note muted"><span class="t-en">Weather inputs and potentials: <a href="weather-re.html">Weather &amp; RE potential</a>.</span><span class="t-zh">氣象輸入與潛力：<a href="weather-re.html">氣象與再生能源潛力</a>。</span></p>
       </section>
     </main>

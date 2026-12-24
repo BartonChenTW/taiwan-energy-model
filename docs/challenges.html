@@ -7,7 +7,7 @@
     <meta name="title-en" content="Taiwan Energy Challenges" />
     <meta name="title-zh" content="台灣的能源挑戰" />
     <meta name="description" content="The main challenges of Taiwan's electricity system, with official figures and what the model shows." />
-    <link rel="stylesheet" href="assets/site.css?v=a380770f" />
+    <link rel="stylesheet" href="assets/site.css?v=15647fe8" />
     <script src="assets/pages.js?v=3dee9410" defer></script>
     <script data-goatcounter="https://taiwan-energy-system-platform.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </head>
@@ -76,6 +76,7 @@
           <span class="t-zh">2025 年燃氣發電占台灣電力的 <b>47.7%</b>、燃煤 <b>35.3%</b>（總發電量 289.7 TWh），再生能源 <b>13.3%</b>。電網每度電排放 0.467 公斤 CO₂ 當量。以其他電源取代燃煤可以減排，但前提是有足夠的替代電源，以及輸送它們的電網。</span></p>
         <p class="finding"><b><span class="t-en">In the model:</span><span class="t-zh">模型結果：</span></b> <span class="t-en">retiring all coal without replacing it leaves 7.4 TWh of demand unserved; adding 5 GW of gas at the same time brings that back to today's level.</span><span class="t-zh">燃煤全部除役而不補充電源，會有 7.4 TWh 無法供電；同時增加 5 GW 燃氣機組，則回到目前的水準。</span>
           <a href="sandbox.html?coal_retire_frac=1&add_ccgt_GW=5"><span class="t-en">Try it →</span><span class="t-zh">試試看 →</span></a></p>
+          <p class="region-note" data-note="region-demand"><span class="t-en">The demand per region is being corrected: the model puts too much of it into Taipei. This shortage may become much smaller; that is not tested yet. <a href="data-gaps.html#cmp-regions">Details</a></span><span class="t-zh">各分區的用電正在修正：模型把過多用電放在台北。這項缺電結果可能大幅縮小，但尚未測試。<a href="data-gaps.html#cmp-regions">詳情</a></span></p>
         <p class="src"><span class="t-en">Sources:</span><span class="t-zh">來源：</span> <a href="https://data.gov.tw/dataset/16481">Energy Administration, 發電量年資料</a>; <a href="https://data.gov.tw/dataset/8308">能源指標年資料</a> (2025).</p>
       </article>
 
@@ -85,6 +86,7 @@
           <span class="t-zh">台灣最後一部運轉中的反應爐（核三廠二號機）於 2025 年 5 月停機，當年核能僅占發電量 1.1%。是否重啟既有電廠仍是尚未定論的政治議題。重啟可增加低碳電力，且北部兩座電廠靠近台北的用電中心。</span></p>
         <p class="finding"><b><span class="t-en">In the model:</span><span class="t-zh">模型結果：</span></b> <span class="t-en">restarting Chinshan, Kuosheng and Maanshan cuts CO₂ by about 13 Mt a year and removes the Taipei supply shortfall (restart costs not included).</span><span class="t-zh">重啟核一、核二、核三每年約減少 13 Mt CO₂，並消除台北的供電缺口（未含重啟成本）。</span>
           <a href="sandbox.html?nuclear_restart=chinshan,kuosheng,maanshan"><span class="t-en">Try it →</span><span class="t-zh">試試看 →</span></a></p>
+          <p class="region-note" data-note="region-demand"><span class="t-en">The demand per region is being corrected: the model puts too much of it into Taipei. This shortage may become much smaller; that is not tested yet. <a href="data-gaps.html#cmp-regions">Details</a></span><span class="t-zh">各分區的用電正在修正：模型把過多用電放在台北。這項缺電結果可能大幅縮小，但尚未測試。<a href="data-gaps.html#cmp-regions">詳情</a></span></p>
         <p class="src"><span class="t-en">Source:</span><span class="t-zh">來源：</span> <a href="https://data.gov.tw/dataset/16481">Energy Administration, 發電量年資料</a> (2025).</p>
       </article>
 
@@ -94,6 +96,7 @@
           <span class="t-zh">半導體廠與 AI 資料中心推升用電。政府 2025 年的展望預估至 2034 年每年成長 <b>1.7%</b>（高於前十年的 1.23%），夜尖峰負載由 2025 年的 36.9 GW 增至 2034 年的 46.0 GW。2026 年的展望將 2026–2035 年的成長率上修至每年約 <b>2.5%</b>。</span></p>
         <p class="finding"><b><span class="t-en">In the model:</span><span class="t-zh">模型結果：</span></b> <span class="t-en">with today's plants and grid, 10% more demand raises unserved demand from 0.8 to 2.5 TWh.</span><span class="t-zh">以現有電廠與電網，需求增加 10% 會使未供電量由 0.8 TWh 增至 2.5 TWh。</span>
           <a href="sandbox.html?demand_scale=1.1"><span class="t-en">Try it →</span><span class="t-zh">試試看 →</span></a></p>
+          <p class="region-note" data-note="region-demand"><span class="t-en">The demand per region is being corrected: the model puts too much of it into Taipei. This shortage may become much smaller; that is not tested yet. <a href="data-gaps.html#cmp-regions">Details</a></span><span class="t-zh">各分區的用電正在修正：模型把過多用電放在台北。這項缺電結果可能大幅縮小，但尚未測試。<a href="data-gaps.html#cmp-regions">詳情</a></span></p>
         <p class="src"><span class="t-en">Sources:</span><span class="t-zh">來源：</span> <a href="https://data.gov.tw/dataset/16437">MOEA, 全國電力資源供需報告 113年度</a>, Section 3.1, p. 7 and Table 3-2, p. 20; <a href="https://www.moea.gov.tw/Mns/populace/news/News.aspx?kind=1&amp;menu_id=40&amp;news_id=123066">MOEA news release on the 114年度 report</a>.</p>
       </article>
 
@@ -103,6 +106,7 @@
           <span class="t-zh">大部分用電集中在北部的台北一帶，而許多大型電廠位於中南部。電力必須經由少數幾條超高壓輸電走廊往北送，這些走廊的輸送能力限制了整個系統能供應的電力。</span></p>
         <p class="finding"><b><span class="t-en">In the model:</span><span class="t-zh">模型結果：</span></b> <span class="t-en">this is the main bottleneck. In summer the line into Taipei is at its limit while gas plants elsewhere sit idle. Letting lines use their full rating removes the shortfall; so does new supply inside Taipei. The 6-region model simplifies the real grid, so treat this as an indication, not a grid study.</span><span class="t-zh">這是最主要的瓶頸。夏季進入台北的線路達到上限，其他地區的燃氣機組卻閒置。讓線路使用全部額定容量可消除缺口，在台北境內增加電源也可以。6 區域模型簡化了實際電網，此結果僅供參考，並非電網研究。</span>
           <a href="sandbox.html?line_rating=1"><span class="t-en">Try it →</span><span class="t-zh">試試看 →</span></a></p>
+          <p class="region-note" data-note="region-demand"><span class="t-en">The demand per region is being corrected: the model puts too much of it into Taipei. This shortage may become much smaller; that is not tested yet. <a href="data-gaps.html#cmp-regions">Details</a></span><span class="t-zh">各分區的用電正在修正：模型把過多用電放在台北。這項缺電結果可能大幅縮小，但尚未測試。<a href="data-gaps.html#cmp-regions">詳情</a></span></p>
       </article>
 
       <article class="challenge">
