@@ -16,6 +16,7 @@ checks them against the same data and warns when the data no longer supports the
 
 from functools import lru_cache
 from pathlib import Path
+import csv
 import html
 import json
 import re
@@ -29,6 +30,20 @@ FIG_RE = re.compile(r'(<(span|b|strong)\b[^>]*?\bdata-fig="([^"]+)"[^>]*>)([^<]*
 @lru_cache(maxsize=None)
 def data(name):
     return json.loads((DOCS / "data" / f"{name}.json").read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=None)
+def table(name):
+    """A table of data/ (the page Data gaps is built from tables, not from docs/data)."""
+    with open(ROOT / "data" / f"{name}.csv", encoding="utf-8-sig", newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+def cell(name, column, **where):
+    found = [r for r in table(name) if all(r[k] == v for k, v in where.items())]
+    if len(found) != 1:
+        raise KeyError(f"data/{name}.csv: {len(found)} rows for {where}")
+    return float(found[0][column])
 
 
 # ---------- formatting ----------
@@ -164,6 +179,36 @@ def pathway_year(pid, year):
     return next(y for y in p["years"] if y["year"] == year)
 
 
+# ---------- data gaps ----------
+
+BASE = "cases/tw_test2_highs_2013_fullyear_4h_6b_ls__elec_s_6_ec_lv1.0_Co2L-4H"
+SHARES = "model_vs_reality/5_region_demand"
+
+
+def gap_status(status):
+    return str(sum(r["status_en"] == status for r in table("model_gap_table")))
+
+
+def region_share(column, *regions):
+    return num(sum(cell(SHARES, column, region=r) for r in regions), 1) + "%"
+
+
+def coal_real_TWh():
+    return sum(cell("official/moeaea_generation_by_source_annual", f"火力_燃煤_{who}(統計數值)", 西元年="2025")
+               for who in ("台電", "民營電廠")) / 1000
+
+
+def co2_over():
+    """CO2 per kWh generated in the base case, compared with the latest official factor."""
+    b = data(BASE)["summary"]
+    return b["co2_Mt"] / b["generation_TWh"] / ts_latest("grid_emission_factor")["value"] - 1
+
+
+def peak_days(column):
+    steps = [r for r in table("model_vs_reality/2_peak_step") if r["source"] == "reality" and r["step"] == "00-04"]
+    return sum(int(r[column]) for r in steps)
+
+
 PATH = "official_imp"  # "Official options, all imports (no new nuclear)"
 
 
@@ -293,6 +338,25 @@ FIGURES = {
                            "security/index.json levers.lng_stock_days.default (secondary sources, to verify)"),
     "sec.today30_unmet": (lambda: pct(blockade("today", 30)["metrics"]["short_share"]),
                           "security/index.json, today, 30-day full blockade from 1 July: metrics.short_share"),
+    # Data gaps (tables of data/, checked by data/check_gap_table.py)
+    "gap.count": (lambda: str(len(table("model_gap_table"))), "model_gap_table.csv, rows"),
+    "gap.closed": (lambda: gap_status("Closed"), "model_gap_table.csv, status_en Closed"),
+    "gap.partly": (lambda: gap_status("Partly closed"), "model_gap_table.csv, status_en Partly closed"),
+    "gap.open": (lambda: gap_status("Open"), "model_gap_table.csv, status_en Open"),
+    "gap.taipei.model": (lambda: region_share("model_pct", "TW0 1"), "5_region_demand.csv, TW0 1, model_pct"),
+    "gap.taipei.real": (lambda: region_share("real_pct", "TW0 1"), "5_region_demand.csv, TW0 1, real_pct"),
+    "gap.taipei.high": (lambda: region_share("high_pct", "TW0 1"), "5_region_demand.csv, TW0 1, high_pct"),
+    "gap.north.model": (lambda: region_share("model_pct", "TW0 1", "TW0 4"), "5_region_demand.csv, TW0 1 + TW0 4, model_pct"),
+    "gap.north.real": (lambda: region_share("real_pct", "TW0 1", "TW0 4"), "5_region_demand.csv, TW0 1 + TW0 4, real_pct"),
+    "gap.coal.model": (lambda: num(data(BASE)["results"]["energy_TWh"]["coal"], 1, "TWh"), "base case, results.energy_TWh.coal"),
+    "gap.coal.real": (lambda: num(coal_real_TWh(), 1, "TWh"),
+                      "moeaea_generation_by_source_annual.csv, 2025, coal of Taipower and private plants"),
+    "gap.co2.over": (lambda: pct(co2_over()), "base case, co2_Mt over generation_TWh, against grid_emission_factor (latest)"),
+    "gap.unserved": (lambda: num(data(BASE)["summary"]["unserved_GWh"], 1, "GWh"), "base case, summary.unserved_GWh"),
+    "gap.peak.clear": (lambda: str(peak_days("clear_days")), "2_peak_step.csv, reality, clear_days"),
+    "gap.peak.days": (lambda: str(peak_days("clear_days") + peak_days("unclear_days")), "2_peak_step.csv, reality, all days"),
+    "gap.pumped.evening": (lambda: num(cell("model_vs_reality/3_pumped_hydro", "GWh_17_to_22h_pct", units="May to July 2026"), 0) + "%",
+                           "3_pumped_hydro.csv, GWh_17_to_22h_pct"),
     "path.imports": (lambda: num(round(path_imports_TWh(), -1), 0, "TWh"),
                      f"sector_pathway.json pathways[{PATH}] 2050 imports_TWh, sum, rounded to 10"),
 }

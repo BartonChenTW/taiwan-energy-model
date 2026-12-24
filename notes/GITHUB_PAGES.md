@@ -25,6 +25,7 @@ The site entry point is `docs/index.html`, the landing page. The pages, by menu 
 | The model | Grid & regions (OSM → 6 regions, corridors vs transfer margins, 345 kV cutsets, OSM explorers) | `docs/model-grid.html` | `assets/grid.js` |
 | The model | Weather & RE potential (ERA5 2013/2018, wind roses, Dunkelflaute, 5-carrier potential, checks against Taiwan data) | `docs/weather-re.html` | `assets/weather-re.js` |
 | The model | Validation (PyPSA-Earth default vs Taiwan data & actual mix) | `docs/validation.html` | `assets/app.js` |
+| The model | Data gaps (gap table, five comparisons of the base case with real data; charts and table written by `viewer/gap_page.py`, checked by `viewer/check_gap_page.py`) | `docs/data-gaps.html` | `assets/pages.js` |
 | Results | Overview: key messages, cards | `docs/results.html` | `assets/pages.js` |
 | Results | Today's system (2013) (old `index.html?case=...` and `dashboard.html?case=...` redirect here) | `docs/results-today.html` | `assets/app.js` |
 | Results | 2030 / 2034 plans (weather years, official MOEA scenarios, weather stress tests) | `docs/results-plans.html` | `assets/app.js`, `assets/weather-re.js` |

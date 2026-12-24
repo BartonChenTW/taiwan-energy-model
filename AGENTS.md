@@ -103,6 +103,7 @@ $PY -m pytest sandbox/test_levers.py -q
 
 - **Refresh the data:** `$PY viewer/export_dashboard_data.py` reads the model folder's results and writes `docs/data/`. It also stamps asset versions.
 - **Unchanged regenerated files:** the exporter rewrites files whose only change is the timestamp. Commit only files whose content changed; `notes/GITHUB_PAGES.md` has the details.
+- **Data gaps page:** `viewer/gap_page.py` writes its table and charts from `data/model_gap_table.csv` and `data/model_vs_reality/` (`stamp_assets.py` runs it). After a change run `$PY viewer/check_gap_page.py`.
 - **Public:** everything in `docs/data/` is public.
 - **Navigation:** the menu comes from `viewer/site_nav.py` (`NAV`); do not edit it in the pages. The site has three sections (Taiwan data, The model, Results), and every page section carries a `data-layer` tag. The plan is in `notes/WEBSITE_RESTRUCTURE_PLAN.md`.
 - **Headline figures:** the numbers on Home and the landing pages (`data.html`, `model.html`, `results.html`) are written from `docs/data/` by `viewer/site_figures.py` (`<span data-fig="key">`); do not type them. `$PY viewer/site_figures.py --list` shows each value and its source.

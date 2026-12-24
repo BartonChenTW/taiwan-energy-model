@@ -570,3 +570,69 @@ details.panel[open] > summary { margin-bottom: 10px; }
   .topbar { position: static; }
   html { scroll-padding-top: 12px; }
 }
+
+/* ---------- Data gaps (viewer/gap_page.py) ---------- */
+.gap-page dl.kv dt { font-weight: 600; color: var(--ink); }
+.gap-page .summary-box dl.kv { grid-template-columns: max-content minmax(0, 1fr); line-height: 1.55; }
+.gap-page .summary-box .note { margin-top: 10px; font-size: 13px; color: var(--ink-2); }
+
+/* One comparison: chart on the left, what it means on the right. */
+.gap-cmp { display: grid; grid-template-columns: minmax(0, 720px) minmax(0, 1fr); gap: 8px 28px; align-items: start; }
+.gap-chart { margin: 0; }
+.gap-chart svg { display: block; width: 100%; height: auto; font-family: var(--font); }
+.gap-chart svg.narrow { display: none; max-width: 440px; }
+.gap-chart .hit { fill: transparent; }
+.gap-chart .hit:hover { fill: var(--wash); }
+.gap-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 8px; font-size: 12.5px; color: var(--ink-2); }
+.gap-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.gap-legend i { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.gap-chart table { width: auto; min-width: min(100%, 420px); }
+.gap-say { padding-top: 26px; }
+.gap-say p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.6; }
+.gap-say b { display: block; font-size: 12.5px; color: var(--ink-2); }
+
+/* The table: a row opens on click or Enter. */
+.gap-table { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: hidden; font-size: 14px; }
+.gap-row { margin: 0; font-size: inherit; border-top: 1px solid var(--border); }
+.gap-head { border-top: 0; font-weight: 600; font-size: 12.5px; color: var(--ink-2); }
+.gap-row > summary, .gap-head > div { display: grid; grid-template-columns: 14px 190px minmax(0, 1fr) 132px 92px; gap: 4px 14px;
+  align-items: start; padding: 12px 14px; color: var(--ink); line-height: 1.5; list-style: none; }
+.gap-head > div { color: var(--ink-2); padding: 9px 14px; }
+.gap-head > div::before { content: ""; }
+.gap-row > summary::-webkit-details-marker { display: none; }
+.gap-row > summary::before { content: ""; width: 7px; height: 7px; margin-top: 6px; border: solid var(--ink-2); border-width: 0 2px 2px 0;
+  transform: rotate(-45deg); transition: transform 0.12s; }
+.gap-row[open] > summary::before { transform: rotate(45deg); }
+.gap-row > summary:hover { background: var(--wash); }
+.gap-row > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; border-radius: 6px; }
+.gap-part { font-weight: 600; }
+.gap-text { color: var(--ink-2); }
+.gap-status, .gap-effect { white-space: nowrap; }
+.gap-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.gap-dots { display: inline-flex; gap: 3px; margin-right: 3px; vertical-align: 1px; }
+.gap-dots i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--accent); }
+.gap-dots i.on { background: var(--accent); }
+.gap-row > dl.kv { padding: 4px 16px 18px 42px; grid-template-columns: 190px minmax(0, 1fr); max-width: 980px; gap: 10px 14px; line-height: 1.55; }
+.gap-row code { font-size: 12.5px; overflow-wrap: anywhere; }
+.gap-links, .gap-sources { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.gap-links .chip, .gap-sources .chip { font-size: 11.5px; margin-left: 4px; text-decoration: none; color: var(--ink-2); }
+.gap-links a.chip, .gap-sources a.chip { text-decoration: underline; text-decoration-color: var(--axis); text-underline-offset: 2px; }
+.gap-sources { font-size: 13.5px; margin-bottom: 14px; }
+
+@media (max-width: 1000px) {
+  .gap-cmp { grid-template-columns: minmax(0, 1fr); }
+  .gap-say { padding-top: 4px; }
+}
+@media (max-width: 760px) {
+  .gap-page .summary-box dl.kv { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .gap-page .summary-box dl.kv dd { margin-bottom: 8px; }
+  .gap-chart svg.wide { display: none; }
+  .gap-chart svg.narrow { display: block; }
+  .gap-head { display: none; }
+  .gap-row:nth-child(2) { border-top: 0; }
+  .gap-row > summary { grid-template-columns: 14px minmax(0, 1fr); }
+  .gap-row > summary > :not(.gap-part) { grid-column: 2; }
+  .gap-label { position: static; width: auto; height: auto; clip-path: none; color: var(--ink-2); font-size: 12.5px; }
+  .gap-row > dl.kv { grid-template-columns: minmax(0, 1fr); padding: 2px 14px 16px 42px; gap: 2px; }
+  .gap-row > dl.kv dd { margin-bottom: 10px; }
+}

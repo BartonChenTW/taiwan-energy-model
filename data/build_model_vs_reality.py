@@ -523,19 +523,26 @@ def region_demand(case):
 
 
 # ---- charts: plain SVG, one per comparison and language ----------------------------------------
+# The same functions draw the files in data/model_vs_reality/ and the charts of docs/data-gaps.html.
+# With web="wide" or web="narrow" (phones) a function returns the Chart instead of writing a file:
+# the page shows its title, legend and sources as text around the plot (viewer/gap_page.py).
 
 INK, SOFT, GRID, AXIS = "#191919", "#666666", "#e4e4e4", "#b8b8b8"
 REAL, MODEL, AQUA, YELLOW, PINK = "#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"
+ON_BLUE, ON_FILL = "#ffffff", "#000000"     # text on a bar: in the files, on the website (both modes)
+FONT = "system-ui, -apple-system, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif"
+NARROW = 330                                # width of the drawings for phones
 
 
 class Chart:
-    def __init__(self, title, sub, height, source, width=720):
-        self.w, self.h, self.items = width, height, []
-        self.text(24, 30, title, size=17, weight=600)
-        self.text(24, 51, sub, color=SOFT)
-        for i, part in enumerate(source):
-            self.text(24, height - 14 - 16 * (len(source) - 1 - i), part, color=SOFT, size=11)
-        self.title = title
+    def __init__(self, title, sub, height, source, width=720, web=None):
+        self.w, self.h, self.items, self.web = NARROW if web == "narrow" else width, height, [], web
+        self.title, self.sub, self.source, self.entries = title, sub, source, []
+        if not web:
+            self.text(24, 30, title, size=17, weight=600)
+            self.text(24, 51, sub, color=SOFT)
+            for i, part in enumerate(source):
+                self.text(24, height - 14 - 16 * (len(source) - 1 - i), part, color=SOFT, size=11)
 
     def text(self, x, y, s, color=INK, size=13, anchor="start", weight=400):
         s = str(s).replace("&", "&amp;").replace("<", "&lt;")
@@ -560,21 +567,32 @@ class Chart:
             d = f"M{x:.1f},{y:.1f}h{w:.1f}v{h:.1f}h{-w:.1f}z"
         self.items.append(f'<path d="{d}" fill="{color}"/>')
 
+    def hover(self, x, y, w, h, s):
+        """On the website: an invisible area, larger than the mark, with a tooltip."""
+        if self.web:
+            s = s.replace("&", "&amp;").replace("<", "&lt;")
+            self.items.append(f'<rect class="hit" x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}"><title>{s}</title></rect>')
+
     def legend(self, x, y, entries):
-        for label, color in entries:
+        self.entries = entries
+        for label, color in [] if self.web else entries:
             self.items.append(f'<rect x="{x:.1f}" y="{y - 10:.1f}" width="12" height="12" rx="3" fill="{color}"/>')
             self.text(x + 18, y, label, color=SOFT, size=12)
             x += 18 + 20 + sum(12 if ord(c) > 0x2E80 else 6.5 for c in label)
 
-    def write(self, name):
+    def done(self, name, top, bottom):
+        """Write the file; for the website return the chart, cut to the plot between two heights."""
+        if self.web:
+            self.view = f"0 {top} {self.w} {bottom - top}"
+            return self
         head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" width="{self.w}" height="{self.h}" role="img" '
-                f'aria-label="{self.title}" font-family="system-ui, -apple-system, \'Segoe UI\', \'Noto Sans TC\', \'Microsoft JhengHei\', sans-serif">')
+                f'aria-label="{self.title}" font-family="{FONT}">')
         body = "\n".join([head, f'<rect width="{self.w}" height="{self.h}" fill="#ffffff"/>', *self.items, "</svg>"])
         (OUT / name).write_text(body + "\n", encoding="utf-8", newline="\n")
 
 
-def chart_plants(use, lang):
-    zh = lang == "zh"
+def chart_plants(use, lang, web=None):
+    zh, small = lang == "zh", web == "narrow"
     pick = lambda **k: use[(use[list(k)] == pd.Series(k)).all(axis=1)].iloc[0]  # noqa: E731
     bars = [("模型：全年" if zh else "Model: whole year", pick(type="coal", plants="model base case"), True),
             ("2025 年，每日尖峰" if zh else "2025, at the daily peak", pick(type="coal", period="2025", plants="all coal plants of the model"), False),
@@ -583,51 +601,63 @@ def chart_plants(use, lang):
     c = Chart("模型中燃煤電廠全年滿載，實際上沒有" if zh else "Coal runs at full power all year in the model, but not in reality",
               "燃煤電廠裝置容量的使用情形（%）" if zh else "Use of the coal plants' capacity, %", 330,
               ["資料：台電開放資料 19995、33581、35393（政府資料開放授權 v1）；基準情境 Test 2。每日尖峰的出力高於全日平均。"] if zh else
-              ["Data: Taipower open data 19995, 33581, 35393 (Government Open Data License v1); base case Test 2.", "Output at the daily peak is higher than the average over the day."])
+              ["Data: Taipower open data 19995, 33581, 35393 (Government Open Data License v1); base case Test 2.", "Output at the daily peak is higher than the average over the day."], web=web)
     labels = (["發電", "未達滿載", "停機，未列入大修", "停機，大修中"] if zh else ["Output", "Running below full power", "Off, no overhaul listed", "Off, overhaul"])
     c.legend(24, 82, [(labels[0], REAL), *zip(labels[1:], (AQUA, YELLOW, PINK))])
-    x0, scale = 230, 4.5
+    if web:
+        c.entries.insert(1, ("發電，模型" if zh else "Output, model", MODEL))
+    x0, scale, pitch = (1, 2.95, 62) if small else (230, 4.5, 52)
     for i, (label, row, model) in enumerate(bars):
-        y = 112 + i * 52
-        c.text(x0 - 12, y + 19, label, anchor="end")
+        y = 112 + i * pitch
+        if small:
+            c.text(x0, y - 7, label)
+        else:
+            c.text(x0 - 12, y + 19, label, anchor="end")
         x = x0
-        for part, color in zip(SPLIT, (MODEL if model else REAL, AQUA, YELLOW, PINK)):
+        for part, name, color in zip(SPLIT, labels, (MODEL if model else REAL, AQUA, YELLOW, PINK)):
             v = row[f"{part}_pct"]
             if v > 0.05:
                 c.bar(x, y, max(v * scale - 2, 1), 28, color)
                 wide = v >= 5
-                c.text(x + 7 if wide else x + v * scale + 3, y + 19, f"{v:.0f}%", color="#ffffff" if color == REAL else INK, weight=600)
+                ink = (ON_FILL if web else ON_BLUE if color == REAL else INK) if wide else INK
+                if small and wide:
+                    c.text(x + (v * scale - 2) / 2, y + 19, f"{v:.0f}%", color=ink, size=12, anchor="middle", weight=600)
+                else:
+                    c.text(x + 7 if wide else x + v * scale + 3, y + 19, f"{v:.0f}%", color=ink, weight=600)
+                c.hover(x, y - 4, max(v * scale, 14), 36, f"{label}: {name} {v:.1f}%")
                 x += v * scale
-    c.line(x0, 104, x0, 252, AXIS)
-    c.write(f"chart_1_coal_{lang}.svg")
+    c.line(x0, 104, x0, 252 if not small else 268, AXIS)
+    return c.done(f"chart_1_coal_{lang}.svg", 90 if small else 100, 270 if small else 256)
 
 
-def chart_peak(steps, lang):
-    zh = lang == "zh"
+def chart_peak(steps, lang, web=None):
+    zh, small = lang == "zh", web == "narrow"
     n = steps[steps.source == "reality"].groupby("day").clear_days.first()
     c = Chart("實際上週日的尖峰在晚上，模型則在下午" if zh else "Real Sundays peak in the evening; in the model they peak in the afternoon",
               "每日尖峰落在各時段的日數比例（%），5–7 月，台灣時間" if zh else "Share of days with the daily peak in each 4-hour step, %, May to July, Taiwan time", 350,
               [f"實際：2026 年，由台電開放資料 19995 與 37331 推算（政府資料開放授權 v1）；可判定的日數：平日 {n['weekday']}、週六 {n['Saturday']}、週日 {n['Sunday']}。",
                "模型：基準情境 Test 2，2013 年。"] if zh else
               ["Reality: 2026, derived from Taipower open data 19995 and 37331 (Government Open Data License v1); days with a clear result:",
-               f"{n['weekday']} weekdays, {n['Saturday']} Saturdays, {n['Sunday']} Sundays. Model: base case Test 2, 2013."])
+               f"{n['weekday']} weekdays, {n['Saturday']} Saturdays, {n['Sunday']} Sundays. Model: base case Test 2, 2013."], web=web)
     c.legend(24, 82, [("實際" if zh else "Reality", REAL), ("模型" if zh else "Model", MODEL)])
     for j, (day, label) in enumerate((("weekday", "平日" if zh else "Weekdays"), ("Saturday", "週六" if zh else "Saturdays"), ("Sunday", "週日" if zh else "Sundays"))):
-        x0, base, tall = 52 + j * 222, 270, 1.4
-        c.text(x0, 112, label, weight=600)
+        # side by side; one below the other on phones
+        x0, base, tall, pitch, width = (32, 222 + j * 168, 0.95, 73, 26) if small else (52 + j * 222, 270, 1.4, 51, 17)
+        c.text(x0, base - 100 * tall - 18, label, weight=600)
         for v in (0, 50, 100):
-            c.line(x0, base - v * tall, x0 + 204, base - v * tall, AXIS if v == 0 else GRID)
-            if j == 0:
+            c.line(x0, base - v * tall, x0 + 4 * pitch, base - v * tall, AXIS if v == 0 else GRID)
+            if j == 0 or small:
                 c.text(x0 - 8, base - v * tall + 4, v, color=SOFT, size=11, anchor="end")
         for i, step in enumerate(BLOCKS[2:]):
             for k, (who, color) in enumerate((("reality", REAL), ("model", MODEL))):
                 v = steps[(steps.source == who) & (steps.day == day) & (steps.step == step)].share_pct.iloc[0]
+                x = x0 + (pitch - 2 * width - 3) / 2 + i * pitch + k * (width + 2)
                 if v > 0:
-                    x = x0 + 7 + i * 51 + k * 19
-                    c.bar(x, base - v * tall, 17, v * tall, color, "top")
-                    c.text(x + 8.5, base - v * tall - 5, f"{v:.0f}", size=11, anchor="middle")
-            c.text(x0 + 25 + i * 51, base + 17, step, color=SOFT, size=11, anchor="middle")
-    c.write(f"chart_2_peak_time_{lang}.svg")
+                    c.bar(x, base - v * tall, width, v * tall, color, "top")
+                    c.text(x + width / 2, base - v * tall - 5, f"{v:.0f}", size=11, anchor="middle")
+                c.hover(x, base - 100 * tall, width + 1, 100 * tall, f"{label}, {step}: {c.entries[k][0]} {v:.0f}%")
+            c.text(x0 + pitch // 2 + i * pitch, base + 17, step, color=SOFT, size=11, anchor="middle")
+    return c.done(f"chart_2_peak_time_{lang}.svg", 94, 582 if small else 294)
 
 
 def hour_axis(c, x0, step, y):
@@ -635,71 +665,85 @@ def hour_axis(c, x0, step, y):
         c.text(x0 + h * step, y, f"{h:02d}:00", color=SOFT, size=11, anchor="middle")
 
 
-def chart_pumped(hours, lang):
-    zh = lang == "zh"
+def chart_pumped(hours, lang, web=None):
+    zh, small = lang == "zh", web == "narrow"
     v = hours["May to July 2026"]
     c = Chart("抽蓄水力實際上主要在傍晚發電，模型中從未運轉" if zh else "Real pumped hydro runs mostly in the evening; the model never uses it",
               "抽蓄水力平均發電（GW），2026 年 5–7 月，台灣時間" if zh else "Average output of pumped hydro, GW, May to July 2026, Taiwan time", 340,
               ["資料：台電開放資料 37331（政府資料開放授權 v1）；基準情境 Test 2。資料不含抽水用電，也沒有電池。"] if zh else
-              ["Data: Taipower open data 37331 (Government Open Data License v1); base case Test 2.", "The file has no pumping and no batteries."])
-    x0, base, tall, step = 52, 270, 160, 26.5
+              ["Data: Taipower open data 37331 (Government Open Data License v1); base case Test 2.", "The file has no pumping and no batteries."], web=web)
+    x0, base, tall, step, gap = (32, 270, 150, 11.7, 1.5) if small else (52, 270, 160, 26.5, 3)
     for g in (0, 0.5, 1.0):
         c.line(x0, base - g * tall, x0 + 24 * step, base - g * tall, AXIS if g == 0 else GRID)
         c.text(x0 - 8, base - g * tall + 4, f"{g:.1f}", color=SOFT, size=11, anchor="end")
     for h, y in enumerate(v):
         if y * tall >= 0.5:
-            c.bar(x0 + h * step + 3, base - y * tall, step - 6, y * tall, REAL, "top")
+            c.bar(x0 + h * step + gap, base - y * tall, step - 2 * gap, y * tall, REAL, "top")
+        c.hover(x0 + h * step, base - 1.1 * tall, step, 1.1 * tall, f"{h:02d}:00–{h + 1:02d}:00: {y:.2f} GW")
     top = int(v.idxmax())
     c.text(x0 + (top + 0.5) * step, base - v.max() * tall - 6, f"{v.max():.2f}", size=12, anchor="middle", weight=600)
     c.line(x0, base, x0 + 24 * step, base, MODEL, 2)
     c.legend(24, 82, [("實際" if zh else "Reality", REAL), ("模型：全年為 0" if zh else "Model: 0 all year", MODEL)])
     hour_axis(c, x0, step, base + 18)
-    c.write(f"chart_3_pumped_hydro_{lang}.svg")
+    return c.done(f"chart_3_pumped_hydro_{lang}.svg", 96, 295)
 
 
-def chart_flow(hours, model, lang):
-    zh = lang == "zh"
+def chart_flow(hours, model, lang, web=None):
+    zh, small = lang == "zh", web == "narrow"
     c = Chart("實際上電力白天往北、夜間往南" if zh else "Real power flows north by day and south by night",
               "中部送往北部的平均潮流（GW），台灣時間；負值為由北往中" if zh else "Average flow from the centre to the north, GW, Taiwan time; below zero: from north to centre", 380,
               ["資料：台電開放資料 37326（政府資料開放授權 v1），2024 年 5 月至 2026 年 4 月共 18 個月取自 Internet Archive 副本；基準情境 Test 2。",
                "模型的北部含新竹全區；台電以新竹縣鳳山溪為界。"] if zh else
               ["Data: Taipower open data 37326 (Government Open Data License v1); 18 earlier months (May 2024 to April 2026) from Internet Archive copies.",
-               "Model: base case Test 2, average over the year. Its north contains all of Hsinchu; Taipower's ends at the Fengshan river."])
-    x0, zero, tall, step = 52, 175, 46, 22.5
+               "Model: base case Test 2, average over the year. Its north contains all of Hsinchu; Taipower's ends at the Fengshan river."], web=web)
+    x0, zero, tall, step = (32, 175, 46, 11.7) if small else (52, 175, 46, 22.5)
     for g in (-2, -1, 0, 1):
         c.line(x0, zero - g * tall, x0 + 24 * step, zero - g * tall, AXIS if g == 0 else GRID)
         c.text(x0 - 8, zero - g * tall + 4, f"{g}", color=SOFT, size=11, anchor="end")
-    c.line(x0, zero - model / 1000 * tall, x0 + 24 * step, zero - model / 1000 * tall, SOFT, 1.5, "6 4")
-    end = x0 + 24 * step + 8
-    c.text(end, zero - model / 1000 * tall + 4, f"模型平均 {model / 1000:.1f}".replace("-", "−") if zh else f"Model, {model / 1000:.1f}".replace("-", "−"), color=SOFT, size=12)
+    y = zero - model / 1000 * tall
+    c.line(x0, y, x0 + 24 * step, y, SOFT, 1.5, "6 4")
+    label = (f"模型平均 {model / 1000:.1f}" if zh else f"Model, {model / 1000:.1f}").replace("-", "−")
+    if small:                               # under the line, in the free space at midday
+        c.text(x0 + 13 * step, y + 16, label, color=SOFT, size=12, anchor="middle")
+    else:
+        c.text(x0 + 24 * step + 8, y + 4, label, color=SOFT, size=12)
     names = {"2026-05 to 2026-07": ("2026 年 5–7 月" if zh else "May–July 2026", REAL), "earlier months": ("之前 18 個月" if zh else "18 earlier months", AQUA)}
-    for k, (label, color) in names.items():
+    for k, (_, color) in names.items():
         c.path([(x0 + (h + 0.5) * step, zero - y / 1000 * tall) for h, y in enumerate(hours[k])], color)
+    for h in range(24):
+        values = "; ".join(f"{name} {hours[k][h] / 1000:.1f} GW" for k, (name, _) in names.items())
+        c.hover(x0 + h * step, zero - 1.5 * tall, step, 4.1 * tall, f"{h:02d}:00–{h + 1:02d}:00: {values}".replace("-", "−"))
     c.legend(24, 82, list(names.values()))
     hour_axis(c, x0, step, 300)
-    c.write(f"chart_4_flow_{lang}.svg")
+    return c.done(f"chart_4_flow_{lang}.svg", 104, 306)
 
 
-def chart_regions(t, lang):
-    zh = lang == "zh"
+def chart_regions(t, lang, web=None):
+    zh, small = lang == "zh", web == "narrow"
     c = Chart("模型把過多用電放在台北" if zh else "The model puts too much demand in Taipei",
               "各模型區域占全年用電比例（%）" if zh else "Share of yearly demand per model region, %", 400,
               ["資料：台電開放資料 14135（政府資料開放授權 v1），2025 年；鄉鎮座標：GeoNames（CC BY 4.0）；基準情境 Test 2。",
                "細線：區界 5 公里內的鄉鎮改列鄰區時的範圍。不含澎湖、金門、連江。"] if zh else
               ["Data: Taipower open data 14135 (Government Open Data License v1), 2025; coordinates: GeoNames (CC BY 4.0); base case Test 2.",
-               "Thin line: range if townships within 5 km of a border belonged to the other side. Without Penghu, Kinmen and Lienchiang."])
+               "Thin line: range if townships within 5 km of a border belonged to the other side. Without Penghu, Kinmen and Lienchiang."], web=web)
     c.legend(24, 82, [("實際" if zh else "Reality", REAL), ("模型" if zh else "Model", MODEL)])
-    x0, scale = 190, 12.5
+    x0, scale, pitch, first = (1, 8.3, 62, 120) if small else (190, 12.5, 42, 102)
     for i, r in enumerate(t.sort_values("model_pct", ascending=False).itertuples()):
-        y = 102 + i * 42
-        c.text(x0 - 12, y + 20, r.name_zh if zh else r.name, anchor="end")
+        y, name = first + i * pitch, r.name_zh if zh else r.name
+        if small:
+            c.text(x0, y - 7, name)
+        else:
+            c.text(x0 - 12, y + 20, name, anchor="end")
         c.bar(x0, y, r.real_pct * scale, 14, REAL, "right")
         c.line(x0 + r.low_pct * scale, y + 7, x0 + r.high_pct * scale, y + 7, INK, 1)
         c.text(x0 + max(r.real_pct, r.high_pct) * scale + 8, y + 11, f"{r.real_pct:.1f}", size=12)
         c.bar(x0, y + 16, r.model_pct * scale, 14, MODEL, "right")
         c.text(x0 + r.model_pct * scale + 8, y + 27, f"{r.model_pct:.1f}", size=12)
-    c.line(x0, 96, x0, 350, AXIS)
-    c.write(f"chart_5_regions_{lang}.svg")
+        c.hover(x0, y - 2, 36 * scale, 17, f"{name}: {c.entries[0][0]} {r.real_pct:.1f}% ({r.low_pct:.1f}–{r.high_pct:.1f})")
+        c.hover(x0, y + 15, 36 * scale, 17, f"{name}: {c.entries[1][0]} {r.model_pct:.1f}%")
+    end = first + 6 * pitch
+    c.line(x0, 96 if not small else first - 2, x0, 350 if not small else end - 26, AXIS)
+    return c.done(f"chart_5_regions_{lang}.svg", 94, end - 22 if small else 354)
 
 
 def main():

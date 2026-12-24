@@ -2,7 +2,8 @@
 Stamp the website's CSS/JS links with a hash of their content (cache busting),
 and inject/update the website version number (vX.Y.Z / tem-vX.Y.Z) and project
 log/todo links in every page's eyebrow, top toolbar, and footer. It first writes the
-navigation from viewer/site_nav.py into every page, and the headline figures from
+navigation from viewer/site_nav.py into every page, the charts and the table of
+docs/data-gaps.html (viewer/gap_page.py), and the headline figures from
 viewer/site_figures.py (computed from docs/data) into Home and the section landing pages.
 
 Run before publishing (the exporter runs it too):
@@ -50,13 +51,15 @@ def repo_version(root=ROOT) -> str:
 
 
 def stamp(docs=DOCS):
-    # Navigation first (one definition in site_nav.py), then the headline figures of Home and the
-    # section landing pages (site_figures.py, from docs/data), then version stamps.
+    # Navigation first (one definition in site_nav.py), then the charts and the table of the page
+    # Data gaps (gap_page.py, from data/), then the headline figures of Home and the section
+    # landing pages (site_figures.py, from docs/data), then version stamps.
+    from gap_page import apply as apply_gaps
     from site_nav import apply as apply_nav
     from site_figures import apply as apply_figures
 
     changed = apply_nav(docs)
-    changed += [name for name in apply_figures(docs) if name not in changed]
+    changed += [name for name in apply_gaps(docs) + apply_figures(docs) if name not in changed]
     versions = {}
     ver = repo_version()
     ver_num = ver[4:] if ver.startswith("tem-v") else ver

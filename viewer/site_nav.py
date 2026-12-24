@@ -68,6 +68,7 @@ NAV = [
         Link("model-grid.html", "Grid & regions", "電網與分區"),
         Link("weather-re.html", "Weather & RE potential", "氣象與再生能源潛力"),
         Link("validation.html", "Validation", "模型驗證"),
+        Link("data-gaps.html", "Data gaps", "資料缺口"),
     ]),
     Section("results", "Results", "模擬結果", "result", [
         Link("results.html", "Overview", "總覽"),

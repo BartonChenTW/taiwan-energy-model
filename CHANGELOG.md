@@ -5,6 +5,12 @@ Release tags for this repository use the `tem-vX.Y.Z` prefix (to remain distinct
 
 ## [Unreleased]
 
+### Added
+- **Website page Data gaps (`docs/data-gaps.html`, section The model):** the gap table with 18 parts of the
+  model, the three most important gaps, and five comparisons of the base case with Taipower's open data.
+  `viewer/gap_page.py` writes the table and the charts from `data/model_gap_table.csv` and
+  `data/model_vs_reality/`; `viewer/check_gap_page.py` compares every number on the page with these files.
+
 ### Fixed
 - **Contradictions between notes, data and website** (list with sources: `notes/log.md`, 2026-12-24):
   - Line into Taipei: 9,749 MW usable in the 6-region model everywhere; the note with 2,137 MW was wrong
