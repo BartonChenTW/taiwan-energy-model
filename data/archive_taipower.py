@@ -44,7 +44,7 @@ CLIENT = "open-data-archive/1.0"
 RUN_LIMIT = 45 * 60    # seconds for all downloads together
 TRY_LIMIT = 5 * 60     # seconds for one try of one file, plus the time for its announced size at MIN_SPEED
 MIN_SPEED = 200_000    # bytes per second; gives the 196 MB file 21 minutes
-# From GitHub, 4 of 10 connections got no answer in the tests of 24 December 2026; the others answered within 1 s.
+# From GitHub, 7 of 18 connections got no answer in the tests of 24 December 2026; the others answered within 1 s.
 SILENCE = 30           # seconds without any answer
 PAUSES = (10, 60, 180, 300)  # seconds before the 2nd to 5th try
 

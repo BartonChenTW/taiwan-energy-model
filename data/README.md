@@ -241,7 +241,8 @@ saves five datasets (37331, 37326, 19995, 35393, 8931) month by month, without c
 `taipower-data`. The README there explains how to read them.
 
 - **A dataset fails:** the run ends as failed and its summary gives the reason. Nothing was stored for this dataset;
-  the others are saved. Start the workflow again by hand. There are about three months to do so.
+  the others are saved. The next run tries again, 15 or 16 days later (13 in February); you can also start one by
+  hand. A month of the 10-minute files is online for about three months, so six runs in a row must fail to lose it.
 - **"Looks wrong":** the file is complete, but for example half of the units are gone. Look at it. If it is right,
   start the workflow by hand and enter the dataset under "accept".
 - **Another place for the data:** change only the steps "Get the store" and "Save the store" in
