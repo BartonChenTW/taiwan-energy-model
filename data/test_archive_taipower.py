@@ -331,6 +331,12 @@ def test_damaged_or_unlisted_files_are_reported(server, tmp_path):
     report, ok = a.update(tmp_path)
     assert not ok and "37331: FAILED, nothing stored: OSError: stored file is damaged" in report
     assert path.read_bytes() == damaged  # reported, not repaired silently
+    # a problem with one month leaves no file of another month behind
+    server["d006010/001.json"] = ten_minutes(["2026-05", "2026-06"], change={7: "1.0", 9000: "1.0"})
+    shutil.copy(good / "37331/2026-05.csv.gz", path)
+    (tmp_path / "37331/2026-06.csv.gz").write_bytes(damaged)
+    assert "37331: FAILED, nothing stored" in a.update(tmp_path)[0]
+    assert not list(tmp_path.glob("37331/*_v2*"))
     # a file that is there but not in the list is never overwritten
     (good / "files.csv").write_text("", encoding="utf-8")
     before = contents(good)

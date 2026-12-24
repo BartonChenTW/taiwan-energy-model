@@ -150,7 +150,8 @@ def explain(e: Exception) -> str:
     if isinstance(e, (Strange, CutOff, TooSlow)):
         return str(e)
     if isinstance(e, urllib.error.HTTPError):
-        return {403: "access refused", 404: "file not found"}.get(e.code, "server error") + f" (HTTP {e.code})"
+        reasons = {403: "access refused", 404: "file not found"}
+        return reasons.get(e.code, "server error" if e.code >= 500 else "request refused") + f" (HTTP {e.code})"
     if isinstance(e, TimeoutError) or isinstance(getattr(e, "reason", None), TimeoutError):
         return "no answer in time"
     return f"{type(e).__name__}: {e}"
@@ -398,7 +399,7 @@ def implausible(dataset: str, months: dict[str, Month], stored: list[dict]) -> s
 
 def save(store: Path, dataset: str, months: dict[str, Month], record: dict) -> list[tuple[str, str, str]]:
     """Store what is new. Returns (month, "new" | "changed" | "unchanged", explanation) for each month."""
-    result, new_entries = [], []
+    result, new = [], []
     stored = read_list(store)
     same = DATASETS[dataset].content
     for month, m in sorted(months.items()):
@@ -415,24 +416,25 @@ def save(store: Path, dataset: str, months: dict[str, Month], record: dict) -> l
                 + ("_internet-archive" if record["copy_from"] == INTERNET_ARCHIVE else "")
                 + DATASETS[dataset].ending + ".gz")
         packed = gzip.compress(m.data, 9, mtime=0)
-        (store / dataset).mkdir(parents=True, exist_ok=True)
-        with open(store / name, "xb") as f:  # x: never overwrites
-            f.write(packed)
+        if gzip.decompress(packed) != m.data or (store / name).exists():
+            raise OSError(f"{name} cannot be read back, or is there without being in the list")
         entry = {**record, "dataset": dataset, "month": month, "version": version, "file": name,
                  "period_from": m.period_from, "period_to": m.period_to, "values": m.values, "series": m.series,
                  "missing": m.missing, "bytes": len(packed), "sha256": hashlib.sha256(packed).hexdigest(),
                  "note": "; ".join(filter(None, [record["note"], m.note, changes if versions else ""]))}
-        if read_stored(store, entry) != m.data:
-            raise OSError(f"{name} could not be read back")
-        new_entries.append(entry)
+        new.append((entry, packed))
         result.append((month, "changed", changes) if versions else (month, "new", ""))
-    if new_entries:
+    if new:  # written only now, so that a problem with one month leaves nothing behind
+        (store / dataset).mkdir(parents=True, exist_ok=True)
+        for entry, packed in new:
+            with open(store / entry["file"], "xb") as f:  # x: never overwrites
+                f.write(packed)
         is_new = not (store / LIST).exists()
         with open(store / LIST, "a", encoding="utf-8", newline="") as f:  # a: earlier lines stay as they are
             writer = csv.DictWriter(f, COLUMNS, lineterminator="\n")
             if is_new:
                 writer.writeheader()
-            writer.writerows(new_entries)
+            writer.writerows(entry for entry, _ in new)
     return result
 
 
