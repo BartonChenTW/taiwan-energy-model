@@ -167,7 +167,7 @@ select {
 }
 .muted { color: var(--muted); font-size: 13px; }
 .sub { margin: 2px 0 10px; color: var(--ink-2); font-size: 13px; }
-.note { margin: 10px 0 4px; color: var(--ink-2); font-size: 13px; line-height: 1.55; }
+.note { margin: 10px 0 4px; color: var(--ink-2); font-size: 13px; line-height: 1.55; overflow-wrap: break-word; }
 
 .status-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
 .status {
