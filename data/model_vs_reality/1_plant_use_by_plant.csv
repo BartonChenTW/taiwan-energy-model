@@ -1,0 +1,14 @@
+type,plant,period,basis,output_pct,below_full_pct,off_other_pct,off_overhaul_pct,GW
+coal,Taichung,2026-05 to 2026-07,every 10 minutes,50.6,33.5,11.9,4.0,5.5
+coal,Talin,2026-05 to 2026-07,every 10 minutes,91.0,6.3,2.6,0.0,1.6
+coal,Linkou,2026-05 to 2026-07,every 10 minutes,91.2,6.6,2.2,0.0,2.4
+gas,Nanpu,2026-05 to 2026-07,every 10 minutes,92.1,7.1,0.8,0.0,1.1
+gas,Talin gas,2026-05 to 2026-07,every 10 minutes,48.8,38.0,0.0,13.1,0.6
+gas,Tatan,2026-05 to 2026-07,every 10 minutes,76.9,18.9,4.2,0.0,5.3
+gas,Hsinta CC,2026-05 to 2026-07,every 10 minutes,50.0,36.8,2.1,11.2,2.2
+gas,Tunghsiao,2026-05 to 2026-07,every 10 minutes,75.2,10.0,0.1,14.7,3.0
+coal,Linkou,2025,once a day at the peak,74.2,4.7,5.8,15.3,2.4
+coal,Taichung,2025,once a day at the peak,54.6,19.4,15.4,10.6,5.5
+coal,Hsinta,2025,once a day at the peak,4.7,1.8,93.4,0.0,0.6
+coal,Talin,2025,once a day at the peak,83.7,6.0,1.0,9.3,1.6
+coal,Ho-Ping,2025,once a day at the peak,73.5,10.2,16.3,0.0,1.3

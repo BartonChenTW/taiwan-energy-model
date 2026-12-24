@@ -1,0 +1,7 @@
+region,name,name_zh,real_TWh,real_pct,low_pct,high_pct,model_TWh,model_pct
+TW0 0,"Yunlin, Hualien",雲林、花蓮,7.4,3.1,2.5,4.4,29.2,11.6
+TW0 1,"New Taipei, Taipei",新北、台北,44.0,18.5,15.6,23.9,87.2,34.7
+TW0 2,"Kaohsiung, Pingtung",高雄、屏東,37.1,15.6,14.0,15.8,37.1,14.7
+TW0 3,"Tainan, Chiayi",台南、嘉義,40.7,17.1,16.7,19.1,43.0,17.1
+TW0 4,"Taoyuan, Hsinchu",桃園、新竹,56.1,23.6,16.4,27.7,17.1,6.8
+TW0 5,"Taichung, Changhua",台中、彰化,52.2,22.0,20.7,24.5,37.8,15.0

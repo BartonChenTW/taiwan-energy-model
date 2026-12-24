@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" role="img" aria-label="實際上電力白天往北、夜間往南" font-family="system-ui, -apple-system, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">
+<rect width="720" height="380" fill="#ffffff"/>
+<text x="24.0" y="30.0" fill="#191919" font-size="17" text-anchor="start" font-weight="600">實際上電力白天往北、夜間往南</text>
+<text x="24.0" y="51.0" fill="#666666" font-size="13" text-anchor="start" font-weight="400">中部送往北部的平均潮流（GW），臺灣時間；負值為由北往中</text>
+<text x="24.0" y="350.0" fill="#666666" font-size="11" text-anchor="start" font-weight="400">資料：台電開放資料 37326（政府資料開放授權 v1），2024 年 5 月至 2026 年 4 月共 18 個月取自 Internet Archive 副本；基準模型 Test 2。</text>
+<text x="24.0" y="366.0" fill="#666666" font-size="11" text-anchor="start" font-weight="400">模型的北部含新竹全區；台電以新竹縣鳳山溪為界。</text>
+<line x1="52.0" y1="267.0" x2="592.0" y2="267.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="44.0" y="271.0" fill="#666666" font-size="11" text-anchor="end" font-weight="400">-2</text>
+<line x1="52.0" y1="221.0" x2="592.0" y2="221.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="44.0" y="225.0" fill="#666666" font-size="11" text-anchor="end" font-weight="400">-1</text>
+<line x1="52.0" y1="175.0" x2="592.0" y2="175.0" stroke="#b8b8b8" stroke-width="1"/>
+<text x="44.0" y="179.0" fill="#666666" font-size="11" text-anchor="end" font-weight="400">0</text>
+<line x1="52.0" y1="129.0" x2="592.0" y2="129.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="44.0" y="133.0" fill="#666666" font-size="11" text-anchor="end" font-weight="400">1</text>
+<line x1="52.0" y1="237.3" x2="592.0" y2="237.3" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="600.0" y="241.3" fill="#666666" font-size="12" text-anchor="start" font-weight="400">模型平均 −1.4</text>
+<path d="M63.2,241.9 L85.8,257.1 L108.2,270.8 L130.8,278.4 L153.2,281.2 L175.8,279.9 L198.2,263.4 L220.8,235.7 L243.2,195.4 L265.8,156.5 L288.2,137.7 L310.8,127.9 L333.2,130.3 L355.8,128.0 L378.2,127.7 L400.8,133.8 L423.2,144.3 L445.8,157.1 L468.2,171.3 L490.8,176.7 L513.2,183.4 L535.8,194.3 L558.2,213.9 L580.8,230.0" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M63.2,197.8 L85.8,211.7 L108.2,224.9 L130.8,232.8 L153.2,234.7 L175.8,234.0 L198.2,223.4 L220.8,201.8 L243.2,167.9 L265.8,141.6 L288.2,123.9 L310.8,114.1 L333.2,117.7 L355.8,115.3 L378.2,115.9 L400.8,123.7 L423.2,135.9 L445.8,144.1 L468.2,147.7 L490.8,150.7 L513.2,154.8 L535.8,161.4 L558.2,169.6 L580.8,183.5" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="24.0" y="72.0" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="42.0" y="82.0" fill="#666666" font-size="12" text-anchor="start" font-weight="400">2026 年 5–7 月</text>
+<rect x="151.0" y="72.0" width="12" height="12" rx="3" fill="#00b894"/>
+<text x="169.0" y="82.0" fill="#666666" font-size="12" text-anchor="start" font-weight="400">之前 18 個月</text>
+<text x="52.0" y="300.0" fill="#666666" font-size="11" text-anchor="middle" font-weight="400">00:00</text>
+<text x="142.0" y="300.0" fill="#666666" font-size="11" text-anchor="middle" font-weight="400">04:00</text>
+<text x="232.0" y="300.0" fill="#666666" font-size="11" text-anchor="middle" font-weight="400">08:00</text>
+<text x="322.0" y="300.0" fill="#666666" font-size="11" text-anchor="middle" font-weight="400">12:00</text>
+<text x="412.0" y="300.0" fill="#666666" font-size="11" text-anchor="middle" font-weight="400">16:00</text>
+<text x="502.0" y="300.0" fill="#666666" font-size="11" text-anchor="middle" font-weight="400">20:00</text>
+<text x="592.0" y="300.0" fill="#666666" font-size="11" text-anchor="middle" font-weight="400">24:00</text>
+</svg>

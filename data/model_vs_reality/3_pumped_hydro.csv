@@ -1,0 +1,5 @@
+units,days,GWh,mean_GW,highest_GW,generating_pct_of_time,highest_hour,GWh_17_to_22h_pct
+May to July 2026,92,664.651,0.301,1.913,54.355,19,52.188
+"Takuan II #1-#2, May to July 2026",92,127.72,0.058,0.478,30.11,20,51.603
+"Takuan II #1-#2, September to November 2025",91,170.642,0.078,0.482,36.058,18,52.53
+"Takuan II #1-#2, January to March 2026",90,175.697,0.081,0.469,36.721,18,57.435

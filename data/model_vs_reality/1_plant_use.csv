@@ -1,0 +1,13 @@
+type,period,basis,plants,output_pct,below_full_pct,off_other_pct,off_overhaul_pct,GW
+coal,2026-05 to 2026-07,every 10 minutes,"Taipower, without Hsinta coal (reserve)",67.7,22.1,7.9,2.3,9.5
+gas,2026-05 to 2026-07,every 10 minutes,Taipower combined cycle,71.7,19.7,2.3,6.3,12.2
+coal,2026-05 to 2026-07,once a day at the peak,"Taipower, without Hsinta coal (reserve)",70.1,19.8,7.8,2.3,9.5
+coal,2026-05 to 2026-07,once a day at the peak,all coal plants of the model,67.9,17.8,12.4,1.9,11.4
+coal,2023-01 to 2024-05,once a day at the peak,"Taipower, without Hsinta coal (reserve)",69.2,11.7,8.4,10.7,9.5
+coal,2023-01 to 2024-05,once a day at the peak,all coal plants of the model,68.2,11.7,11.2,9.0,11.4
+coal,2025,once a day at the peak,"Taipower, without Hsinta coal (reserve)",64.4,13.4,10.5,11.6,9.5
+coal,2025,once a day at the peak,all coal plants of the model,62.6,12.5,15.2,9.7,11.4
+coal,2026-01 to 2026-11,once a day at the peak,"Taipower, without Hsinta coal (reserve)",66.8,16.1,10.8,6.3,9.5
+coal,2026-01 to 2026-11,once a day at the peak,all coal plants of the model,64.5,14.9,15.3,5.2,11.4
+coal,model year (2013 weather),every 4 hours,model base case,100.0,0.0,0.0,0.0,11.4
+gas,model year (2013 weather),every 4 hours,model base case,50.5,49.5,,0.0,26.0

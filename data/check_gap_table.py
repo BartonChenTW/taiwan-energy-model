@@ -5,6 +5,7 @@ Run in this folder: python data/check_gap_table.py  (exit code 1 on errors; stan
 Each line of the `evidence` column is "value | source | text in the source". Sources:
   path:line          the text must be on that line
   path.json#a.b.0    the text must be the value at that JSON path ("sum" adds up a list)
+  path.csv#column?key=value&key=value   the text must be the value in that column of the one matching row
   derived            the text is a calculation that must give the value
   *.pdf p.N, https   listed, but not opened by this script (check by hand)
 Line numbers move when a source file changes; the error then names the entry to update.
@@ -57,7 +58,17 @@ def check_entry(value, source, text):
         if not source.startswith("https://") and not (ROOT / source.rsplit(" p.", 1)[0]).exists():
             return "manual", "file not found"
         return "manual", None
-    if "#" in source:
+    if ".csv#" in source:
+        name, _, path = source.partition("#")
+        column, _, keys = path.partition("?")
+        keys = dict(k.split("=", 1) for k in keys.split("&"))
+        with (ROOT / name).open(encoding="utf-8-sig", newline="") as fh:
+            hits = [r for r in csv.DictReader(fh) if all(r.get(k) == v for k, v in keys.items())]
+        if len(hits) != 1 or column not in hits[0]:
+            return "file", f"{len(hits)} rows match"
+        if hits[0][column] != text:
+            return "file", f"file has {hits[0][column]}"
+    elif "#" in source:
         name, path = source.split("#")
         found = json.loads((ROOT / name).read_text(encoding="utf-8"))
         try:
@@ -75,7 +86,7 @@ def check_entry(value, source, text):
         lines = (ROOT / name).read_text(encoding="utf-8-sig").splitlines()
         if not line.isdigit() or int(line) > len(lines) or text not in lines[int(line) - 1]:
             return "file", "text not on that line"
-    if value != "text" and re.fullmatch(r"[\d,.]+%?", text) and not same(value, number(text.rstrip("%"))):
+    if value != "text" and re.fullmatch(r"-?[\d,.]+%?", text) and not same(value, abs(number(text.rstrip("%")))):
         return "file", "value and source differ"
     return "file", None
 

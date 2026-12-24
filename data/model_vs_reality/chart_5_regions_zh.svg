@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" aria-label="模型把過多用電放在臺北" font-family="system-ui, -apple-system, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">
+<rect width="720" height="400" fill="#ffffff"/>
+<text x="24.0" y="30.0" fill="#191919" font-size="17" text-anchor="start" font-weight="600">模型把過多用電放在臺北</text>
+<text x="24.0" y="51.0" fill="#666666" font-size="13" text-anchor="start" font-weight="400">各模型區域占全年用電比例（%）</text>
+<text x="24.0" y="370.0" fill="#666666" font-size="11" text-anchor="start" font-weight="400">資料：台電開放資料 14135（政府資料開放授權 v1），2025 年；鄉鎮座標：GeoNames（CC BY 4.0）；基準模型 Test 2。</text>
+<text x="24.0" y="386.0" fill="#666666" font-size="11" text-anchor="start" font-weight="400">細線：區界 5 公里內的鄉鎮改列鄰區時的範圍。不含澎湖、金門、連江。</text>
+<rect x="24.0" y="72.0" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="42.0" y="82.0" fill="#666666" font-size="12" text-anchor="start" font-weight="400">實際</text>
+<rect x="86.0" y="72.0" width="12" height="12" rx="3" fill="#f47230"/>
+<text x="104.0" y="82.0" fill="#666666" font-size="12" text-anchor="start" font-weight="400">模型</text>
+<text x="178.0" y="122.0" fill="#191919" font-size="13" text-anchor="end" font-weight="400">新北、台北</text>
+<path d="M190.0,102.0h227.6a4,4 0 0 1 4,4v6.0a4,4 0 0 1 -4,4h-227.6z" fill="#257de0"/>
+<line x1="385.4" y1="109.0" x2="489.3" y2="109.0" stroke="#191919" stroke-width="1"/>
+<text x="497.3" y="113.0" fill="#191919" font-size="12" text-anchor="start" font-weight="400">18.5</text>
+<path d="M190.0,118.0h429.3a4,4 0 0 1 4,4v6.0a4,4 0 0 1 -4,4h-429.3z" fill="#f47230"/>
+<text x="631.3" y="129.0" fill="#191919" font-size="12" text-anchor="start" font-weight="400">34.7</text>
+<text x="178.0" y="164.0" fill="#191919" font-size="13" text-anchor="end" font-weight="400">台南、嘉義</text>
+<path d="M190.0,144.0h210.1a4,4 0 0 1 4,4v6.0a4,4 0 0 1 -4,4h-210.1z" fill="#257de0"/>
+<line x1="398.6" y1="151.0" x2="429.0" y2="151.0" stroke="#191919" stroke-width="1"/>
+<text x="437.0" y="155.0" fill="#191919" font-size="12" text-anchor="start" font-weight="400">17.1</text>
+<path d="M190.0,160.0h210.0a4,4 0 0 1 4,4v6.0a4,4 0 0 1 -4,4h-210.0z" fill="#f47230"/>
+<text x="412.0" y="171.0" fill="#191919" font-size="12" text-anchor="start" font-weight="400">17.1</text>
+<text x="178.0" y="206.0" fill="#191919" font-size="13" text-anchor="end" font-weight="400">台中、彰化</text>
+<path d="M190.0,186.0h270.6a4,4 0 0 1 4,4v6.0a4,4 0 0 1 -4,4h-270.6z" fill="#257de0"/>
+<line x1="449.3" y1="193.0" x2="496.2" y2="193.0" stroke="#191919" stroke-width="1"/>
+<text x="504.2" y="197.0" fill="#191919" font-size="12" text-anchor="start" font-weight="400">22.0</text>
+<path d="M190.0,202.0h184.0a4,4 0 0 1 4,4v6.0a4,4 0 0 1 -4,4h-184.0z" fill="#f47230"/>
+<text x="386.0" y="213.0" fill="#191919" font-size="12" text-anchor="start" font-weight="400">15.0</text>
+<text x="178.0" y="248.0" fill="#191919" font-size="13" text-anchor="end" font-weight="400">高雄、屏東</text>
+<path d="M190.0,228.0h191.5a4,4 0 0 1 4,4v6.0a4,4 0 0 1 -4,4h-191.5z" fill="#257de0"/>
+<line x1="365.5" y1="235.0" x2="388.1" y2="235.0" stroke="#191919" stroke-width="1"/>
+<text x="396.1" y="239.0" fill="#191919" font-size="12" text-anchor="start" font-weight="400">15.6</text>
+<path d="M190.0,244.0h180.3a4,4 0 0 1 4,4v6.0a4,4 0 0 1 -4,4h-180.3z" fill="#f47230"/>
+<text x="382.3" y="255.0" fill="#191919" font-size="12" text-anchor="start" font-weight="400">14.7</text>
+<text x="178.0" y="290.0" fill="#191919" font-size="13" text-anchor="end" font-weight="400">雲林、花蓮</text>
+<path d="M190.0,270.0h34.7a4,4 0 0 1 4,4v6.0a4,4 0 0 1 -4,4h-34.7z" fill="#257de0"/>
+<line x1="221.4" y1="277.0" x2="244.9" y2="277.0" stroke="#191919" stroke-width="1"/>
+<text x="252.9" y="281.0" fill="#191919" font-size="12" text-anchor="start" font-weight="400">3.1</text>
+<path d="M190.0,286.0h141.4a4,4 0 0 1 4,4v6.0a4,4 0 0 1 -4,4h-141.4z" fill="#f47230"/>
+<text x="343.4" y="297.0" fill="#191919" font-size="12" text-anchor="start" font-weight="400">11.6</text>
+<text x="178.0" y="332.0" fill="#191919" font-size="13" text-anchor="end" font-weight="400">桃園、新竹</text>
+<path d="M190.0,312.0h291.5a4,4 0 0 1 4,4v6.0a4,4 0 0 1 -4,4h-291.5z" fill="#257de0"/>
+<line x1="394.6" y1="319.0" x2="536.3" y2="319.0" stroke="#191919" stroke-width="1"/>
+<text x="544.3" y="323.0" fill="#191919" font-size="12" text-anchor="start" font-weight="400">23.6</text>
+<path d="M190.0,328.0h81.1a4,4 0 0 1 4,4v6.0a4,4 0 0 1 -4,4h-81.1z" fill="#f47230"/>
+<text x="283.1" y="339.0" fill="#191919" font-size="12" text-anchor="start" font-weight="400">6.8</text>
+<line x1="190.0" y1="96.0" x2="190.0" y2="350.0" stroke="#b8b8b8" stroke-width="1"/>
+</svg>

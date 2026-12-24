@@ -1,0 +1,5 @@
+source,period,days,GWh_weekday,GWh_weekend,weekend_to_weekday_pct,peak_GW_weekday,peak_GW_weekend,mean_to_peak_weekday_pct,mean_to_peak_weekend_pct,highest_peak_GW
+reality,May to July 2026,92,695.1,628.6,90.4,38.0,32.7,76.3,80.2,41.4
+reality,2025,365,666.4,618.0,92.7,34.0,30.3,81.9,84.9,40.9
+model,May to July 2013,92,790.3,699.0,88.4,37.3,31.4,88.3,92.7,41.3
+model,2013,364,713.0,628.9,88.2,33.3,28.4,89.4,92.4,41.4

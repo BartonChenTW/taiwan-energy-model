@@ -211,3 +211,24 @@ Nuclear stays at 0.
 | **Total** | **64.00** | **94.25** | **104.38** |
 
 `future_fleet_summary.csv` has the same table. To use a file, set `electricity.custom_powerplants_file` (the Snakefile now reads this key, defaulting to `data/fleet/custom_powerplants.csv`); see `config/scenarios/future_*.yaml`.
+
+## Our model compared with real data
+
+`build_model_vs_reality.py` compares the published base case (Test 2, weather year 2013) with open Taipower data. It writes the tables and charts in `model_vs_reality/`. It needs pandas and pyarrow, but not the model.
+
+```bash
+python data/build_model_vs_reality.py
+```
+
+| Files in `model_vs_reality/` | Comparison |
+| --- | --- |
+| `1_*.csv`, `chart_1_coal_*.svg` | Use of coal and gas plants, overhauls, availability of coal |
+| `2_*.csv`, `chart_2_peak_time_*.svg` | Demand per day, time of the daily peak, time zone of the model series (UTC) |
+| `3_*.csv`, `chart_3_pumped_hydro_*.svg` | Pumped hydro over the day |
+| `4_*.csv`, `chart_4_flow_*.svg` | Flow from the centre to the north |
+| `5_*.csv`, `chart_5_regions_*.svg` | Demand per model region |
+| `raw_files.csv` | Every raw file: address, time, size, SHA-256, period |
+
+- **Raw files:** they are too large for git (253 MB). They are on DDM06479 in `E:/Barton/Data/taiwan-energy-model/raw`; set `TEM_RAW_DIR` if they are elsewhere. The script stops if a file does not match its SHA-256.
+- **Older months disappear:** Taipower replaces the 10-minute files (datasets 37331 and 37326) with newer months. Earlier months come from copies in the Internet Archive.
+- **Errors in the daily file (dataset 19995, 2025 to 2026), corrected in the script:** the columns for peak load and reserve are in 0.1 GW, not in 10 MW as the header says. From the gas turbine column (氣渦輪) on, the values stand one column too far to the left.
