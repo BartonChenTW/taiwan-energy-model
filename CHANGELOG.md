@@ -15,6 +15,8 @@ Release tags for this repository use the `tem-vX.Y.Z` prefix (to remain distinct
 - **New series:** imported share of energy supply (`import_share`) in `data/taiwan_timeseries.csv`.
 - **`viewer/refresh_reference_data.py`:** updates the parts of `docs/data/` that come from this repository's own
   tables, without the model folder. Model results and their date stay as they are.
+- **Monthly archive of Taipower's open data:** `data/archive_taipower.py` and the workflow "Archive Taipower
+  data" save five datasets month by month, before Taipower replaces them.
 
 ### Changed
 - **2050 pathway, softer wording:** the results page and the 2050 page no longer say "without unmet demand"

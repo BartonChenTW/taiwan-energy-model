@@ -232,3 +232,20 @@ python data/build_model_vs_reality.py
 - **Raw files:** they are too large for git (253 MB). They are on Barton's workstation, not public; set `TEM_RAW_DIR` to use another folder. The script stops if a file does not match its SHA-256.
 - **Older months disappear:** Taipower replaces the 10-minute files (datasets 37331 and 37326) with newer months. Earlier months come from copies in the Internet Archive.
 - **Errors in the daily file (dataset 19995, 2025 to 2026), corrected in the script:** the columns for peak load and reserve are in 0.1 GW, not in 10 MW as the header says. From the gas turbine column (氣渦輪) on, the values stand one column too far to the left.
+
+## Monthly archive of Taipower's open data
+
+Taipower's 10-minute files hold three months, and each new file replaces the one before. `archive_taipower.py`
+saves five datasets (37331, 37326, 19995, 35393, 8931) month by month, without changing a value. The workflow
+"Archive Taipower data" runs it on the 5th and the 20th of each month and keeps the files on the branch
+`taipower-data`. The README there explains how to read them.
+
+- **A dataset fails:** the run ends as failed and its summary gives the reason. Nothing was stored for this dataset;
+  the others are saved. Start the workflow again by hand. There are about three months to do so.
+- **"Looks wrong":** the file is complete, but for example half of the units are gone. Look at it. If it is right,
+  start the workflow by hand and enter the dataset under "accept".
+- **Another place for the data:** change only the steps "Get the store" and "Save the store" in
+  `.github/workflows/archive-taipower.yml`. The script only sees a folder.
+- **Without GitHub:** `python data/archive_taipower.py update --store DIR` does the same on any computer.
+
+Tests, without internet: `python -m pytest data/test_archive_taipower.py -q`.

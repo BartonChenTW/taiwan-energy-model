@@ -1,0 +1,76 @@
+name: Archive Taipower data
+
+# Saves Taipower's open data before Taipower replaces it (data/archive_taipower.py).
+# The 10-minute files hold three months and move on by one month at the end of each month, so every
+# month is there for about three months, or six runs. One missed run loses nothing.
+# A dataset that fails stores nothing and is named in the run summary. The others are saved, and the
+# run then ends as failed, so that GitHub sends a mail.
+#
+# To keep the data somewhere else, change only the steps "Get the store" and "Save the store".
+on:
+  schedule:
+    - cron: "23 4 5,20 * *"   # the 5th and the 20th, 04:23 UTC (12:23 in Taiwan)
+  workflow_dispatch:
+    inputs:
+      accept:
+        description: "Datasets to store although they look wrong, e.g. 37331 (normally empty)"
+        default: ""
+
+permissions: {}
+
+concurrency:                  # one run at a time: a new one waits
+  group: archive-taipower
+  cancel-in-progress: false
+
+env:
+  STORE_BRANCH: taipower-data
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60       # only a safety net, nothing is saved then; the downloads end after 45 minutes
+    permissions:
+      contents: write         # to push to the branch of the store
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Get the store
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ env.STORE_BRANCH }}
+          path: store
+          persist-credentials: false
+      - name: Download, check and compare
+        id: update
+        continue-on-error: true
+        env:
+          ACCEPT: ${{ inputs.accept }}
+        run: |
+          status=0
+          python3 data/archive_taipower.py update --store store --accept "$ACCEPT" > report.txt || status=$?
+          tee -a "$GITHUB_STEP_SUMMARY" < report.txt
+          exit $status
+      - name: Compare the stored files with the list
+        run: python3 data/archive_taipower.py check --store store
+      - name: Save the store
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd store
+          git add --all
+          if git diff --cached --quiet; then echo "Nothing new to save"; exit 0; fi
+          # Only new files, and new lines at the end of the list, may be saved.
+          if git diff --cached --no-renames --name-status | grep -v -e '^A' -e '^M.files\.csv$' \
+              || [ "$(git diff --cached --numstat -- files.csv | cut -f2)" != 0 ]; then
+            echo "::error::Stored data would be changed or deleted. Nothing was saved."
+            exit 1
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet --file ../report.txt
+          git push "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" "HEAD:$STORE_BRANCH"
+      - name: Fail the run if a dataset was not saved
+        if: steps.update.outcome == 'failure'
+        run: |
+          cat report.txt
+          exit 1

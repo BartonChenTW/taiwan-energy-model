@@ -18,6 +18,7 @@ Notes for working with this repository on Windows (DDM06479).
 - `notes/log.md` records the project and run log; `notes/todo.md` tracks open work and next steps.
 - `notes/TAIWAN_GRID_DATA.md` documents Taiwan's electrical grid, OSM topology, 6-region aggregation, and gas/fuel networks (`docs/grid.html`, `docs/model-grid.html`).
 - `notes/TAIWAN_WEATHER_RE_DATA.md` documents ERA5 2013/2018 weather fields, Dunkelflaute/typhoon extremes, and 5-carrier RE technical potential (`docs/weather-re.html`, `docs/weather-data.html`).
+- `data/archive_taipower.py` saves Taipower's open data month by month (section "Monthly archive" in `data/README.md`).
 - `notes/DATA_PROVENANCE.md` says which inputs are PyPSA-Earth defaults and which this study adds.
 
 ## Environment
