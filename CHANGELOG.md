@@ -11,6 +11,11 @@ Release tags for this repository use the `tem-vX.Y.Z` prefix (to remain distinct
   `viewer/gap_page.py` writes the table and the charts from `data/model_gap_table.csv` and
   `data/model_vs_reality/`; `viewer/check_gap_page.py` compares every number on the page with these files.
 
+### Changed
+- **2050 pathway, softer wording:** the results page and the 2050 page no longer say "without unmet demand"
+  alone. They add that a simple check by the hour finds 2.4 to 12.9 GW missing on a calm summer evening
+  (issue #1).
+
 ### Fixed
 - **Contradictions between notes, data and website** (list with sources: `notes/log.md`, 2026-12-24):
   - Line into Taipei: 9,749 MW usable in the 6-region model everywhere; the note with 2,137 MW was wrong

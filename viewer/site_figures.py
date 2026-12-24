@@ -369,6 +369,7 @@ def _claims():
     return {
         "2050 (official options, all imports): net zero": y["co2"]["net_Mt"] <= y["co2"]["cap_Mt"] + 1e-6,
         "2050 (official options, all imports): no new nuclear": y["capacity_GW"].get("nuclear", {}).get("total_GW", 0) == 0,
+        # in the model's 4- and 24-hour averages; the text also names the hourly shortage of issue #1
         "2050 (official options, all imports): no unmet demand": y["load_shedding_TWh"] < 0.05,
         "today, lines at full rating: no unserved demand": bool(full_rating) and all(c["unserved_GWh"] == 0 for c in full_rating),
         "today's fleet: no nuclear": not any(p["group"] == "nuclear" for p in fleet("today")["plants"]),

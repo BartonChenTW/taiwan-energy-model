@@ -95,7 +95,7 @@ Each run takes about 12 minutes (3 horizons, daily steps, Gurobi). The exporter 
 The rows for hydrogen use count total hydrogen input, domestic and imported.
 
 - **Feasibility:** with the official options, net zero in 2050 is reached without new nuclear and
-  without unmet demand. Sensitivity A had no imports and no gas with capture, and left 215 TWh unmet.
+  without unmet demand, as averages over 4 or 24 hours. By the hour, a simple check finds 2.4 to 12.9 GW missing on a calm summer evening ([issue 1](https://github.com/BartonChenTW/taiwan-energy-model/issues/1)). Sensitivity A had no imports and no gas with capture, and left 215 TWh unmet.
 - **Imported hydrogen** is 8–13 Mt a year. Most of it becomes synthetic liquid fuels
   (Fischer-Tropsch) for industry feedstock, aviation and shipping; the rest goes to hydrogen
   turbines.
