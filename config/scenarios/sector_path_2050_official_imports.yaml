@@ -10,8 +10,8 @@
 # - Hydrogen stays at 90 EUR/MWh (the paper: every carrier from every exporter is available
 #   at 100 EUR/MWh or less at 5% WACC).
 # Ammonia can also be burned in combined cycles (the hydrogen action plan's co-firing route):
-# CCGT cost, efficiency x 0.95 (ammonia-fired 60% vs natural gas 63% LHV, Ammonia Energy
-# Association technology update; search summary, to verify).
+# CCGT cost, efficiency x 0.95 (ammonia-fired 60% vs natural gas 63% LHV; to verify, the
+# Ammonia Energy Association page cited before does not give these two values).
 # Layer on top of sector_path_2050_official.yaml.
 
 run:

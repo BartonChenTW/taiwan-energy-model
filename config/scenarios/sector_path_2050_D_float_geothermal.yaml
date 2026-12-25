@@ -2,9 +2,9 @@
 # - Floating offshore wind ("offwind-float"): water 50-1,000 m deep, technology-data floating
 #   costs (options added in scripts/build_renewable_profiles.py and add_electricity.py).
 # - Geothermal can be built, up to 6 GW in total: Taiwan's 2050 net-zero pathway target and the
-#   practical potential cited with it (2 GW by 2040, 6 GW by 2050; search summary, to verify).
+#   practical potential cited with it (2 GW by 2040, 6 GW by 2050; ndc_2050_geothermal, PDF p. 1).
 #   Investment 4.22 million EUR/MW: IRENA, Renewable Power Generation Costs in 2023, global
-#   weighted average 4,589 USD/kW (range 3,413-6,595), at 0.92 EUR/USD. PyPSA-Earth's cost file
+#   weighted average 4,589 USD/kW (range 3,413-6,595, to verify), at 0.92 EUR/USD. PyPSA-Earth's cost file
 #   has no geothermal investment.
 # The electricity network changes, so this uses its own run name. Layer on top of
 # sector_path_2050.yaml (new nuclear stays uncapped, as in the central run).

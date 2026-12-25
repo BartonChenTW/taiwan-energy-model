@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24 22:05 UTC",
+ "generated": "2026-12-25 23:07 UTC",
  "links_checked": "2026-09-24",
  "link_status": {
   "https://cds.climate.copernicus.eu/": "0",
@@ -191,10 +191,10 @@
    "unit": "GW",
    "year": "2025",
    "scope": "Taipower system",
-   "source_name": "Taipower historical installed capacity",
-   "link": "https://www.taipower.com.tw/2764/2826/2829/2834/25101/normalPost",
-   "evidence": "search_summary",
-   "note": "59842 MW; thermal 58.7%"
+   "source_name": "Taipower, sustainability report 2025, operations overview (printed p. 17)",
+   "link": "https://service.taipower.com.tw/csr/report/PgN/2025%E5%8F%B0%E9%9B%BB%E7%B6%93%E7%87%9F%E6%A6%82%E6%B3%81.pdf",
+   "evidence": "page_opened",
+   "note": "59,842 MW at the end of 2025, including private power plants: 截至 2025 年底，台電系統（含民營電廠）總裝置容量為 5,984.2 萬瓩. Checked 2026-12-25."
   },
   {
    "topic": "capacity",
@@ -399,10 +399,10 @@
    "unit": "TWh",
    "year": "2024",
    "scope": "Taipower system",
-   "source_name": "Taipower (via search summary)",
-   "link": "https://www.taipower.com.tw/",
-   "evidence": "search_summary",
-   "note": "Excluding wheeling; gas 47.2%, coal 31.1%, oil 1.4%, nuclear 8.2%, renewables 11.9%"
+   "source_name": "Taipower: generation and purchases by energy source (annual)",
+   "link": "https://data.gov.tw/dataset/35392",
+   "evidence": "downloaded",
+   "note": "Sum of all rows for 2024: 251.4447 TWh, own generation 172.1 and purchases 79.3 TWh. Gas 47.2%, coal 31.1%, renewables 11.9%, nuclear 4.7%, cogeneration 2.4%, oil 1.4%, pumped storage 1.2%, batteries 0.1%. 2025: 252.4 TWh. Correction: nuclear was given as 8.2%, which is nuclear, cogeneration and pumped storage together. Checked 2026-12-25."
   },
   {
    "topic": "generation",
@@ -412,10 +412,10 @@
    "unit": "TWh",
    "year": "2023",
    "scope": "Taipower system",
-   "source_name": "e-info.org.tw",
-   "link": "https://e-info.org.tw/node/238379",
-   "evidence": "search_summary",
-   "note": ""
+   "source_name": "Taipower: electricity sales by use (annual)",
+   "link": "https://data.gov.tw/dataset/35392",
+   "evidence": "downloaded",
+   "note": "Sum of the four uses for 2023: 233.04 TWh. 2024: 239.06 TWh; 2025: 238.42 TWh. Checked 2026-12-25."
   },
   {
    "topic": "emissions",
@@ -447,14 +447,14 @@
    "topic": "price",
    "indicator_en": "Average electricity price",
    "indicator_zh": "平均電價",
-   "value": "3.75",
+   "value": "3.76",
    "unit": "NT$/kWh",
    "year": "2025 H1",
-   "scope": "Taipower tariffs",
-   "source_name": "The Reporter (報導者)",
-   "link": "https://www.twreporter.org/a/data-reporter-taiwan-freezing-electricity-rates",
-   "evidence": "search_summary",
-   "note": "Tariffs frozen in the first half of 2025"
+   "scope": "Taipower tariffs, without tax",
+   "source_name": "Central News Agency, 2025-03-28",
+   "link": "https://www.cna.com.tw/news/afe/202503280242.aspx",
+   "evidence": "page_opened",
+   "note": "平均電價每度3.7556元. Correction: was 3.75 (rounded down). From October 2025: 3.7823. Checked 2026-12-25."
   },
   {
    "topic": "price",
@@ -463,11 +463,11 @@
    "value": "2.77",
    "unit": "NT$/kWh",
    "year": "2025 H1",
-   "scope": "Taipower tariffs",
-   "source_name": "The Reporter (報導者)",
-   "link": "https://www.twreporter.org/a/data-reporter-taiwan-freezing-electricity-rates",
-   "evidence": "search_summary",
-   "note": "From October 2025: +0.1 NT$/kWh up to 700 kWh/month (2.87)"
+   "scope": "Taipower tariffs, with tax",
+   "source_name": "Energy Administration, news release 2025-09-19",
+   "link": "https://www3.moeaea.gov.tw/ele102/Content/NewsLetter/contents.aspx?&SiteID=654246032665636316&MmmID=654246033427256710&SSize=10&MSID=1311117346554704245",
+   "evidence": "page_opened",
+   "note": "目前住宅平均電價2.77元/度. From October 2025: 2.89 (an earlier note said 2.87). Checked 2026-12-25."
   },
   {
    "topic": "price",
@@ -476,11 +476,11 @@
    "value": "4.27",
    "unit": "NT$/kWh",
    "year": "2025 H1",
-   "scope": "Taipower tariffs",
-   "source_name": "The Reporter (報導者)",
-   "link": "https://www.twreporter.org/a/data-reporter-taiwan-freezing-electricity-rates",
-   "evidence": "search_summary",
-   "note": ""
+   "scope": "Taipower tariffs, with tax",
+   "source_name": "Central News Agency, 2025-03-28",
+   "link": "https://www.cna.com.tw/news/afe/202503280242.aspx",
+   "evidence": "page_opened",
+   "note": "產業電價每度4.27元. Unchanged since: the Energy Administration's release of 2026-12-16 gives the same value. Checked 2026-12-25."
   },
   {
    "topic": "price",
@@ -503,10 +503,10 @@
    "unit": "%",
    "year": "2025",
    "scope": "Taiwan (national)",
-   "source_name": "Presidential Office",
+   "source_name": "Presidential Office, 2016-08-25",
    "link": "https://www.president.gov.tw/NEWS/20654",
-   "evidence": "search_summary",
-   "note": "Moved to November 2026 in the 2025 report; 30% by 2030. Reported 2025 share: 13.3%"
+   "evidence": "page_opened",
+   "note": "Target of 2016: 以2025年占總發電量20%為目標. Not reached: 13.3% in 2025. Replaced by 20% in November 2026 and 30% in 2030 (own rows). Checked 2026-12-25."
   },
   {
    "topic": "policy",
@@ -516,10 +516,10 @@
    "unit": "GW",
    "year": "2025",
    "scope": "Taiwan (national)",
-   "source_name": "Presidential Office / Executive Yuan",
-   "link": "https://www.president.gov.tw/NEWS/20654",
-   "evidence": "search_summary",
-   "note": "From 2026: +2 GW per year"
+   "source_name": "MOEA, presentation to the Executive Yuan, 2022-06-14, p. 3",
+   "link": "https://www.ey.gov.tw/File/1BF43751DF5A2429?A=C",
+   "evidence": "page_opened",
+   "note": "114年累計設置 20 GW. Replaced by 31.2 GW in 2030 (own row). The page cited before does not give the 20 GW; '+2 GW per year from 2026' was not found and is removed. Checked 2026-12-25."
   },
   {
    "topic": "policy",
@@ -529,23 +529,23 @@
    "unit": "GW",
    "year": "2025",
    "scope": "Taiwan (national)",
-   "source_name": "Presidential Office",
-   "link": "https://www.president.gov.tw/News/24873",
-   "evidence": "search_summary",
-   "note": ""
+   "source_name": "Bureau of Energy, presentation to the Executive Yuan, 2019-05-16, p. 14",
+   "link": "https://www.ey.gov.tw/File/11A5C30CA17A5735?A=C",
+   "evidence": "page_opened",
+   "note": "2025 年 5.7 GW 目標. The action plan of 2023 has 5.6 GW. Replaced by 10.9 GW in 2030 (own row). Checked 2026-12-25."
   },
   {
    "topic": "policy",
    "indicator_en": "Offshore wind target",
    "indicator_zh": "離岸風電目標",
-   "value": "15.7",
+   "value": "18.3-19.9",
    "unit": "GW",
    "year": "2035",
    "scope": "Taiwan (national)",
-   "source_name": "Offshore wind Round 3 zonal development",
-   "link": "https://technews.tw/2026/03/20/taiwan-energy-policy/",
-   "evidence": "search_summary",
-   "note": "About 1 GW released per year from 2026"
+   "source_name": "National Climate Change Committee, offshore wind plan, 2026-07-23, PDF p. 9",
+   "link": "https://www.president.gov.tw/File/Doc/3660f58e-1711-4dcc-af8a-0a004c73720e",
+   "evidence": "page_opened",
+   "note": "預計於2035年達18.3-19.9GW目標 (July 2026). Correction: was 15.7 GW, which no opened source gives. Plan of January 2025: 18.4 GW. Checked 2026-12-25."
   },
   {
    "topic": "policy",
@@ -555,10 +555,10 @@
    "unit": "%",
    "year": "2050",
    "scope": "Taiwan (national)",
-   "source_name": "National Development Council: Taiwan 2050 net-zero pathway",
-   "link": "https://ncsd.ndc.gov.tw/Fore/nsdn/about0/2050Path",
-   "evidence": "search_summary",
-   "note": "Hydrogen 9-12%, thermal with CCUS 20-27%, pumped hydro 1%"
+   "source_name": "Executive Yuan, page on the 2050 net-zero pathway, 2023-03-14",
+   "link": "https://www.ey.gov.tw/Page/5A8A0CB5B41DA11E/7a65a06e-3f71-4c68-b368-85549fbca5d1",
+   "evidence": "page_opened",
+   "note": "總電力60–70%為再生能源、9–12%之氫能，加上碳捕捉之火力發電20–27%. The share of pumped hydro (1%) is not on this page and is still to verify. Checked 2026-12-25."
   },
   {
    "topic": "policy",
@@ -568,10 +568,10 @@
    "unit": "%",
    "year": "2021",
    "scope": "Taiwan (national)",
-   "source_name": "National Development Council: Taiwan 2050 net-zero pathway",
-   "link": "https://ncsd.ndc.gov.tw/Fore/nsdn/about0/2050Path",
-   "evidence": "search_summary",
-   "note": "Target below 50% by 2050"
+   "source_name": "Executive Yuan, page on the 2050 net-zero pathway, 2023-03-14",
+   "link": "https://www.ey.gov.tw/Page/5A8A0CB5B41DA11E/7a65a06e-3f71-4c68-b368-85549fbca5d1",
+   "evidence": "page_opened",
+   "note": "使進口能源依存度由110年97.4%，降至139年50%以下. The Energy Administration's present statistics give 97.2% for 2021 and 94.6% for 2025 (dataset 8308). Checked 2026-12-25."
   },
   {
    "topic": "resource",
@@ -702,6 +702,19 @@
    "link": "https://data.gov.tw/dataset/16437",
    "evidence": "downloaded",
    "note": "13.9 GW by 2032, subject to Round 3.3; Table 3-1"
+  },
+  {
+   "topic": "policy",
+   "indicator_en": "Renewable share target",
+   "indicator_zh": "再生能源發電占比目標",
+   "value": "20",
+   "unit": "%",
+   "year": "2026",
+   "scope": "Taiwan (national)",
+   "source_name": "MOEA, supply-demand report 113年度 (FY2024), Section 3.2(1), p. 11 (PDF p. 15)",
+   "link": "https://data.gov.tw/dataset/16437",
+   "evidence": "downloaded",
+   "note": "預計 115 年 11 月達成再生能源占比 20%. Replaces the target of 20% by 2025. Checked 2026-12-25."
   },
   {
    "topic": "policy",
@@ -1034,12 +1047,12 @@
    "indicator_zh": "輸電線路總長度（含架空與地下電纜）",
    "value": "18782",
    "unit": "circuit-km",
-   "year": "recent",
+   "year": "2025",
    "scope": "Taipower transmission grid",
-   "source_name": "Taipower (via search summary)",
-   "link": "https://www.taipower.com.tw/",
-   "evidence": "search_summary",
-   "note": "Underground cables: 122.591 km (345 kV), 3,451.525 km (161 kV), 1,869.180 km (69 kV); distribution 444,649 ckt-km. Exact year/page to confirm"
+   "source_name": "Taipower, sustainability report 2025, operations overview (printed p. 17)",
+   "link": "https://service.taipower.com.tw/csr/report/PgN/2025%E5%8F%B0%E9%9B%BB%E7%B6%93%E7%87%9F%E6%A6%82%E6%B3%81.pdf",
+   "evidence": "page_opened",
+   "note": "輸電線路長度 18,782 回線公里，配電線路長度 444,649 回線公里 (end of 2025). Underground cables by voltage are not on this page and still to verify: 122.591 km (345 kV), 3,451.525 km (161 kV), 1,869.180 km (69 kV). Checked 2026-12-25."
   },
   {
    "topic": "grid",
@@ -1047,12 +1060,12 @@
    "indicator_zh": "全臺各級變電所總數",
    "value": "627",
    "unit": "substations",
-   "year": "recent",
+   "year": "2025",
    "scope": "Taipower grid",
-   "source_name": "Taipower (via search summary)",
-   "link": "https://www.taipower.com.tw/",
-   "evidence": "search_summary",
-   "note": "37 E/S (345/161 kV), 53 P/S (161/69 kV), 257 D/S (161/22-11 kV), 280 S/S (69/22-11 kV). Exact year/page to confirm"
+   "source_name": "Taipower, sustainability report 2025, operations overview (printed p. 17)",
+   "link": "https://service.taipower.com.tw/csr/report/PgN/2025%E5%8F%B0%E9%9B%BB%E7%B6%93%E7%87%9F%E6%A6%82%E6%B3%81.pdf",
+   "evidence": "page_opened",
+   "note": "全臺共設有 627 座變電所 (end of 2025). By class: 280 S/S agrees with data.gov.tw/dataset/16960; 37 E/S, 53 P/S and 257 D/S are still to verify. Checked 2026-12-25."
   },
   {
    "topic": "grid",
@@ -1062,10 +1075,10 @@
    "unit": "billion NT$",
    "year": "2022-2032",
    "scope": "Taipower transmission & distribution",
-   "source_name": "Taipower / Executive Yuan (via search summary)",
-   "link": "https://www.taipower.com.tw/",
-   "evidence": "search_summary",
-   "note": "Decentralisation ~437.9B NT$, hardware/indoor ~125.0B NT$, defence-in-depth ~1.69B NT$"
+   "source_name": "Taipower, press release 2022-09-15 (published by the Central News Agency)",
+   "link": "https://www.cna.com.tw/postwrite/Chi/324009",
+   "evidence": "page_opened",
+   "note": "NT$437.9 billion for decentralisation (4379億元), 125.0 for strengthening (1250億元), 1.69 for defence (16.9億元). Confirmed by the Executive Yuan on 2026-08-26: 10年內投入5,645億元. On 2026-05-06 the premier asked to finish it in 2028, four years early. Checked 2026-12-25."
   },
   {
    "topic": "resource",
@@ -1149,27 +1162,27 @@
    "topic": "resource",
    "indicator_en": "Taiwan onshore geothermal theoretical potential",
    "indicator_zh": "台灣陸域地熱發電理論潛能",
-   "value": "35.0",
-   "unit": "GW (range 30-40 GW)",
-   "year": "recent",
+   "value": "30-40",
+   "unit": "GW",
+   "year": "2024",
    "scope": "Taiwan onshore geothermal basins",
-   "source_name": "MOEA / ITRI (via search summary)",
-   "link": "https://www.moeaea.gov.tw/",
-   "evidence": "search_summary",
-   "note": "Reported range 30-40 GW theoretical onshore potential; official 2050 net-zero pathway targets 3.0-6.2 GW (ndc_2050_forward_energy)"
+   "source_name": "Energy Administration, geothermal progress report, 2024-11-29, p. 13",
+   "link": "https://www.ey.gov.tw/File/8F3921BFDD231ADC?A=C",
+   "evidence": "page_opened",
+   "note": "我國地熱潛能推估 30~40GW. Developable after exclusions: under 0.4 GW shallow and under 8 GW deep. Correction: was 35.0, the middle of the range, which no source gives. Official 2050 target: 3.0-6.2 GW (ndc_2050_forward_energy). Checked 2026-12-25."
   },
   {
    "topic": "resource",
    "indicator_en": "Taiwan Strait offshore 100 m mean wind speed",
    "indicator_zh": "台灣海峽彰化外海 100 公尺年平均風速",
    "value": "9.5",
-   "unit": "m/s (9-10+ m/s)",
-   "year": "recent",
+   "unit": "m/s",
+   "year": "not stated",
    "scope": "Changhua / western Taiwan Strait offshore",
-   "source_name": "MOEA / ITRI (via search summary)",
+   "source_name": "No source found yet",
    "link": "https://www.moeaea.gov.tw/",
    "evidence": "search_summary",
-   "note": "Strong NE monsoon (Oct-Mar) creates 9-10+ m/s hub-height mean wind speeds in prime western Strait zones"
+   "note": "Still to verify: 9.5 is the middle of the 9-10 m/s in a search summary. Pages of the Energy Administration, the offshore wind white paper and ITRI opened on 2026-12-25 do not give it. The project's own weather data (ERA5) gives 9.52 m/s off Changhua in 2013."
   }
  ],
  "catalog": [
@@ -1283,12 +1296,12 @@
    "name_zh": "歷年發購電量及結構",
    "provider": "Taipower",
    "content": "Annual Taipower-system generation and purchases by source",
-   "format": "web (infographic)",
+   "format": "CSV",
    "update": "annual",
-   "license": "",
-   "link": "https://www.taipower.com.tw/2289/2363/48864/48868/normalPost",
-   "model_use": "reference",
-   "note": "Could confirm the 251.44 TWh (2024) calibration figure"
+   "license": "Government Open Data License v1",
+   "link": "https://data.gov.tw/dataset/35392",
+   "model_use": "used",
+   "note": "Confirms the 251.44 TWh (2024) calibration figure; also has the sales by use"
   },
   {
    "category": "electricity",
@@ -1803,12 +1816,12 @@
    "name_zh": "台電輸配電設備與變電所統計",
    "provider": "Taipower",
    "content": "National circuit-km by voltage tier (345/161/69 kV underground cables, 18,782 ckt-km transmission, 444,649 ckt-km distribution) and 627 substations by class (E/S, P/S, D/S, S/S)",
-   "format": "sustainability report / annual stats",
+   "format": "sustainability report 2025 (PDF)",
    "update": "annual",
    "license": "",
-   "link": "https://www.taipower.com.tw/",
+   "link": "https://service.taipower.com.tw/csr/report/PgN/2025%E5%8F%B0%E9%9B%BB%E7%B6%93%E7%87%9F%E6%A6%82%E6%B3%81.pdf",
    "model_use": "used",
-   "note": "Summarised in docs/grid.html and notes/TAIWAN_GRID_DATA.md; open data/subpage URL to confirm"
+   "note": "Summarised in docs/grid.html and notes/TAIWAN_GRID_DATA.md; printed p. 17, end of 2025"
   },
   {
    "category": "grid",

@@ -219,9 +219,9 @@ def path_imports_TWh():
 # key: (value, source). Values are computed when the pages are written.
 FIGURES = {
     # Taiwan data (official statistics)
-    "tw.import_dependence": (lambda: num(ts_latest("import_dependence")["value"], 1) + "%",
-                             "taiwan_timeseries.json import_dependence, latest year (moeaea_indicators_annual)"),
-    "tw.import_dependence.year": (lambda: str(ts_latest("import_dependence")["year"]), "same row, year"),
+    "tw.import_share": (lambda: num(ts_latest("import_share")["value"], 1) + "%",
+                        "taiwan_timeseries.json import_share, latest year (moeaea_indicators_annual)"),
+    "tw.import_share.year": (lambda: str(ts_latest("import_share")["year"]), "same row, year"),
     "tw.gen_year": (gen_year, "taiwan_timeseries.json generation_total, latest year (moeaea_generation_annual)"),
     "tw.gen_total": (lambda: num(ts_latest("generation_total")["value"], 1, "TWh"),
                      "taiwan_timeseries.json generation_total, latest year (moeaea_generation_annual)"),
@@ -335,7 +335,7 @@ FIGURES = {
     "res.runs.full_year": (lambda: str(sum(1 for c in data("index")["cases"] if c["snapshots"] >= 1000)),
                            "index.json full-year cases count (snapshots >= 1000)"),
     "sec.lng_stock_days": (lambda: num(data("security/index")["levers"]["lng_stock_days"]["default"], 0),
-                           "security/index.json levers.lng_stock_days.default (secondary sources, to verify)"),
+                           "security/index.json levers.lng_stock_days.default (taipeitimes_2026_oil_stock, moeaea_lng_safety_stock)"),
     "sec.today30_unmet": (lambda: pct(blockade("today", 30)["metrics"]["short_share"]),
                           "security/index.json, today, 30-day full blockade from 1 July: metrics.short_share"),
     # Data gaps (tables of data/, checked by data/check_gap_table.py)

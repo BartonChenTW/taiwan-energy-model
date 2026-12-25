@@ -723,5 +723,34 @@ The base case leaves 834.9 GWh unserved, all behind the line into Taipei. But it
 
 Until then a short note stands wherever the result is used. Website (text in `viewer/region_note.py`): Results overview (2), Today's system, 2030/2034 plans (2), Taiwan's challenges (4), Energy security, Grid & regions, Sandbox, All runs. Notes: `data/README.md`, `notes/SIMULATION_TABLE.md`, `notes/TAIWAN_GRID_DATA.md`, `notes/TAIWAN_WEATHER_RE_DATA.md`, `notes/todo.md`. Published results are unchanged.
 
+---
+
+## 2026-12-25 — Key facts, sources and licences checked at the source
+
+Checked: the 17 key facts and 19 sources marked `search_summary`, and the 14 files without a licence. Each source was opened, and each corrected number was looked up a second time from the link stored in the repository. No model run; published model results are unchanged.
+
+**Corrected**
+
+| Number | Old → new | Source |
+| --- | --- | --- |
+| Imported share of energy supply, 2025 (homepage; not one of the 17) | 99.0% → 95.4% | [Energy Administration](https://www.moeaea.gov.tw/ECW/populace/content/Content.aspx?menu_id=14435) |
+| Import dependence, 2025 (time series) | 99.03% → 94.6% | dataset 8308, right column |
+| Offshore wind target, 2035 | 15.7 → 18.3–19.9 GW | `nccc_offwind_plan_2026` |
+| Geothermal potential | 35 → 30–40 GW (under 0.4 GW shallow and 8 GW deep can be developed) | Energy Administration, 2024-11-29 |
+| Average electricity price, 2025 H1 | 3.75 → 3.76 NT$/kWh (3.7556, without tax) | Central News Agency, 2025-03-28 |
+| Nuclear in Taipower's generation, 2024 | 8.2% → 4.7% (8.2% also held cogeneration and pumped storage) | `taipower_generation_purchases_annual` |
+| Coal stock, 2022 | 41 → 39 days | `taipeitimes_2022_coal_stock` |
+| Full-load hours of offshore wind | 3,500–4,000 → over 3,750, some over 4,200 | `moea_offshore_36_zones` |
+
+**Why 99.0% was wrong:** in the file of dataset 8308 the titles of columns 10 to 16 do not match the values. The column titled as import dependence holds the import share of oil. `data/build_timeseries.py` now recognises the right column by its values, and still works if the agency repairs the file.
+
+**Confirmed:** 13 of the 17 facts, among them 251.44 TWh (2024), 59.8 GW, 18,782 circuit-km and 627 substations (all 2025), and the grid plan of NT$564.5 billion. The targets for 2025 are confirmed and now name what replaced them: renewables 20% in November 2026 and 30% in 2030, solar 31.2 GW and offshore wind 10.9 GW in 2030.
+
+**Still to verify:** wind speed off Changhua (9.5 m/s); 6 sources (`spglobal_2024_tw_lng`, `aea_ammonia_gas_turbines`, `cpc_lng_network`, `moea_tw_re_potential`, `cwa_codis_opendata`, `gsmma_geotex_geothermal`). The note in `data/sources.csv` says which part is open. Some official sites refuse scripts and need a browser.
+
+**Licences:** 9 files are under the Government Open Data License v1 (our two own tables with exceptions, see the note). The CCUS plan is CC BY 4.0 with "no sublicensing". The three CO₂ files state no licence. The hydrogen plan could not be checked. Nothing was removed.
+
+**For Barton to decide:** the blockade cases use 41 days of coal, the source says 39: run them again or keep 41 as an assumption. Keep or remove the five files without a clear licence.
+
 TODO:
  - to run PyPSA-Earth Taiwan!

@@ -63,13 +63,13 @@ Test 2 (2013 weather, 4H, 6 buses, fixed grid), with load shedding allowed so th
 | Peak (4H average) | 47.5 GW | 47.5 GW | 41.4 GW | 40.9 GW (net peak) |
 | Gas | 21% | 51% | 46% | 47.2% |
 | Coal | 55% | 35% | 40% | 31.1% |
-| Nuclear | 15% | 0% | 0% | 8.2% (0 since May 2025) |
+| Nuclear | 15% | 0% | 0% | 4.7% (0 since May 2025) |
 | Renewables | 9% | 12% | 14% | 11.9% |
 | Unserved | 0.41 TWh | 4.60 TWh | 0.83 TWh (peak 1.6 GW, Jun–Aug; 0 with `s_max_pu: 1.0`) | 0 |
 
 The first three columns are without the new gas units in trial operation. With them (the current file), the scale-0.749 results are the same: 834.9 GWh unserved, gas 46%, coal 40%, renewables 14%.
 
-**Demand must match the fleet's scope.** This file is Taipower's system, including purchased power. So demand should be scaled to Taipower-system generation, 251.44 TWh in 2024 (scale 0.749), not to the national total. **To confirm:** 251.44 TWh (excluding wheeling) comes from a search summary; I could not open a Taipower page stating it. It agrees with 2023's implied 247.3 TWh (coal 83.6 TWh at a 33.8% share, [e-info.org.tw](https://e-info.org.tw/node/238379)) and with 2023 sales of 233 TWh. The national total of 288.6 TWh also covers industrial self-generation, such as Mailiao, which is not in this file. With scale 0.749 the model peak is 41.4 GW, against Taipower's official net peak of 40,882 MW in 2024 and 40,752 MW in 2025 (`official/taipower_peak_load_by_year.csv`, [data.gov.tw/dataset/8307](https://data.gov.tw/dataset/8307)).
+**Demand must match the fleet's scope.** This file is Taipower's system, including purchased power. So demand should be scaled to Taipower-system generation, 251.44 TWh in 2024 (scale 0.749), not to the national total. **Confirmed on 2026-12-25** in Taipower's open data (own generation and purchases, `official/taipower_generation_purchases_by_source_annual.csv`, [data.gov.tw/dataset/35392](https://data.gov.tw/dataset/35392)): 251.44 TWh in 2024, 245.46 TWh in 2023 and 252.44 TWh in 2025. Sales were 233.04 TWh in 2023. The national total of 288.6 TWh also covers industrial self-generation, such as Mailiao, which is not in this file. With scale 0.749 the model peak is 41.4 GW, against Taipower's official net peak of 40,882 MW in 2024 and 40,752 MW in 2025 (`official/taipower_peak_load_by_year.csv`, [data.gov.tw/dataset/8307](https://data.gov.tw/dataset/8307)).
 
 **The remaining shortfall is transmission, not generation.** The unserved energy sits at the Taipei bus (`TW0 1`: 87 TWh demand, 3.8 GW local generation). In every snapshot with shedding, the aggregated corridor `TW0 1`–`TW0 4` is at its limit of 0.7 × 13.93 GW = 9.75 GW, while 5.3 GW of gas capacity elsewhere is unused. **The demand per region is being corrected** (the model puts too much of it into Taipei), so this shortage may become much smaller; not tested yet ([log](../notes/log.md), 2026-12-24).
 - Adding the 3.9 GW of new gas units left the unserved energy unchanged at 834.9 GWh.
@@ -111,8 +111,8 @@ An earlier note said "no line at its limit, so it is a capacity shortfall". That
 | --- | --- | --- |
 | `moea_psd_fy2024` | 經濟部《全國電力資源供需報告 113年度》 (MOEA National Power Supply-Demand Report FY2024, prepared by the Energy Administration; 2024 actuals, outlook 2025–2034), [data.gov.tw/dataset/16437](https://data.gov.tw/dataset/16437) | Night peak and capability (Table 3-2, p. 20), renewable targets (Table 3-1, p. 19), thermal plan (Figure 3-3, p. 18), demand growth 1.7%/yr (Section 3.1, p. 7), renewable-share targets (Section 3.2(1), p. 11), storage (Section 3.2(5), p. 17) |
 | `moea_psd_fy2025_press` | MOEA news release on the 114年度 report (2026-06); the full report was not yet published | 2026–2035 outlook: +2.5%/yr, about 26 GW new gas |
-| `smctw_2026_outlook` | Science Media Center Taiwan article (secondary; search summary) | 2026–2035 night-peak growth 2.7%/yr, **to verify** |
-| `ndc_2050_pathway` | 國發會《臺灣2050淨零排放路徑及策略總說明》 (2022-03) | 2050 renewable share 60–70%, **to verify** (PDF blocked by bot protection) |
+| `smctw_2026_outlook` | Science Media Center Taiwan article (secondary source, opened) | 2026–2035 night-peak growth 2.7%/yr |
+| `ndc_2050_pathway` | 國發會《臺灣2050淨零排放路徑及策略總說明》 (2022-03) | 2050 renewable share 60–70%, read on the Executive Yuan's page (the PDF itself refuses scripts) |
 | `gegis_ssp2_26` | GEGIS (Mattsson et al., 2021) in the PyPSA-Earth data bundle | PyPSA-Earth default demand projection (a model projection, not an official forecast) |
 | `derived_moea_growth` | Computed here | 1.7%/yr applied to 2024 generation (not published by anyone) |
 
@@ -161,7 +161,7 @@ The report's Table 3-2 was checked after transcription: each year's reserve marg
 
 **Checks against the official files:** these confirmed several figures taken earlier from search summaries: national generation 2024 of 289.4 TWh, capacities, emission factors and renewable shares. The key-facts table now marks them as downloaded.
 
-The 2024 Taipower-system figure of 251.44 TWh used for demand calibration is still unconfirmed. The official data puts Taipower + IPPs at 243.2 TWh and the national total at 289.4 TWh. 251.44 fits between them if Taipower's purchases from self-generators are included.
+The 2024 Taipower-system figure of 251.44 TWh used for demand calibration is confirmed in Taipower's open data (dataset 35392). Taipower + IPPs is 243.2 TWh and the national total 289.4 TWh. The 8.2 TWh above Taipower + IPPs are about what Taipower buys from cogeneration (5.9 TWh) and from waste and biogas plants (2.4 TWh).
 
 ## Future fleets, 2030 and 2034 (`build_future_powerplants.py`)
 

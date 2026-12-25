@@ -13,7 +13,7 @@ Source: `era5_hersbach2020` via `atlite_hofmann2021` (`cutout-2013-era5-tw.nc`, 
 | 100 m mean wind speed (annual) | **6.93 m/s** | **6.62 m/s** | 2018 was ~4.5% wind-weaker |
 | 100 m mean wind — Winter (Nov–Feb) | **8.43 m/s** | **8.19 m/s** | Driven by NE monsoon |
 | 100 m mean wind — Summer (Jun–Sep) | **5.66 m/s** | **5.59 m/s** | SW monsoon / summer doldrums |
-| Changhua offshore cell (`120.0°E, 24.0°N`) | **9.52 m/s** (P90 `17.82`) | **9.30 m/s** (P90 `17.98`) | Matches MOEA/ITRI `9–10+ m/s` |
+| Changhua offshore cell (`120.0°E, 24.0°N`) | **9.52 m/s** (P90 `17.82`) | **9.30 m/s** (P90 `17.98`) | An official value to compare with (`9–10+ m/s`) is still to verify |
 | Solar GHI (annual mean / sum) | **184.6 W/m²** (`1,617.3 kWh/m²/yr`) | **187.7 W/m²** (`1,644.3 kWh/m²/yr`) | Direct share `63.2%` vs. `64.5%` |
 | 2 m air temperature (mean / min / max) | **22.67 °C** (`0.5` / `34.6 °C`) | **22.92 °C** (`-5.1` / `33.8 °C`) | Warmer mean in 2018 |
 | Surface runoff (annual sum) | **509.5 mm/yr** | **461.1 mm/yr** | Drier in 2018 |
@@ -78,7 +78,7 @@ From `data/official/moeaea_solar_approvals_by_county_kW.csv` (`moeaea_solar_appr
 4. **Pingtung County (屏東縣):** `2,128.5 MW` (`10.1%`)
 5. **Chiayi County (嘉義縣):** `1,996.7 MW` (`9.5%`)
 
-Official 2050 Net-Zero targets (`ndc_2050_wind_solar`, `ndc_2050_geothermal`, `ndc_2050_forward_energy`): **Solar PV 40–80 GW** (`50–100 TWh/yr`), **Offshore Wind 40–55 GW** (fixed + floating), **Geothermal 3.0–6.2 GW** (against `30–40 GW` MOEA/ITRI theoretical onshore potential), **Biomass 1.4–1.8 GW**, and **Ocean Energy 1.3–7.5 GW**.
+Official 2050 Net-Zero targets (`ndc_2050_wind_solar`, `ndc_2050_geothermal`, `ndc_2050_forward_energy`): **Solar PV 40–80 GW** (`50–100 TWh/yr`), **Offshore Wind 40–55 GW** (fixed + floating), **Geothermal 3.0–6.2 GW** (against `30–40 GW` theoretical potential, of which under `0.4 GW` shallow and under `8 GW` deep can be developed; Energy Administration, 2024-11-29), **Biomass 1.4–1.8 GW**, and **Ocean Energy 1.3–7.5 GW**.
 
 ---
 
@@ -88,11 +88,11 @@ Beyond global ERA5 reanalysis, Taiwan-origin official datasets provide direct gr
 
 | Technology | ERA5 / Atlite Model CF | MOEA FiT Official Benchmark (`taiwan_cost_benchmarks.csv`) | Actual Taiwan National Fleet (`2016–2025`, MOEA CSVs) | Key Takeaway |
 | --- | --- | --- | --- | --- |
-| **Solar PV** | 13.2% (2013) / 13.3% (2018) | `1,250 h/yr` (`14.3%`, 2026 FiT) | **11.9–14.3%** (`13.3%` in 2024, `12.8%` in 2025) | ERA5 matches national fleet average closely; CWA ground stations show ~2× north–south gap (`2.2–2.6` vs. `3.9–4.7 kWh/m²/day`). |
+| **Solar PV** | 13.2% (2013) / 13.3% (2018) | `1,250 h/yr` (`14.3%`, 2026 FiT) | **11.9–14.3%** (`13.3%` in 2024, `12.8%` in 2025) | ERA5 matches national fleet average closely; CWA ground stations show ~2× north–south gap (`2.2–2.6` vs. `3.9–4.7 kWh/m²/day`, to verify). |
 | **Onshore Wind** | 11.6% (2013) / 10.9% (2018) | `2,500 h/yr` (`28.5%`, 2026 FiT) | **25.0–28.6%** (`2016–2018` onshore-only fleet) | **Major ERA5 bias:** 0.3° grid smooths coastal plains with mountains, understating real coastal onshore CF by >2×. |
-| **Offshore Wind** | AC `36.3%` / DC `52.9%` / Float `50.0%` | `3,750 h/yr` (`42.8%`, 2023 FiT) | Combined wind **36.5%** (2024) / **33.1%** (2025); Strait parks **35–45%** (`3,500–4,000 h/yr`) | ERA5 brackets MOEA's `42.8%` FiT benchmark and operational Strait parks. |
+| **Offshore Wind** | AC `36.3%` / DC `52.9%` / Float `50.0%` | `3,750 h/yr` (`42.8%`, 2023 FiT) | Combined wind **36.5%** (2024) / **33.1%** (2025); Strait parks in operation over **42.8%** (`3,750 h/yr`), some over `4,200 h/yr` | ERA5 brackets MOEA's `42.8%` FiT benchmark and operational Strait parks. |
 | **Conventional Hydro** | Normalized `4.36 TWh/yr` (~23.4% CF) | Small hydro `4,000 h/yr` (`45.7%`, 2026 FiT) | **16.5%** (2020 drought, `3.0 TWh`) – **35.9%** (2016, `6.6 TWh`); `29.6%` in 2025 | Real hydro swings >2× between drought and typhoon years. |
-| **Geothermal** | Dispatchable (Sensitivity D, 6 GW cap) | `6,700 h/yr` (`76.5%`, 2026 FiT) | 39–60% on early pilot plants (`7.5 MW` in 2025) | **MOEA GSMMA GeoTEX** (405 wells): `~989 MW` shallow (1–3 km) & `~40 GW` deep (3–6 km); 80% in Tatun (`245 °C`), Yilan (`>4,000 m` well), Hualien Ruisui (`184 °C`), Taitung (`140–174 °C`). |
+| **Geothermal** | Dispatchable (Sensitivity D, 6 GW cap) | `6,700 h/yr` (`76.5%`, 2026 FiT) | 39–60% on early pilot plants (`7.5 MW` in 2025) | **MOEA GSMMA GeoTEX** (405 wells): `~989 MW` shallow (1–3 km) & `~40 GW` deep (3–6 km); 80% in Tatun (`245 °C`), Yilan (`>4,000 m` well), Hualien Ruisui (`184 °C`), Taitung (`140–174 °C`). Confirmed: `989 MW` and `40 GW`; the rest is to verify. |
 
 Key Taiwan-origin open/official portals registered in `data/sources.csv`: **CWA CODiS & OpenData** (`cwa_codis_opendata`, `O-A0091-001`), **MOEA GSMMA GeoTEX** (`gsmma_geotex_geothermal`), and **MOEA 36 Offshore Wind Potential Sites & Phase 3 Block Development** (`moea_offshore_36_zones`).
 

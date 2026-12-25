@@ -54,15 +54,16 @@
    "scope": "Taipower system",
    "year": 2024,
    "mix_share": {
-    "gas": 0.472,
-    "coal": 0.311,
-    "oil": 0.014,
-    "nuclear": 0.082,
-    "renewables": 0.119,
-    "other": 0.002
+    "gas": 0.4723,
+    "coal": 0.3111,
+    "oil": 0.0137,
+    "nuclear": 0.0466,
+    "renewables": 0.1194,
+    "storage": 0.0122,
+    "other": 0.0247
    },
-   "source": "Taipower (via search summary)",
-   "evidence": "search_summary"
+   "source": "Taipower: generation and purchases by energy source (annual)",
+   "evidence": "downloaded"
   },
   {
    "label": "Taiwan (national) 2024",

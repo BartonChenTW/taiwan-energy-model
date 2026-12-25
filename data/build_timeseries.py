@@ -74,6 +74,7 @@ INDICATORS = [
     ("負載率(%)", "load_factor", "System load factor", "負載率", "%"),
     ("線路損失率(%)", "line_losses", "Line losses", "線路損失率", "%"),
     ("進口能源依存度(%)", "import_dependence", "Imported energy dependence", "進口能源依存度", "%"),
+    ("能源進口率(%)", "import_share", "Imported share of energy supply", "能源進口率", "%"),
 ]
 
 
@@ -299,6 +300,24 @@ def row(series, en, zh, kind, year, value, unit, scope, source_id, locator="", n
             "evidence": evidence or src.evidence, "note": note}
 
 
+def import_dependence(ind):
+    """Import dependence by year, and where it stands in the Energy Administration's file.
+
+    In the file of dataset 8308 the titles of columns 10 to 16 do not match the values below them
+    (checked 2026-12-25): the values under 進口能源依存度 are the oil dependence, and the import
+    dependence stands one column earlier. The oil value is above the import share of all energy
+    (能源進口率) in every year, which the true value cannot be; that decides which column is read,
+    so this also works once the agency corrects its file.
+    """
+    col, share = "進口能源依存度(%)", ind["能源進口率(%)"]
+    if (ind[col] < share).all():
+        return ind[col], f"column {col}"
+    pos = ind.columns.get_loc(col) - 1
+    values = ind.iloc[:, pos]
+    assert values.between(85, 100).all() and (values < share).all(), "import dependence: check the columns of dataset 8308"
+    return values, f"column {pos + 2}, titled {ind.columns[pos]}: the titles of columns 10-16 do not match the values"
+
+
 def main():
     rows = []
     gen = pd.read_csv(OFF / "moeaea_generation_by_source_annual.csv", encoding="utf-8-sig").set_index("西元年")
@@ -328,10 +347,12 @@ def main():
             if col in cap.columns:
                 rows.append(row(f"capacity_{sid}", f"Capacity: {en}", f"裝置容量：{zh}", "history", year,
                                 cap.loc[year, col] / 1e3, "GW", "Taiwan (national)", CAP, f"column {col}"))
+    dependence, dependence_locator = import_dependence(ind)
     for year in ind.index:
         for col, sid, en, zh, unit in INDICATORS:
-            if pd.notna(ind.loc[year, col]):
-                rows.append(row(sid, en, zh, "history", year, ind.loc[year, col], unit, "Taiwan (national)", IND, f"column {col}"))
+            values, locator = (dependence, dependence_locator) if sid == "import_dependence" else (ind[col], f"column {col}")
+            if pd.notna(values[year]):
+                rows.append(row(sid, en, zh, "history", year, values[year], unit, "Taiwan (national)", IND, locator))
     for year in peak.index:
         rows.append(row("peak_load", "Peak load (day)", "尖峰負載（日間）", "history", year,
                         peak.loc[year, "尖峰負載(MW)"] / 1e3, "GW", "Taipower system", PEAK, "column 尖峰負載(MW)"))

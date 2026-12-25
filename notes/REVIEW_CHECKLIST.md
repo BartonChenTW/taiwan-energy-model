@@ -19,7 +19,7 @@ Items Claude decided or assumed without your confirmation. Tick them off, or not
 
 ## Demand
 
-- [ ] **Scale 0.749**: demand calibrated to Taipower-system generation of **251.44 TWh (2024)**. I could not open a Taipower page stating this figure; it came from a search summary. It agrees with 2023's implied 247.3 TWh ([e-info.org.tw](https://e-info.org.tw/node/238379)).
+- [ ] **Scale 0.749**: demand calibrated to Taipower-system generation of **251.44 TWh (2024)**. Confirmed on 2026-12-25 in Taipower's open data (dataset 35392: 251.4447 TWh).
 - [ ] **Demand profile shape**: GEGIS 2030 profile, scaled. The 4H-average peak is 41.4 GW, against Taipower's official net peak of 40,882 MW (2024).
 
 ## Model settings
@@ -36,7 +36,7 @@ Items Claude decided or assumed without your confirmation. Tick them off, or not
 
 ## Taiwan energy data page (`docs/taiwan-data.html`)
 
-- [ ] **12 key figures marked "To verify"** (14 confirmed from official downloads on 2026-09-24) in `data/taiwan_key_facts.csv` come from search summaries. Check them against the linked source (ideally the Energy Administration statistics database) and change `evidence` to `page_opened` or `downloaded`.
+- [ ] **1 key figure marked "To verify"** in `data/taiwan_key_facts.csv`: the wind speed off Changhua (9.5 m/s at 100 m). The other 16 were checked at the source on 2026-12-25 (see `notes/log.md`). No official page with this value was found; the project's own weather data gives 9.52 m/s.
 - [ ] **Catalogue content and notes are in English only**; dataset names are bilingual.
 - [ ] **Report transcription** (`official/taiwan_projections_targets.csv`): Tables 3-1 and 3-2 of the 113年度 supply-demand report were typed in by hand. The consistency checks pass, but a second look at the PDF (`official/moea_power_supply_demand_report_20260609.pdf`, printed pp. 19–20, PDF pp. 23–24) would help.
 - [ ] **Which outlook to use for future scenarios:** the 113年度 report (+1.7%/yr, full PDF) or the 114年度 report (+2.5%/yr, news release only so far).
@@ -54,7 +54,7 @@ Items Claude decided or assumed without your confirmation. Tick them off, or not
 
 ## Sources (`data/sources.csv`)
 
-- [ ] **NDC 2050 pathway (60–70% renewables):** from a search summary. The PDF blocks scripted downloads (HTTP 403); download it by hand into `data/official/`, check the figure and page, then set `evidence`, `local_file` and `sha256` in `sources.csv`.
+- [ ] **NDC 2050 pathway (60–70% renewables):** confirmed on the Executive Yuan's page (2026-12-25). The PDF itself is still needed for the CO₂ storage volume; it blocks scripted downloads (HTTP 403); download it by hand into `data/official/`, check the figure and page, then set `evidence`, `local_file` and `sha256` in `sources.csv`.
 - [ ] **Night-peak growth 2026–2035 (2.7%/yr):** from a secondary article (Science Media Center Taiwan), not MOEA. Replace it with the MOEA 114年度 report when it is published on data.gov.tw/dataset/16437.
 - [ ] **Titles of the MOEA news release and the SMC article** are not recorded (left empty rather than guessed). Add them from the pages.
 - [ ] **Publication date of the 113年度 report:** the text cites data of 2025-08-15, and the open-data file was updated 2026-06-09. The exact publication date is not in the PDF.
@@ -78,10 +78,10 @@ Items Claude decided or assumed without your confirmation. Tick them off, or not
 
 ## Energy security (`docs/energy-security.html`, blockade mode)
 
-- [ ] **Fuel stocks.** All from secondary sources, still to verify against official pages:
-  - LNG about 11 days, with a legal minimum of 7 days rising to 14 days from 2027 (S&P Global 2024; Energy Administration page);
-  - coal about 41 days (Taipei Times 2022, quoting Taipower);
-  - oil 146 days in 2022 and over 100 days in 2026 (Taipei Times 2026, Global Taiwan Institute 2022).
+- [ ] **Fuel stocks.** All sources opened on 2026-12-25, except S&P Global (refuses scripts):
+  - LNG more than 11 days (Taipei Times 2026), with a legal minimum of 11 days in 2025 and 14 days from 2027 (Energy Administration page);
+  - coal 39 days (Taipei Times 2022, quoting the minister). The model uses 41 days: decide on new blockade runs;
+  - oil 146 days in 2022 and over 100 days in 2026 (Taipei Times 2022 and 2026).
   - The model uses 100 days of oil.
 - [ ] **Stock sharing.** Stock = stock days × the power plants' average daily fuel use, so power gets its proportional share of the national stock. Check whether power has priority, or a separate reserve, in the rules.
 - [ ] **Standby and retired coal units** (`levers.STANDBY_UNITS`):
@@ -124,7 +124,7 @@ Items Claude decided or assumed without your confirmation. Tick them off, or not
 - [ ] **New nuclear reaches 41 GW in 2050**, because nothing limits it per site. Decide on a cap, e.g. the sandbox's 5 Lungmen-size plants (6.75 GW) or a siting study, and rerun.
 - [ ] **Offshore wind bands** (AC up to 60 km from shore, DC beyond; depth ≤ 50 m) and no floating wind: check against the MOEA zones of potential and the round-3 zones.
 - [ ] **Car number 7.2 million** (search summary, MOTC 2022) drives EV charger and battery sizes. Check it against the MOTC registration statistics.
-- [ ] **Sensitivity inputs**, all from search summaries, to verify:
+- [ ] **Sensitivity inputs.** Prices and costs confirmed at the source on 2026-12-25; the choice of values is still yours to check:
   - H₂ import price 90 €/MWh, between Japan's US$2/kg 2050 target and about US$4.4/kg for Australian ammonia;
   - geothermal 4.22 million €/MW (IRENA 2023 weighted average) and a 6 GW cap (2050 pathway target);
   - floating wind at 50–1,000 m depth and 2 MW/km², with no exclusion zones.

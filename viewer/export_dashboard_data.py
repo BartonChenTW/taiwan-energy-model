@@ -401,6 +401,20 @@ def _fleet_and_mix(n):
     }
 
 
+def build_actual_mix():
+    """Reported generation mix (data/official/taiwan_electricity_statistics.csv); needs no model run."""
+    stats = pd.read_csv(ROOT / "data/official/taiwan_electricity_statistics.csv")
+    actual = []
+    for (scope, year), grp in stats[stats.statistic.str.startswith("share_")].groupby(["scope", "year"], sort=False):
+        shares = {r.statistic.replace("share_", "").replace("pumped_storage", "storage"): r.value / 100
+                  for _, r in grp.iterrows()}
+        shares["other"] = max(0.0, 1 - sum(shares.values()))
+        actual.append({"label": f"{scope} {year}", "scope": scope, "year": int(year),
+                       "mix_share": {k: _r(v, 4) for k, v in shares.items()},
+                       "source": grp.source_name.iloc[0], "evidence": grp.evidence.iloc[0]})
+    return actual
+
+
 def build_comparison(repo, featured_path):
     """PyPSA-Earth default inputs vs Taiwan official inputs vs reported statistics."""
     default_path = repo / DEFAULT_DATA_RUN
@@ -410,14 +424,6 @@ def build_comparison(repo, featured_path):
     taiwan = _fleet_and_mix(pypsa.Network(str(featured_path)))
     stats = pd.read_csv(ROOT / "data/official/taiwan_electricity_statistics.csv")
     peak = pd.read_csv(ROOT / "data/official/taipower_peak_load_by_year.csv", encoding="utf-8-sig")
-    actual = []
-    for (scope, year), grp in stats[stats.statistic.str.startswith("share_")].groupby(["scope", "year"], sort=False):
-        shares = {r.statistic.replace("share_", "").replace("pumped_storage", "storage"): r.value / 100
-                  for _, r in grp.iterrows()}
-        shares["other"] = max(0.0, 1 - sum(shares.values()))
-        actual.append({"label": f"{scope} {year}", "scope": scope, "year": int(year),
-                       "mix_share": {k: _r(v, 4) for k, v in shares.items()},
-                       "source": grp.source_name.iloc[0], "evidence": grp.evidence.iloc[0]})
     peak_2024 = int(peak.loc[peak["年度"] == 2024, "尖峰負載(MW)"].iloc[0])
     total_2024 = stats.query("statistic == 'generation_total' and year == 2024")
     return {
@@ -426,7 +432,7 @@ def build_comparison(repo, featured_path):
                     "note": "powerplantmatching fleet + IRENA 2023 top-up; GEGIS 2030 demand (unscaled); mix from a run with demand x 0.86"},
         "taiwan": {**taiwan, "demand_TWh": _r(taiwan["demand_TWh"], 1), "peak_GW": _r(taiwan["peak_GW"], 1),
                    "note": "Taipower unit list 2026-09-24 (+ new units); demand scaled to Taipower system 2024"},
-        "actual_mix": actual,
+        "actual_mix": build_actual_mix(),
         "reference": {
             "peak_GW_2024": _r(peak_2024 / 1e3, 2),
             "demand_TWh_2024": {r.scope: r.value for _, r in total_2024.iterrows()},
@@ -1159,6 +1165,15 @@ def _deep_merge(a, b):
     return out
 
 
+def pathway_sources():
+    """Records of data/sources.csv shown on the 2050 page; needs no model run."""
+    src = pd.read_csv(ROOT / "data" / "sources.csv", dtype=str).fillna("").set_index("source_id")
+    missing = [i for i in PATHWAY_SOURCES if i not in src.index]
+    assert not missing, f"pathway sources not in sources.csv: {missing}"
+    keep = ["short_cite", "title", "title_en", "publisher", "published", "landing_url", "file_url", "origin", "evidence", "note"]
+    return [{"source_id": i, **src.loc[i, keep].to_dict()} for i in PATHWAY_SOURCES]
+
+
 def export_sector_pathway(repo, out):
     """Myopic sector-coupled pathways (central and sensitivities) for docs/sector-draft.html#pathway."""
     import re
@@ -1208,11 +1223,7 @@ def export_sector_pathway(repo, out):
                       "objective_EUR": y["objective_EUR"], "load_shedding_TWh": y["load_shedding_TWh"],
                       "nuclear_GW": (y["capacity_by_group_GW"].get("nuclear") or {}).get("total_GW", 0.0),
                       "imports_TWh": y["imports_TWh"]})
-    src = pd.read_csv(ROOT / "data" / "sources.csv", dtype=str).fillna("").set_index("source_id")
-    missing = [i for i in PATHWAY_SOURCES if i not in src.index]
-    assert not missing, f"pathway sources not in sources.csv: {missing}"
-    keep = ["short_cite", "title", "title_en", "publisher", "published", "landing_url", "file_url", "origin", "evidence", "note"]
-    sources = [{"source_id": i, **src.loc[i, keep].to_dict()} for i in PATHWAY_SOURCES]
+    sources = pathway_sources()
     (out / "sector_pathway.json").write_text(json.dumps({"generated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
                                                          "currency": CURRENCY, "pathways": payload,
                                                          "import_sweep": sweep, "sources": sources}, indent=1), encoding="utf-8")

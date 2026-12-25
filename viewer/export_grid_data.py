@@ -77,8 +77,11 @@ OFFICIAL_GRID_STATS = {
             "role_zh": "接受 69 kV 區域輸電電力，降壓為 22/11 kV 配電饋線供一般用戶。",
         },
     ],
+    "as_of": 2025,
     "source_id": "taipower_transmission_stats",
-    "evidence": "search_summary",
+    "evidence": "page_opened",
+    # Cable lengths by voltage and the counts of E/S, P/S and D/S are not in the report; no source found yet.
+    "split_evidence": "search_summary",
 }
 
 RESILIENCE_PLAN = {
@@ -86,7 +89,7 @@ RESILIENCE_PLAN = {
     "title_zh": "強化電網韌性建設計畫（2022–2032 年）",
     "total_billion_ntd": 564.5,
     "source_id": "taipower_grid_resilience_2022",
-    "evidence": "search_summary",
+    "evidence": "page_opened",
     "pillars": [
         {
             "key": "decentralisation",
@@ -412,8 +415,8 @@ FUEL_PORTS_AND_STOCKS = [
         "capacity_zh": "2,400 MW 超超臨界燃煤",
         "lat": 25.1200,
         "lon": 121.2991,
-        "stock_rule_en": "~41 days Taipower coal stockpile (search summary; varies seasonally)",
-        "stock_rule_zh": "台電燃煤安全存量約 41 天（搜尋摘要參考值，隨季變動）",
+        "stock_rule_en": "National coal stock: 39 days (Ministry of Economic Affairs, August 2022)",
+        "stock_rule_zh": "全國燃煤存量 39 天（經濟部，2022 年 8 月）",
     },
     {
         "category": "coal_port",
@@ -435,7 +438,7 @@ FUEL_PORTS_AND_STOCKS = [
         "lat": 23.8031,
         "lon": 120.1905,
         "stock_rule_en": "Petroleum Administration Act: >=60 days industry + >=30 days govt oil stockpile",
-        "stock_rule_zh": "《石油管理法》規定：石油業者 >=60 天 + 政府儲油 >=30 天（實務逾 100–146 天）",
+        "stock_rule_zh": "《石油管理法》規定：石油業者 >=60 天 + 政府儲油 >=30 天（實際存量 2022 年 146 天，2026 年逾 100 天）",
     },
     {
         "category": "coal_port",
@@ -467,19 +470,19 @@ FUEL_PORTS_AND_STOCKS = [
         "capacity_zh": "北部石油煉製與油料調度中心",
         "lat": 25.0250,
         "lon": 121.3010,
-        "stock_rule_en": "Statutory oil reserves >=90 days total (reported >100–146 days actual)",
-        "stock_rule_zh": "法定石油儲量合計 >=90 天（公開摘要實績常逾 100–146 天）",
+        "stock_rule_en": "Statutory oil reserves >=90 days total (actual: 146 days in 2022, over 100 days in 2026)",
+        "stock_rule_zh": "法定石油儲量合計 >=90 天（實際存量 2022 年 146 天，2026 年逾 100 天）",
     },
     {
         "category": "lng_rule",
         "name_en": "Statutory LNG Safety Stock Schedule",
         "name_zh": "天然氣事業法定安全存量與儲槽容積規範",
-        "capacity_en": "Safety stock: at least 8 d (2024) -> 14 d (2027). To verify: 7 d (2019), 11 d (2025)",
-        "capacity_zh": "安全存量天數：至少8天(2024) -> 14天(2027)。待查證：7天(2019)、11天(2025)",
+        "capacity_en": "Safety stock, legal minimum: 7 d (2019) -> 8 d (2022) -> 11 d (2025) -> 14 d (2027)",
+        "capacity_zh": "法定安全存量天數：7天(2019) -> 8天(2022) -> 11天(2025) -> 14天(2027)",
         "lat": 25.0455,
         "lon": 121.0608,
-        "stock_rule_en": "Required tank volume, to verify: 16 d (2022–24) -> 20 d (2025–26) -> 24 d (2027+)",
-        "stock_rule_zh": "法定儲槽容積天數（待查證）：16天(2022-24) -> 20天(2025-26) -> 24天(2027起)",
+        "stock_rule_en": "Required storage capacity: 15 d (2019) -> 16 d (2022) -> 20 d (2025) -> 24 d (2027)",
+        "stock_rule_zh": "法定儲槽容積天數：15天(2019) -> 16天(2022) -> 20天(2025) -> 24天(2027)",
     },
 ]
 

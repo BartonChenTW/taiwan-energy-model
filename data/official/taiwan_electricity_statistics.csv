@@ -1,13 +1,14 @@
 statistic,value,unit,year,scope,source_name,link,evidence,note
-generation_total,251.44,TWh,2024,Taipower system,Taipower (via search summary),,search_summary,Taipower-system generation excluding wheeling; I could not open a Taipower page stating it. Consistent with 2023's implied 247.3 TWh
-sales_total,233.0,TWh,2023,Taipower system,e-info.org.tw 238379,https://e-info.org.tw/node/238379,search_summary,Taipower electricity sales in 2023
-generation_coal,83.6,TWh,2023,Taipower system,e-info.org.tw 238379,https://e-info.org.tw/node/238379,search_summary,33.8% of Taipower-system generation in 2023
-generation_gas,108.3,TWh,2023,Taipower system,e-info.org.tw 238379,https://e-info.org.tw/node/238379,search_summary,43.8% of Taipower-system generation in 2023
-share_gas,47.2,%,2024,Taipower system,Taipower (via search summary),,search_summary,
-share_coal,31.1,%,2024,Taipower system,Taipower (via search summary),,search_summary,
-share_oil,1.4,%,2024,Taipower system,Taipower (via search summary),,search_summary,
-share_nuclear,8.2,%,2024,Taipower system,Taipower (via search summary),,search_summary,
-share_renewables,11.9,%,2024,Taipower system,Taipower (via search summary),,search_summary,Includes hydro and waste/biogas from cogeneration
+generation_total,251.44,TWh,2024,Taipower system,Taipower: generation and purchases by energy source (annual),https://data.gov.tw/dataset/35392,downloaded,"Own generation and purchases, all energy sources"
+sales_total,233.04,TWh,2023,Taipower system,Taipower: electricity sales by use (annual),https://data.gov.tw/dataset/35392,downloaded,"Taipower electricity sales, all uses"
+generation_coal,83.60,TWh,2023,Taipower system,Taipower: generation and purchases by energy source (annual),https://data.gov.tw/dataset/35392,downloaded,34.1% of Taipower-system generation in 2023 (245.5 TWh)
+generation_gas,108.33,TWh,2023,Taipower system,Taipower: generation and purchases by energy source (annual),https://data.gov.tw/dataset/35392,downloaded,44.1% of Taipower-system generation in 2023 (245.5 TWh)
+share_gas,47.23,%,2024,Taipower system,Taipower: generation and purchases by energy source (annual),https://data.gov.tw/dataset/35392,downloaded,
+share_coal,31.11,%,2024,Taipower system,Taipower: generation and purchases by energy source (annual),https://data.gov.tw/dataset/35392,downloaded,
+share_oil,1.37,%,2024,Taipower system,Taipower: generation and purchases by energy source (annual),https://data.gov.tw/dataset/35392,downloaded,
+share_nuclear,4.66,%,2024,Taipower system,Taipower: generation and purchases by energy source (annual),https://data.gov.tw/dataset/35392,downloaded,"Corrected from 8.2, which was nuclear, cogeneration and pumped storage together"
+share_renewables,11.94,%,2024,Taipower system,Taipower: generation and purchases by energy source (annual),https://data.gov.tw/dataset/35392,downloaded,"Solar, wind, hydro without pumped storage, waste and biogas, biomass, geothermal"
+share_pumped_storage,1.22,%,2024,Taipower system,Taipower: generation and purchases by energy source (annual),https://data.gov.tw/dataset/35392,downloaded,
 generation_total,289.39,TWh,2024,Taiwan (national),Energy Administration: generation by source (annual),https://data.gov.tw/dataset/16481,downloaded,
 share_coal,39.16,%,2024,Taiwan (national),Energy Administration: generation by source (annual),https://data.gov.tw/dataset/16481,downloaded,
 share_gas,42.33,%,2024,Taiwan (national),Energy Administration: generation by source (annual),https://data.gov.tw/dataset/16481,downloaded,

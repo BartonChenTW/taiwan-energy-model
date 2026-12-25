@@ -6,7 +6,7 @@ Reference note documenting Taiwan's transmission/distribution system, OpenStreet
 
 ## 1. Official Transmission & Substation Inventory
 
-Source: `taipower_transmission_stats` (`search_summary` of Taipower operating/sustainability statistics — direct subpage URL and report year to confirm in `notes/todo.md`).
+Source: `taipower_transmission_stats` (`page_opened`): [Taipower sustainability report 2025, printed p. 17](https://service.taipower.com.tw/csr/report/PgN/2025%E5%8F%B0%E9%9B%BB%E7%B6%93%E7%87%9F%E6%A6%82%E6%B3%81.pdf), end of 2025. **To verify** (not in the report): the underground cables and the counts of E/S, P/S and D/S below.
 
 - **Transmission lines:** **18,782 circuit-km** total (overhead + underground, across 345 kV, 161 kV, and 69 kV).
 - **Distribution lines:** **444,649 circuit-km**.
@@ -24,7 +24,7 @@ Source: `taipower_transmission_stats` (`search_summary` of Taipower operating/su
 | **D/S** | Distribution (一次配電變電所) | 161 / 22–11 kV | 257 | Direct 161 kV step-down for dense urban loads & science parks |
 | **S/S** | Secondary (二次變電所) | 69 / 22–11 kV | 280 | Step 69 kV regional lines down to 22/11 kV feeders |
 
-Open candidate dataset (`taipower_feeder_capacity`, `search_summary`): Taipower's Renewable Grid-Connection Portal and `data.gov.tw` county-level ZIP/CSV releases provide 11/22.8 kV distribution feeder remaining hosting capacities with TWD67 coordinates and 69/161 kV substation remaining capacity PDF tables.
+Open candidate dataset (`taipower_feeder_capacity`, `page_opened`): Taipower's Renewable Grid-Connection Portal and [data.gov.tw/dataset/161874](https://data.gov.tw/dataset/161874) provide distribution feeder remaining hosting capacities with TWD67 coordinates and 69/161 kV substation remaining capacity PDF tables.
 
 ---
 
@@ -89,7 +89,7 @@ In Test 2 (`config_tw_test2_highs.yaml`), **Corridor 3 (`TW0 1 ↔ TW0 4`)** rea
 
 ## 4. Resilience Plan, Trunk Upgrades, Storage & Smart Grid
 
-### 4.1 10-Year Grid Resilience Strengthening Plan (`taipower_grid_resilience_2022`, `search_summary`)
+### 4.1 10-Year Grid Resilience Strengthening Plan (`taipower_grid_resilience_2022`, `page_opened`)
 
 Total investment **NT$564.5 billion** (2022–2032):
 - **Force decentralisation (~NT$437.9B):** Direct power plant lines to science/industrial parks, local green-energy consumption, breaking up over-concentrated Longtan / Zhongliao / Longqi hubs, adding urban nodes (Daan, Wanlong), multi-tier dispatch.
@@ -110,7 +110,7 @@ Total investment **NT$564.5 billion** (2022–2032):
 
 ## 5. Natural Gas, Coal & Oil Supply Networks
 
-Sources: `moea_psd_fy2024` (p. 15 / PDF p. 19, `downloaded`), `cpc_lng_network`, `moeaea_lng_safety_stock`, `taipeitimes_2022_coal_stock`, `gti_2022_stockpiles` (`search_summary`).
+Sources: `moea_psd_fy2024` (p. 15 / PDF p. 19, `downloaded`), `moeaea_lng_safety_stock`, `taipeitimes_2022_coal_stock`, `gti_2022_stockpiles` (`page_opened`), `cpc_lng_network` (`search_summary`: tank sizes and dates to verify).
 
 ### 5.1 Seven LNG Receiving Terminals
 
@@ -127,8 +127,8 @@ Sources: `moea_psd_fy2024` (p. 15 / PDF p. 19, `downloaded`), `cpc_lng_network`,
 ### 5.2 Figure-8 Pipeline Topology, Coal/Oil Ports & Stockpiles
 
 - **Gas pipeline network:** Paired **western subsea spine** (`Yongan–Tongxiao #1/#2`, `Taichung–Tongxiao`, `Tongxiao–Datan #1/#2`) and **western onshore trunk**, plus southern power-plant onshore ring (`Intercontinental–Talin–Nanpu–Hsinta–Yongan`), forming mutual north–south redundancy ("figure-8" network).
-- **LNG statutory reserves (`moea_psd_fy2024` p. 15):** at least **8 d** in 2024, rising to **14 d** by 2027. **To verify** (not in that report): 7 d in 2019 (`moeaea_lng_safety_stock`, `search_summary`), 11 d in 2025, and a minimum tank volume of 16 d (2022–24) → 20 d (2025–26) → 24 d (2027+); no source is recorded for the last two.
-- **Coal & Oil:** Major coal import ports serve `Linkou` (2,400 MW), `Taichung` (5,500 MW + indoor coal domes), `Mailiao`, `Kaohsiung Talin/Hsinta`, and east-coast `Ho-Ping` (1,308.6 MW). Taipower coal stockpiles sit around **~41 days** (`taipeitimes_2022_coal_stock`, `search_summary`). Petroleum reserves operate via CPC Taoyuan, CPC Dalin, and FPCC Mailiao refineries under the Petroleum Administration Act (`>=60 d` industry + `>=30 d` government = `>=90 d` statutory; reported `>100–146 d`).
+- **LNG statutory reserves (`moeaea_lng_safety_stock`, table on the page; `moea_psd_fy2024` p. 15 agrees):** at least **7 d** in 2019, **8 d** from 2022, **11 d** from 2025 and **14 d** from 2027. Required storage capacity: 15 d (2019) → 16 d (2022) → 20 d (2025) → 24 d (2027).
+- **Coal & Oil:** Major coal import ports serve `Linkou` (2,400 MW), `Taichung` (5,500 MW + indoor coal domes), `Mailiao`, `Kaohsiung Talin/Hsinta`, and east-coast `Ho-Ping` (1,308.6 MW). The national coal stock was **39 days** in August 2022 (`taipeitimes_2022_coal_stock`; the blockade cases still use 41 days). Petroleum reserves operate via CPC Taoyuan, CPC Dalin, and FPCC Mailiao refineries under the Petroleum Administration Act (`>=60 d` industry + `>=30 d` government = `>=90 d` statutory; actual `146 d` in 2022, `>100 d` in 2026).
 
 ---
 

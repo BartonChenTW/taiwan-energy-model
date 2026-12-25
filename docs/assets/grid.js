@@ -111,16 +111,16 @@
     const tiles = [
       {
         val: `${fmtNum(off.transmission_ckt_km)} <span class="unit">${pick("ckt-km", "回線公里")}</span>`,
-        lbl: pick("Transmission lines (search summary)", "輸電線路總長（待查原始年報）"),
+        lbl: pick(`Transmission lines (end of ${off.as_of})`, `輸電線路總長（${off.as_of} 年底）`),
         sub: pick(
-          `Incl. ${fmtNum(off.underground_cable_ckt_km.total, 0)} ckt-km underground; dist. ${fmtNum(off.distribution_ckt_km)} ckt-km`,
-          `含地下電纜 ${fmtNum(off.underground_cable_ckt_km.total, 0)} 回線公里；配電 ${fmtNum(off.distribution_ckt_km)} 回線公里`
+          `Incl. ${fmtNum(off.underground_cable_ckt_km.total, 0)} ckt-km underground (to verify); dist. ${fmtNum(off.distribution_ckt_km)} ckt-km`,
+          `含地下電纜 ${fmtNum(off.underground_cable_ckt_km.total, 0)} 回線公里（待查證）；配電 ${fmtNum(off.distribution_ckt_km)} 回線公里`
         ),
       },
       {
         val: `${fmtNum(off.substations_total)} <span class="unit">${pick("sites", "座")}</span>`,
-        lbl: pick("Taipower substations (E/S–S/S)", "全台各級變電所總數"),
-        sub: "37 E/S · 53 P/S · 257 D/S · 280 S/S",
+        lbl: pick(`Taipower substations (end of ${off.as_of})`, `全台各級變電所總數（${off.as_of} 年底）`),
+        sub: pick("37 E/S · 53 P/S · 257 D/S (to verify) · 280 S/S", "37 E/S · 53 P/S · 257 D/S（待查證）· 280 S/S"),
       },
       {
         val: `${fmtNum(latest.line_loss_pct, 2)}<span class="unit">%</span>`,
@@ -412,7 +412,7 @@
     plot("chart-grid-tiers", [
       {
         type: "bar",
-        name: pick("Taipower Official Count", "台電官方變電所數"),
+        name: pick("Taipower count *", "台電變電所數 *"),
         x: tiers.map((t) => t.tier),
         y: tiers.map((t) => t.count),
         marker: { color: css("--k-1") || "#2563eb" },
@@ -432,8 +432,8 @@
         <thead><tr>
           <th>${pick("Tier", "層級")}</th>
           <th>${pick("Voltage (kV)", "電壓")}</th>
-          <th class="num">${pick("Official count", "官方座數")}</th>
-          <th class="num">${pick("Underground cable (ckt-km)", "輸電地下電纜 (回線公里)")}</th>
+          <th class="num">${pick("Taipower count *", "台電座數 *")}</th>
+          <th class="num">${pick("Underground cable (ckt-km) *", "輸電地下電纜（回線公里）*")}</th>
           <th>${pick("System role", "電網功能")}</th>
         </tr></thead>
         <tbody>
@@ -444,6 +444,10 @@
           }).join("")}
         </tbody>
       </table>
+      <p class="note muted">${pick(
+        "* Still to verify, except the 280 S/S: Taipower's report gives only the total of 627 substations and no cable lengths by voltage.",
+        "* 除 280 座 S/S 外仍待查證：台電報告只列出變電所總數 627 座，未列各電壓等級的地下電纜長度。"
+      )}</p>
     `;
 
     const hist = d.history;
@@ -930,8 +934,8 @@
 
   function renderSources(d) {
     $("sources-legend").textContent = pick(
-      "Downloaded: official PDF or CSV read directly. To verify: public report figure taken from search summary and awaiting direct page confirmation. Model input/output: PyPSA-Earth OSM/NetCDF artifacts.",
-      "已下載實查：已下載並讀取官方報告或統計 CSV。待查證：取自公開搜尋結果摘要，待確認原始頁面 URL。模型輸入／輸出：取自 PyPSA-Earth 路網檔案。"
+      "Downloaded: official PDF or CSV read directly. Page checked: official page or report opened and read. To verify: figure from a search summary, not found on an official page yet. Model input/output: PyPSA-Earth OSM/NetCDF artifacts.",
+      "已下載實查：已下載並讀取官方報告或統計 CSV。已查頁面：已開啟並閱讀官方頁面或報告。待查證：取自搜尋結果摘要，尚未在官方頁面找到。模型輸入／輸出：取自 PyPSA-Earth 路網檔案。"
     );
     $("list-sources").innerHTML = d.sources.map((s) => {
       const title = pick(s.title_en || s.short_cite, s.title_zh || s.short_cite);

@@ -24,7 +24,7 @@ const TX = {
       ration: "20% rationing", lng14: "LNG stock 14 d", nuclear: "nuclear restarted", res: "solar +10 GW, batteries +5 GW",
       standby: "standby coal restarted", taichung: "Taichung lost", tatan: "Tatan lost", corridor: "Taipei lines halved" },
     demand: "Demand", stocks_title: "Taiwan's fuel stocks",
-    f_fuel: "Fuel", f_stock: "Stock", f_rule: "Rule", f_source: "Source (to verify)",
+    f_fuel: "Fuel", f_stock: "Stock", f_rule: "Rule", f_source: "Source",
     meta: (g) => `Data exported ${g}.`,
     groups: { coal: "Coal", nuclear: "Nuclear", onwind: "Onshore wind", storage: "Storage", solar: "Solar PV", offwind: "Offshore wind",
               gas: "Gas", hydro: "Hydro", oil: "Oil", other: "Other", unserved: "Demand not met" },
@@ -51,23 +51,24 @@ const TX = {
       ration: "配給 20%", lng14: "液化天然氣存量 14 天", nuclear: "重啟核電", res: "太陽光電 +10 GW、電池 +5 GW",
       standby: "重啟備用燃煤機組", taichung: "台中電廠受損", tatan: "大潭電廠受損", corridor: "台北線路減半" },
     demand: "需求", stocks_title: "台灣的燃料存量",
-    f_fuel: "燃料", f_stock: "存量", f_rule: "規定", f_source: "來源（待查證）",
+    f_fuel: "燃料", f_stock: "存量", f_rule: "規定", f_source: "來源",
     meta: (g) => `資料匯出時間 ${g}。`,
     groups: { coal: "燃煤", nuclear: "核能", onwind: "陸域風電", storage: "儲能", solar: "太陽光電", offwind: "離岸風電",
               gas: "燃氣", hydro: "水力", oil: "燃油", other: "其他", unserved: "未能供應的需求" },
   },
 };
 
-// Fuel stocks: secondary sources found on 2026-09-24, still to verify against official pages.
+// Fuel stocks: every source opened on 2026-12-25 (data/sources.csv). The coal cases use 41 days, the source says 39.
 const STOCKS = [
-  { fuel: "gas", stock: { en: "about 11 days", zh: "約 11 天" }, rule: { en: "at least 7 days (2019), 14 days from 2027", zh: "至少 7 天（2019 年），2027 年起 14 天" },
-    src: [["S&P Global, 2024", "https://www.spglobal.com/energy/en/news-research/latest-news/lng/053024-taiwan-vulnerable-to-lng-supply-risks-in-the-event-of-a-maritime-blockade"],
+  { fuel: "gas", stock: { en: "about 11 days", zh: "約 11 天" }, rule: { en: "at least 11 days (2025), 14 days from 2027", zh: "至少 11 天（2025 年），2027 年起 14 天" },
+    src: [["Taipei Times, 2026", "https://www.taipeitimes.com/News/biz/archives/2026/03/06/2003853325"],
           ["Energy Administration", "https://www.moeaea.gov.tw/ECW/english/content/Content.aspx?menu_id=8677"]] },
-  { fuel: "coal", stock: { en: "about 41 days (Taipower, 2022)", zh: "約 41 天（台電，2022 年）" }, rule: { en: "no legal minimum found", zh: "未找到法定下限" },
+  { fuel: "coal", stock: { en: "39 days (2022); the scenarios use 41", zh: "39 天（2022 年）；情境採用 41 天" }, rule: { en: "no legal minimum found", zh: "未找到法定下限" },
     src: [["Taipei Times, 2022", "https://www.taipeitimes.com/News/biz/archives/2022/08/04/2003782917"]] },
   { fuel: "oil", stock: { en: "146 days (2022); over 100 days (2026)", zh: "146 天（2022 年）；逾 100 天（2026 年）" },
     rule: { en: "60 days (industry) + 30 days (government), Petroleum Administration Act", zh: "業者 60 天＋政府 30 天（石油管理法）" },
-    src: [["Taipei Times, 2026", "https://www.taipeitimes.com/News/biz/archives/2026/03/06/2003853325"],
+    src: [["Taipei Times, 2022", "https://www.taipeitimes.com/News/biz/archives/2022/08/04/2003782917"],
+          ["Taipei Times, 2026", "https://www.taipeitimes.com/News/biz/archives/2026/03/06/2003853325"],
           ["Global Taiwan Institute, 2022", "https://globaltaiwan.org/2022/05/assessing-taiwans-strategic-energy-stockpiles/"]] },
 ];
 

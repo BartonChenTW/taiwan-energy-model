@@ -403,41 +403,41 @@
     system_boundary: annual generation
     scope_notes: Taipower system excludes industrial self-generation; national totals include it.
   sources:
-  - source_name: Taipower_(via_search_summary)
+  - source_name: Taipower:_generation_and_purchases_by_energy_source_(annual)
     source_type: report or website
-    access_date: '2026-09-24'
-    assessment_method: Search result summary; page not opened
-    confidence_level: to be verified
-    linked_attribute:
-    - generation_total
-  - source_name: e-info.org.tw_238379
-    source_type: report or website
-    access_date: '2026-09-24'
-    assessment_method: Search result summary; page not opened
-    confidence_level: to be verified
+    access_date: '2026-12-25'
+    assessment_method: Official file downloaded and read
+    confidence_level: high (official data)
     linked_attribute:
     - generation_coal
     - generation_gas
+    - generation_total
+    link: https://data.gov.tw/dataset/35392
+  - source_name: Taipower:_electricity_sales_by_use_(annual)
+    source_type: report or website
+    access_date: '2026-12-25'
+    assessment_method: Official file downloaded and read
+    confidence_level: high (official data)
+    linked_attribute:
     - sales_total
-    link: https://e-info.org.tw/node/238379
+    link: https://data.gov.tw/dataset/35392
   attributes:
   - attribute_name: generation_total
     value: 251.44 TWh
     time_index: '2024'
-    attribute_notes: Unit TWh. Taipower-system generation excluding wheeling; I could not open a Taipower
-      page stating it. Consistent with 2023's implied 247.3 TWh
+    attribute_notes: Unit TWh. Own generation and purchases, all energy sources
   - attribute_name: sales_total
-    value: 233.0 TWh
+    value: 233.04 TWh
     time_index: '2023'
-    attribute_notes: Unit TWh. Taipower electricity sales in 2023
+    attribute_notes: Unit TWh. Taipower electricity sales, all uses
   - attribute_name: generation_coal
     value: 83.6 TWh
     time_index: '2023'
-    attribute_notes: Unit TWh. 33.8% of Taipower-system generation in 2023
+    attribute_notes: Unit TWh. 34.1% of Taipower-system generation in 2023 (245.5 TWh)
   - attribute_name: generation_gas
-    value: 108.3 TWh
+    value: 108.33 TWh
     time_index: '2023'
-    attribute_notes: Unit TWh. 43.8% of Taipower-system generation in 2023
+    attribute_notes: Unit TWh. 44.1% of Taipower-system generation in 2023 (245.5 TWh)
   metadata:
     related_project: Taiwan energy system model (taiwan-energy-model)
     tags:
@@ -446,7 +446,7 @@
     - taipower
     other_notes:
     - '2026-09-24: exported by data/export_motel.py'
-    - Values were taken from search summaries; verify against the source before reuse.
+    - The assessment method of each source says how its values were read.
   harmonisation_record:
     mapping_status: to_be_mapped
 - schema_version: 0.2.0
@@ -463,38 +463,44 @@
     system_boundary: share of annual generation
     scope_notes: Taipower system excludes industrial self-generation; national totals include it.
   sources:
-  - source_name: Taipower_(via_search_summary)
+  - source_name: Taipower:_generation_and_purchases_by_energy_source_(annual)
     source_type: report or website
-    access_date: '2026-09-24'
-    assessment_method: Search result summary; page not opened
-    confidence_level: to be verified
+    access_date: '2026-12-25'
+    assessment_method: Official file downloaded and read
+    confidence_level: high (official data)
     linked_attribute:
     - share_coal
     - share_gas
     - share_nuclear
     - share_oil
+    - share_pumped_storage
     - share_renewables
+    link: https://data.gov.tw/dataset/35392
   attributes:
   - attribute_name: share_gas
-    value: 47.2 %
+    value: 47.23 %
     time_index: '2024'
     attribute_notes: Unit %.
   - attribute_name: share_coal
-    value: 31.1 %
+    value: 31.11 %
     time_index: '2024'
     attribute_notes: Unit %.
   - attribute_name: share_oil
-    value: 1.4 %
+    value: 1.37 %
     time_index: '2024'
     attribute_notes: Unit %.
   - attribute_name: share_nuclear
-    value: 8.2 %
+    value: 4.66 %
+    time_index: '2024'
+    attribute_notes: Unit %. Corrected from 8.2, which was nuclear, cogeneration and pumped storage together
+  - attribute_name: share_renewables
+    value: 11.94 %
+    time_index: '2024'
+    attribute_notes: Unit %. Solar, wind, hydro without pumped storage, waste and biogas, biomass, geothermal
+  - attribute_name: share_pumped_storage
+    value: 1.22 %
     time_index: '2024'
     attribute_notes: Unit %.
-  - attribute_name: share_renewables
-    value: 11.9 %
-    time_index: '2024'
-    attribute_notes: Unit %. Includes hydro and waste/biogas from cogeneration
   metadata:
     related_project: Taiwan energy system model (taiwan-energy-model)
     tags:
@@ -503,7 +509,7 @@
     - taipower
     other_notes:
     - '2026-09-24: exported by data/export_motel.py'
-    - Values were taken from search summaries; verify against the source before reuse.
+    - The assessment method of each source says how its values were read.
   harmonisation_record:
     mapping_status: to_be_mapped
 - schema_version: 0.2.0
@@ -523,8 +529,8 @@
   - source_name: Energy_Administration:_generation_by_source_(annual)
     source_type: report or website
     access_date: '2026-09-24'
-    assessment_method: Search result summary; page not opened
-    confidence_level: to be verified
+    assessment_method: Official file downloaded and read
+    confidence_level: high (official data)
     linked_attribute:
     - generation_total
     link: https://data.gov.tw/dataset/16481
@@ -545,7 +551,7 @@
     - taiwan
     other_notes:
     - '2026-09-24: exported by data/export_motel.py'
-    - Values were taken from search summaries; verify against the source before reuse.
+    - The assessment method of each source says how its values were read.
   harmonisation_record:
     mapping_status: to_be_mapped
 - schema_version: 0.2.0
@@ -565,8 +571,8 @@
   - source_name: Energy_Administration:_generation_by_source_(annual)
     source_type: report or website
     access_date: '2026-09-24'
-    assessment_method: Search result summary; page not opened
-    confidence_level: to be verified
+    assessment_method: Official file downloaded and read
+    confidence_level: high (official data)
     linked_attribute:
     - share_coal
     - share_gas
@@ -632,6 +638,6 @@
     - taiwan
     other_notes:
     - '2026-09-24: exported by data/export_motel.py'
-    - Values were taken from search summaries; verify against the source before reuse.
+    - The assessment method of each source says how its values were read.
   harmonisation_record:
     mapping_status: to_be_mapped

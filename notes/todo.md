@@ -43,12 +43,12 @@ Everything still open, in one place. Details are in the linked notes; the phase 
 ### Data to verify (evidence `search_summary` in `data/sources.csv`)
 12. [ ] **CO₂ storage:** the 2050 volume of 40 Mt/yr. It is not in the CCUS action plan's text; check the NDC pathway PDF by hand.
 13. [ ] **2050 demand:** the official 2050 electricity demand. The model uses its own +2.5%/yr.
-14. [ ] **Taipower total:** Taipower's 2024 system generation of 251.4 TWh (the key fact has no link).
-15. [ ] **Ammonia turbines:** their efficiency (Ammonia Energy Association).
-16. [ ] **Geothermal cost:** IRENA's geothermal cost.
-17. [ ] **Ammonia cost:** the Ammonia Energy Association's CO₂-free ammonia cost.
-18. [ ] **Japan hydrogen target:** Japan's hydrogen cost target.
-19. [ ] **Fuel stocks:** the stock figures behind the blockade cases (LNG safety stock page, news and think-tank sources).
+14. [x] **Taipower total:** Taipower's 2024 system generation of 251.4 TWh, confirmed in Taipower's open data (dataset 35392).
+15. [ ] **Ammonia turbines:** their efficiency. The Ammonia Energy Association page does not give the 60% and 63% behind the factor 0.95.
+16. [x] **Geothermal cost:** IRENA's 4,589 USD/kW, confirmed (Table S1). The range 3,413–6,595 is still open.
+17. [x] **Ammonia cost:** the Ammonia Energy Association's US$4.40 per kg H₂, confirmed.
+18. [x] **Japan hydrogen target:** 20 yen/Nm³ in 2050, confirmed (NEDO).
+19. [ ] **Fuel stocks:** checked. Coal is 39 days in the source, but the blockade cases use 41: rerun them (about 2 minutes per system) or keep 41 as an assumption.
 20. [x] **Registry:** registered all 8 transcribed/archived files in `data/official/`, linked `moeaea_household_appliances_2024` to its transcribed CSV, and added the missing link to `taiwan_key_facts.csv` (`data/check_data.py`: `68 sources checked: 0 errors, 0 warnings`).
 
 ### Website
@@ -59,7 +59,7 @@ Everything still open, in one place. Details are in the linked notes; the phase 
 
 ### Grid and energy networks
 25. [x] **Detailed Taiwan electrical grid & energy network data:** compiled Taipower transmission/substation stats (`18,782 ckt-km`, `627` substations), MOEA historical line losses & load factors, 10-Year Grid Resilience Plan (`NT$564.5B`), 345 kV trunk bottlenecks/upgrades, OpenStreetMap (`734` substations, `1,876` lines, `253` cables) vs. PyPSA `elec.nc`/`elec_s_6_ec.nc` analysis, and all 7 LNG terminals & figure-8 gas pipelines into `notes/TAIWAN_GRID_DATA.md`, `data/sources.csv`, `data/taiwan_key_facts.csv`, `viewer/export_grid_data.py`, and the dedicated `docs/grid.html` tab.
-26. [ ] **Verify and replace `search_summary` grid/gas statistics** with direct official files/links (Taipower `18,782 ckt-km` / `627` substations sustainability report table, `NT$564.5B` resilience plan breakdown, CPC LNG tank & pipeline data).
+26. [ ] **Verify and replace `search_summary` grid/gas statistics** with direct official files/links. Done: `18,782 ckt-km`, `627` substations, `NT$564.5B` plan, LNG stock rules. Open: underground cables by voltage, counts of E/S, P/S and D/S, LNG tank sizes.
 27. [x] **Fix Hualien 690 kV OSM tagging artifact (`way/1331526157`, `初英分歧線`):** overrode `"690000": "69000"` in the fork's `scripts/clean_osm_data.py` (documented in `FORK_CHANGES.md` and pinned in `model.lock`). *(Existing pre-built `elec.nc` in `tw_test2` retains the snapshot until `clean_osm_data` is rerun.)*
 28. [ ] **Ingest Taipower open feeder & HV hosting capacity datasets** (`data.gov.tw` / `taipower.com.tw` 11/22.8 kV feeders and 69/161 kV substation remaining capacity) and reconcile missing OSM multi-circuit line tags against Taipower's total limits between regions, which are not found yet (`104 MW` C→N and `1,608 MW` S→C are only the room left in 2022).
 29. [x] **Model sub-national LNG terminal & gas pipeline bottlenecks** in `sandbox/levers.py` & `sandbox/run_scenario.py` (`yongan_lng`, `taichung_lng`, `guantang_lng`, `subsea_gas_pipeline`) and export 30-day blockade stress tests to `docs/grid.html`.
@@ -140,9 +140,9 @@ Found while checking the 2026-09-24 results against Taiwan 2024 (gas 42.4%, coal
    - Enabled in the Test configs: `custom_powerplants: replace`, `powerplants_filter` up to 2026, `estimate_renewable_capacities.stats: false`. Total 64.0 GW, including 3.9 GW of new gas units (#7).
 3. [x] pumped hydro: set real storage hours (6 h in the draft fleet, source in the README). The draft also fixes the root cause: the old list had no `Duration`, and `add_electricity` only replaces `max_hours == 0`.
 4. [ ] hydro: check run-of-river and reservoir inflow (run-of-river capacity factor was 2.8%; 15% with the draft fleet)
-5. [x] demand: scale to **Taipower-system** generation, not the national total (scale 0.749 enabled 2026-09-24; the 251.44 TWh figure is still to confirm)
-   - The draft fleet covers Taipower's system only, so demand scaled to 288.6 TWh (national, including self-generation such as Mailiao) is too high. Scale 0.749 gives 251.44 TWh, the same as the 251.44 TWh for Taipower 2024 (to confirm), and a 41.4 GW peak against the official 40,882 MW.
-   - Diagnostic with the fleet and scale 0.749: unserved 0.83 TWh (0.33%), June–August, all behind the Taipei corridor (#9). Mix: gas 46%, coal 40%, renewables 14% (Taipower 2024: gas 47%, coal 31%, renewables 12%, nuclear 8%).
+5. [x] demand: scale to **Taipower-system** generation, not the national total (scale 0.749 enabled 2026-09-24; the 251.44 TWh figure was confirmed on 2026-12-25)
+   - The draft fleet covers Taipower's system only, so demand scaled to 288.6 TWh (national, including self-generation such as Mailiao) is too high. Scale 0.749 gives 251.44 TWh, the same as the 251.44 TWh for Taipower 2024, and a 41.4 GW peak against the official 40,882 MW.
+   - Diagnostic with the fleet and scale 0.749: unserved 0.83 TWh (0.33%), June–August, all behind the Taipei corridor (#9). Mix: gas 46%, coal 40%, renewables 14% (Taipower 2024: gas 47%, coal 31%, renewables 12%, nuclear 5%).
 6. [ ] costs: move from `costs_2030.csv` to current fuel prices, and consider coal availability or emission limits; coal still runs at a 100% capacity factor
 7. [x] new units in trial operation: Taichung CC #1–2 and Hsinta new CC #3 (1,300 MW each, sources in `data/supplementary_units.csv`) added 2026-09-24. Hsinta new CC #2 is left out (not generating yet). They did **not** change the unserved energy, because the limit is transmission (#9).
 8. [ ] battery storage hours: currently pypsa-earth's 6 h default; Taiwan's grid batteries are probably shorter

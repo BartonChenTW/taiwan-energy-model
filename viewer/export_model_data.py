@@ -93,7 +93,7 @@ DERIVED = [
      "CCGT row × NETL Rev. 4a H-class ratios (investment 1,980/970 $/kW, efficiency 54.0/61.0%)"),
     ("H2 CCGT", "hydrogen", "Hydrogen-fired combined cycle", "氫能複循環", 1.0, 1.0, "CCGT cost and efficiency"),
     ("NH3 CCGT", "hydrogen", "Ammonia-fired combined cycle", "氨複循環", 1.0, 0.95,
-     "CCGT cost; efficiency × 0.95 (Ammonia Energy Association, to verify)"),
+     "CCGT cost; efficiency × 0.95 (to verify: no source gives it yet)"),
 ]
 
 

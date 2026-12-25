@@ -10,13 +10,31 @@ Release tags for this repository use the `tem-vX.Y.Z` prefix (to remain distinct
   model, the three most important gaps, and five comparisons of the base case with Taipower's open data.
   `viewer/gap_page.py` writes the table and the charts from `data/model_gap_table.csv` and
   `data/model_vs_reality/`; `viewer/check_gap_page.py` compares every number on the page with these files.
+- **Sources:** 10 new rows in `data/sources.csv` (now 91) and two Taipower files, generation and purchases by
+  source and sales by use, 2006-2025 (`data/official/`, dataset 35392).
+- **New series:** imported share of energy supply (`import_share`) in `data/taiwan_timeseries.csv`.
+- **`viewer/refresh_reference_data.py`:** updates the parts of `docs/data/` that come from this repository's own
+  tables, without the model folder. Model results and their date stay as they are.
 
 ### Changed
 - **2050 pathway, softer wording:** the results page and the 2050 page no longer say "without unmet demand"
   alone. They add that a simple check by the hour finds 2.4 to 12.9 GW missing on a calm summer evening
   (issue #1).
+- **Key facts checked at the source** (`notes/log.md`, 2026-12-25): of the 17 facts marked "To verify", 13 are
+  confirmed, 3 have a new value, and 1 is still open (wind speed off Changhua). Every fact has a year and a link.
+  Targets for 2025 name the newer target that replaced them.
+- **19 sources checked:** 13 are now `page_opened`, 6 stay `search_summary`; the note says what is confirmed.
+- **Licences:** the note of 14 files in `data/official/` says what the official page states about reuse.
 
 ### Fixed
+- **Homepage, imported energy:** 95.4% of energy supply was imported in 2025, not 99.0%. The old figure was the
+  import share of oil: in the Energy Administration's file (dataset 8308) the column titles do not match the values.
+  `data/build_timeseries.py` now picks the right column; the import dependence for 2025 is 94.6%, not 99.0%.
+- **Key facts with a new value:** offshore wind target for 2035 18.3-19.9 GW (was 15.7), geothermal potential
+  30-40 GW (was 35), average electricity price 3.76 NT$/kWh (was 3.75). Nuclear was 4.7% of Taipower's
+  generation in 2024, not 8.2%.
+- **Coal stock:** the source says 39 days (2022), not 41. The website shows both; the blockade cases still use 41.
+- **`data/export_motel.py`:** no longer stops with a `NameError` at the end.
 - **Contradictions between notes, data and website** (list with sources: `notes/log.md`, 2026-12-24):
   - Line into Taipei: 9,749 MW usable in the 6-region model everywhere; the note with 2,137 MW was wrong
     (this also corrects the cutset note under tem-v0.3.0). Taipower's real limit is still not found.

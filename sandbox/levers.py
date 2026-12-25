@@ -109,9 +109,9 @@ LEVERS = {
 
 
 # ---------- Energy security: blockade, damage, restarts ----------
-# Fuel stocks in Taiwan (secondary sources, to verify; see data/sources.csv):
-# LNG about 11 days (legal minimum 7 days, 14 days from 2027), coal about 41 days
-# (Taipower, 2022), oil 100+ days (Petroleum Administration Act: 60 days industry + 30 government).
+# Fuel stocks in Taiwan (see data/sources.csv): LNG about 11 days (legal minimum 11 days in 2025,
+# 14 in 2027); coal 41 days, but the source says 39 (August 2022): change it with new blockade
+# runs; oil 100+ days (Petroleum Administration Act: 60 days industry + 30 government).
 BLOCKADE_SEASONS = {"summer": "2013-07-01", "winter": "2013-01-07"}
 
 # Plant sites that can be lost (capacity removed at the nearest bus, from data/fleet/custom_powerplants.csv).

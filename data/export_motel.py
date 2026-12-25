@@ -215,6 +215,8 @@ def electricity_carrier_records():
                "carrier_category": "other"}
     peak = pd.read_csv(OFFICIAL / "taipower_peak_load_by_year.csv", encoding="utf-8-sig")
     stats = pd.read_csv(OFFICIAL / "taiwan_electricity_statistics.csv")
+    reg = pd.read_csv(HERE / "sources.csv", dtype=str).fillna("")
+    accessed = {r.landing_url: r.accessed for r in reg.itertuples() if r.evidence == "downloaded" and r.accessed}
     records = [{
         "schema_version": SCHEMA_VERSION,
         "carrier_name": "Electricity",
@@ -247,8 +249,9 @@ def electricity_carrier_records():
                 continue
             seen.add(r.source_name)
             src = {"source_name": r.source_name.replace(" ", "_"), "source_type": "report or website",
-                   "access_date": ACCESS_DATE, "assessment_method": "Search result summary; page not opened",
-                   "confidence_level": "to be verified",
+                   "access_date": accessed.get(r.link, ACCESS_DATE),
+                   "assessment_method": EVIDENCE_METHOD.get(r.evidence, r.evidence),
+                   "confidence_level": "to be verified" if r.evidence == "search_summary" else "high (official data)",
                    "linked_attribute": sorted(set(group.loc[group.source_name == r.source_name, "statistic"]))}
             if isinstance(r.link, str):
                 src["link"] = r.link
@@ -267,7 +270,7 @@ def electricity_carrier_records():
                             "attribute_notes": f"Unit {r.unit}. {r.note}".strip() if isinstance(r.note, str)
                             else f"Unit {r.unit}."} for _, r in group.iterrows()],
             "metadata": metadata(["generation", scope.split()[0].lower()],
-                                 "Values were taken from search summaries; verify against the source before reuse."),
+                                 "The assessment method of each source says how its values were read."),
             "harmonisation_record": {"mapping_status": "to_be_mapped"},
         })
     return records
@@ -413,7 +416,7 @@ def write(path, records, header):
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(header)
         yaml.dump(records, f, Dumper=NoAliasDumper, allow_unicode=True, sort_keys=False, width=100)
-    print(f"wrote {len(records):3d} records to {path.relative_to(REPO)}")
+    print(f"wrote {len(records):3d} records to {path.relative_to(HERE.parent)}")
 
 
 def main():
