@@ -750,7 +750,7 @@ Checked: the 17 key facts and 19 sources marked `search_summary`, and the 14 fil
 
 **Licences:** 9 files are under the Government Open Data License v1 (our two own tables with exceptions, see the note). The CCUS plan is CC BY 4.0 with "no sublicensing". The three CO₂ files state no licence. The hydrogen plan could not be checked. Nothing was removed.
 
-**For Barton to decide:** the blockade cases use 41 days of coal, the source says 39: run them again or keep 41 as an assumption. Keep or remove the five files without a clear licence.
+**Open:** the blockade cases use 41 days of coal, the source says 39; either new runs with 39 days, or 41 stays as an assumption. The reuse terms of five files are not clear (CCUS plan, three CO₂ files, hydrogen plan).
 
 TODO:
  - to run PyPSA-Earth Taiwan!

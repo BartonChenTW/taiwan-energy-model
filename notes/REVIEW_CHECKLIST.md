@@ -80,7 +80,7 @@ Items Claude decided or assumed without your confirmation. Tick them off, or not
 
 - [ ] **Fuel stocks.** All sources opened on 2026-12-25, except S&P Global (refuses scripts):
   - LNG more than 11 days (Taipei Times 2026), with a legal minimum of 11 days in 2025 and 14 days from 2027 (Energy Administration page);
-  - coal 39 days (Taipei Times 2022, quoting the minister). The model uses 41 days: decide on new blockade runs;
+  - coal 39 days (Taipei Times 2022, quoting the minister). The model uses 41 days; new blockade runs with 39 days are open;
   - oil 146 days in 2022 and over 100 days in 2026 (Taipei Times 2022 and 2026).
   - The model uses 100 days of oil.
 - [ ] **Stock sharing.** Stock = stock days × the power plants' average daily fuel use, so power gets its proportional share of the national stock. Check whether power has priority, or a separate reserve, in the rules.
@@ -124,7 +124,7 @@ Items Claude decided or assumed without your confirmation. Tick them off, or not
 - [ ] **New nuclear reaches 41 GW in 2050**, because nothing limits it per site. Decide on a cap, e.g. the sandbox's 5 Lungmen-size plants (6.75 GW) or a siting study, and rerun.
 - [ ] **Offshore wind bands** (AC up to 60 km from shore, DC beyond; depth ≤ 50 m) and no floating wind: check against the MOEA zones of potential and the round-3 zones.
 - [ ] **Car number 7.2 million** (search summary, MOTC 2022) drives EV charger and battery sizes. Check it against the MOTC registration statistics.
-- [ ] **Sensitivity inputs.** Prices and costs confirmed at the source on 2026-12-25; the choice of values is still yours to check:
+- [ ] **Sensitivity inputs.** Prices and costs confirmed at the source on 2026-12-25; the choice of values is still to be checked:
   - H₂ import price 90 €/MWh, between Japan's US$2/kg 2050 target and about US$4.4/kg for Australian ammonia;
   - geothermal 4.22 million €/MW (IRENA 2023 weighted average) and a 6 GW cap (2050 pathway target);
   - floating wind at 50–1,000 m depth and 2 MW/km², with no exclusion zones.
